@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<!-- BUILD_TAG: 20261106a -->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>セキュリティ診断の結果の見方｜A〜E判定の意味と、先に直す順番｜スキゼロ</title>
+<meta name="description" content="セキュリティ診断の結果の見方を、スキゼロの無料簡易診断のA〜E判定を例に解説します。総合判定の決まり方や8項目の判定の目安、「−」の意味、先に直す順番と次の一手までを紹介します。">
+<link rel="canonical" href="https://sukizero.com/blog/security-scan-result-guide.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="セキュリティ診断の結果の見方｜A〜E判定の意味と、先に直す順番">
+<meta property="og:description" content="セキュリティ診断の結果の見方を、スキゼロの無料簡易診断のA〜E判定を例に解説します。総合判定の決まり方や8項目の判定の目安、「−」の意味、先に直す順番と次の一手までを紹介します。">
+<meta property="og:url" content="https://sukizero.com/blog/security-scan-result-guide.html">
+<meta property="og:image" content="https://sukizero.com/blog/img/eyecatch-056-v3.webp">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:site_name" content="スキゼロ">
+<meta property="og:locale" content="ja_JP">
+<meta property="article:published_time" content="2026-12-27">
+<meta property="article:section" content="診断・チェック">
+<meta name="robots" content="max-image-preview:large, max-snippet:-1">
+<link rel="alternate" type="application/rss+xml" title="スキゼロ ブログ" href="https://sukizero.com/feed.xml">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/favicon.svg?v=20261102a" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Zen+Kaku+Gothic+New:wght@700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css?v=20261106a">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "セキュリティ診断の結果の見方｜A〜E判定の意味と、先に直す順番", "description": "セキュリティ診断の結果の見方を、スキゼロの無料簡易診断のA〜E判定を例に解説します。総合判定の決まり方や8項目の判定の目安、「−」の意味、先に直す順番と次の一手までを紹介します。", "image": "https://sukizero.com/blog/img/eyecatch-056-v3.webp", "datePublished": "2026-12-27", "dateModified": "2026-12-27", "author": {"@type": "Organization", "name": "スキゼロ（インフォサクセス）", "url": "https://sukizero.com/about.html"}, "publisher": {"@type": "Organization", "@id": "https://sukizero.com/#org", "name": "スキゼロ", "url": "https://sukizero.com/", "logo": {"@type": "ImageObject", "url": "https://sukizero.com/assets/logo.svg"}}, "mainEntityOfPage": "https://sukizero.com/blog/security-scan-result-guide.html", "inLanguage": "ja", "articleSection": "診断・チェック", "isPartOf": {"@id": "https://sukizero.com/#website"}}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "判定がAばかりなら、サイトは安全だと言えますか？", "acceptedAnswer": {"@type": "Answer", "text": "外から見える範囲には問題が見つからなかった、という意味です。スキゼロのよくある質問でも、同じように答えています。管理画面の中の設定や、サーバーの中のファイルは見ていません。外から版が読めないプラグインの弱点も、判定には入らないのです。プラグインの弱点は、毎月のように新しく公表されています。Aが並んだあとも、中の点検と、時期を空けた診断を続けてください。"}}, {"@type": "Question", "name": "悪い判定が出たら、必ず有料の対策が必要ですか？", "acceptedAnswer": {"@type": "Answer", "text": "有料の対策が要るとは限りません。結果票には、自分で直せるものの手順も書かれています。たとえば、プラグインの更新や説明ファイルの削除は、社内で進められる場合もあるでしょう。社内で手が回らないときや、直し方が分からないときだけ相談すれば足ります。まずは結果票の無料説明で、どれを自社で直せるかを聞くこともできるでしょう。判定を見てから、必要なものだけを選んでください。"}}, {"@type": "Question", "name": "結果票を、制作会社にそのまま渡してもいいですか？", "acceptedAnswer": {"@type": "Answer", "text": "渡して大丈夫です。結果票は、制作会社にそのまま転送できる書式で作られています。項目ごとの結果と直し方の手順が載っているので、説明の手間も減るでしょう。対策を制作会社に頼むか、スキゼロに頼むかは選べます。保守の契約がある場合は、どこまでが契約の範囲かもあわせて確かめてください。範囲の外の作業は、先に見積もりを出してもらうと安心です。"}}, {"@type": "Question", "name": "直したあと、判定が上がったかはどう確かめますか？", "acceptedAnswer": {"@type": "Answer", "text": "同じURLで、もう一度無料簡易診断を受けてください。数十秒で、8項目の判定と総合判定が画面に出ます。結果票の受付は、同じメールアドレスから1日3回まで、同じドメインは1日5回までです。詳細診断を受けた場合は、対策後の再診断が1回無料で付いています。直したところを点検して、判定が上がったことを確かめる仕組みです。直した日と判定を、記録に残しておきましょう。"}}, {"@type": "Question", "name": "画面の判定だけでは、どのプラグインが古いのか分かりませんか？", "acceptedAnswer": {"@type": "Answer", "text": "画面に出るのは、判定と短い値までです。古いプラグインの名前は、メールで届く結果票に載せる仕組みになっています。結果票は、受付のメールアドレスあてに送る形です。メールアドレスのドメインがサイトと違う場合は、先に持ち主を確かめます。サイトと同じドメインのメールで受け取るか、確認用のタグをサイトに置く手順です。他人のサイトの詳しい結果は、送らない決まりになっています。"}}]}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "トップ", "item": "https://sukizero.com/"}, {"@type": "ListItem", "position": 2, "name": "ブログ", "item": "https://sukizero.com/blog/index.html"}, {"@type": "ListItem", "position": 3, "name": "セキュリティ診断の結果の見方｜A〜E判定の意味と、先に直す順番"}]}]</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a href="../" class="logo" aria-label="スキゼロ トップへ"><img class="logo-img" src="../assets/logo.svg?v=20261102a" alt="スキゼロ" width="322" height="100"></a>
+    <nav class="gnav" id="gnav" aria-label="メインメニュー"><a href="../service.html">診断について</a><a href="../price.html">料金</a><a href="../partner.html">制作会社さまへ</a><a href="../blog/index.html" class="current" aria-current="page">ブログ</a><a href="../faq.html">よくある質問</a><a href="../#top" class="btn btn-head">無料で診断する</a></nav>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="gnav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg><span>メニュー</span></button>
+  </div>
+</header>
+<main id="main">
+    <div class="page-hero"><div class="wrap">
+    <nav class="crumbs" aria-label="現在地"><a href="../">トップ</a> / <a href="index.html">ブログ</a> / 診断・チェック</nav>
+    <h1><span class="h1-main">セキュリティ診断の結果の見方</span><span class="h1-sub" data-sep="｜">A〜E判定の意味と、先に直す順番</span></h1>
+    <p><time datetime="2026-12-27">2026.12.27</time></p>
+    <figure class="eyecatch"><img src="img/eyecatch-056-v3.webp" alt="セキュリティ診断の結果の見方。A〜E判定の意味と、先に直す順番" width="1200" height="630"></figure>
+  </div></div>
+<section class="sub-sec"><div class="wrap article">
+  <div class="prose">
+<p>無料のセキュリティ診断を受けたものの、並んだA〜Eの判定をどう読めばよいか迷っていませんか？</p>
+<p>スキゼロの無料簡易診断は、ホームページの8つの項目をA〜Eの5段階で判定します。画面には総合判定も出ますが、それだけでは何から直せばよいかが見えにくいでしょう。</p>
+<p>この記事では、<span class="mark-yellow">総合判定の決まり方と、項目ごとの判定の目安</span>をまとめました。「−」の意味や先に直す順番、無料の診断で分からないことも扱います。</p>
+<p>判定の決まりは、2026年11月28日時点のスキゼロの公開ページに合わせた内容です。診断とは何かや、無料と有料の違いは別の記事で扱いました。</p>
+
+<h2 id="s1">セキュリティ診断の結果の見方は、A〜Eと総合判定から始める</h2>
+<figure class="fig"><img loading="lazy" decoding="async" src="img/security-scan-result-guide-fig1.webp" alt="セキュリティ診断の結果の見方として、8項目のうちいちばん悪い判定で、総合判定が良好・要注意・要対策のどれになるかを3段の一覧で示した図" width="1200" height="800"><figcaption>総合判定は、いちばん悪い項目の判定で決まります</figcaption></figure>
+<p>セキュリティ診断の結果の見方は、5段階の意味と総合判定の決まり方を知ることから始まります。<span class="mark-yellow">総合判定は、8項目のうちいちばん悪い判定</span>に合わせて決まるからです。</p>
+<p>平均点のような決まり方ではないため、7つがAでも1つがDなら「要対策」と出ます。どの項目が総合判定を下げたのかを、最初に探しましょう。そのうえで、項目ごとの判定を順に読んでいきます。</p>
+
+<h3>A〜Eの5段階は、急ぐ度合いを表している</h3>
+<p>スキゼロの判定は、健康診断と同じA〜Eの5段階です。Aは「問題なし」で、外から確かめられる範囲では問題が見つからなかった状態を指します。Bは「軽い注意」で、次の更新のときに直せば足りる段階です。Cは「経過観察」で、単独では危険が小さくても、ほかの弱点と重なると狙われます。Dは「要対策」で、1か月以内の対策が勧められる段階です。Eは「至急対策」で、直される見込みのない弱点や期限切れがある状態を表します。<span class="mark-yellow">Eが1つでもあれば、できるだけ早く手を打ちましょう</span>。</p>
+
+<h3>総合判定は、いちばん悪い項目の判定で決まる</h3>
+<p>総合判定は、良好・要注意・要対策の3つのどれかで表示されます。公開中の「診断について」のページによると、決まり方は単純です。<span class="mark-red"><strong>いちばん悪い項目がDかEなら「要対策」になります</strong></span>。Cなら「要注意」、それ以外なら「良好」です。つまり、Bがいくつ並んでも、総合判定は良好のまま変わりません。反対に、ほかの7項目がAでも、1つのEで要対策に変わります。トップページの結果の見本も、プラグインがEのため要対策でした。総合判定だけで安心したり慌てたりせず、項目ごとの判定まで目を通してください。</p>
+
+<h3>A〜Eの判定は、脆弱性の深刻度（CVSS）とは別の物差し</h3>
+<p>脆弱性の情報や診断の報告書では、「緊急」「重要」といった深刻度を目にします。これはCVSSという共通の物差しで、弱点1件ごとに付ける点数です。IPAの解説（2022年4月更新）によると、点数は0から10.0の数値で表します。<span class="mark-yellow">9.0〜10.0が「緊急」、7.0〜8.9が「重要」</span>という区分です。一方、スキゼロのA〜Eは、サイトの8項目それぞれの状態に付けた判定になります。弱点1件の重さではなく、版の古さや設定の有無を見ている点が違うのです。結果票では、脆弱性情報（NVD）との照合も行っています。</p>
+<ul class="ref">
+<li>参考：<a href="https://www.ipa.go.jp/security/vuln/scap/cvssv3.html" target="_blank" rel="noopener noreferrer nofollow">共通脆弱性評価システムCVSS v3概説｜IPA 独立行政法人 情報処理推進機構</a></li>
+</ul>
+
+<h2 id="s2">セキュリティ診断の結果の見方を、通信と更新の項目で確かめる</h2>
+<figure class="fig"><img loading="lazy" decoding="async" src="img/security-scan-result-guide-fig2.webp" alt="セキュリティ診断の結果の見方として、SSL証明書、PHP、WordPress本体、プラグインの4項目について、判定が下がる目安を4枚のカードに並べた図" width="1200" height="800"><figcaption>通信と更新の4項目は、日数と版の古さで判定が変わります</figcaption></figure>
+<p>8項目のうち前半の4つは、証明書の残りの日数とプログラムの版の古さで判定が決まります。<span class="mark-yellow">画面に出た値を、判定の目安と見比べる</span>だけで読めるはずです。</p>
+<p>画面には、判定の横に「有効（残り212日）」「8.1（サポート終了）」のような値が出ます。値と判定の両方を見ると、何が理由で判定が下がったのかが分かるでしょう。</p>
+
+<h3>SSL証明書は、期限までの残りの日数で判定が変わる</h3>
+<p>通信ののぞき見の項目は、SSL証明書の期限までの日数を見ます。残りが14日を切るとC、7日でD、切れているかエラーならEです。無料の証明書を出すLet's Encryptは、有効期間を90日としています。60日ごとの更新も勧めているのです。自動更新が動いていれば、<span class="mark-yellow">残りが14日を切る前に新しい証明書</span>に替わる計算になります。Cが出たら、サーバーの管理画面で自動更新の設定を確かめてください。運営者の自社サイトを点検したときは、残りが33日と出ていました。自動更新が始まる手前の、正常な範囲です。</p>
+<ul class="ref">
+<li>参考：<a href="https://letsencrypt.org/docs/faq/" target="_blank" rel="noopener noreferrer nofollow">FAQ｜Let's Encrypt</a></li>
+</ul>
+
+<h3>PHPとWordPress本体は、版の古さで判定が変わる</h3>
+<p>PHPは、外から読めた版とサポート期限で判定する項目です。終了まで半年以内ならC、終わった版はD、1年以上前に終わった版はEになります。php.netによると、8.2のサポートは2026年12月31日までです。8.2のサイトは、<span class="mark-yellow">年が明けると判定がCからDに下がる</span>ことになります。WordPress本体は、修正版が未適用ならC、2つ以上古い版はD以下という目安です。公式の手引きでは、3.7以降は多くのサイトで、小さな更新とセキュリティ更新が自動で入ります。Cなら、自動更新が止まっていないか確かめましょう。</p>
+<ul class="ref">
+<li>参考：<a href="https://www.php.net/supported-versions.php" target="_blank" rel="noopener noreferrer nofollow">Supported Versions｜PHP</a></li>
+<li>参考：<a href="https://wordpress.org/documentation/article/updating-wordpress/" target="_blank" rel="noopener noreferrer nofollow">Updating WordPress｜WordPress.org Documentation</a></li>
+</ul>
+
+<h3>プラグインは、更新の遅れと配布停止の有無を見る</h3>
+<p>危ない追加機能の項目は、ページから分かるプラグインの名前と版を調べます。最新版より古いものが1件でC、2件以上でDという目安です。そして、<span class="mark-yellow">配布が止まったものが1つでもあればE</span>になります。配布が止まると、弱点が見つかっても直されないからです。画面に出るのは件数までで、どのプラグインかは結果票に載ります。外から版が読めないプラグインは、無料の診断では分からない部分です。管理画面の「プラグイン」で、更新が出ていないかもあわせて見てください。</p>
+
+<h2 id="s3">セキュリティ診断の結果の見方を、見えている情報と設定の項目で確かめる</h2>
+<figure class="fig"><img loading="lazy" decoding="async" src="img/security-scan-result-guide-fig3.webp" alt="セキュリティ診断の結果の見方として、ログイン名、説明ファイル、ファイルの一覧、守りの設定、SPFとDMARCの判定の目安を、チェック欄つきの項目で上から並べた図" width="1200" height="800"><figcaption>後半の4項目は、見えているかと設定があるかで判定が変わります</figcaption></figure>
+<p>後半の4つは、見えてはいけないものが外から見えていないかと、守りの設定が入っているかを見ます。<span class="mark-yellow">見えているか、入っているかで判定が決まる</span>項目です。</p>
+<p>結果票には、判定ごとの直し方の手順が載っています。社内で対応できるものは、その手順のとおりに進められるでしょう。ここから、項目ごとに判定の目安と読み方を見ていきます。</p>
+
+<h3>ログイン名と不要なファイルは、見えているかどうかで決まる</h3>
+<p>ログイン名の丸見えの項目は、投稿者ページやREST APIからログイン名が読めるかを見ます。判定の目安は、読み取れればCという1つだけです。見えてはいけないファイルの項目は、説明ファイルとフォルダの一覧を確かめます。説明ファイル（readme）が残っていればB、ファイルの一覧が見えればDという目安でした。<span class="mark-yellow">一覧が見えるほうを、重い判定にしている</span>わけです。公開するつもりのない書類や画像まで、見られるおそれがあるからでしょう。運営者の自社サイトでも、表示名がログイン名のままRSSに出ていました。</p>
+
+<h3>守りの設定は、6つのうちいくつ入っているかで決まる</h3>
+<p>守りの設定の抜けの項目は、ブラウザに守り方を指示する6つの設定を数える項目です。5つ以上でA、4つでB、2〜3でC、1でD、0でEになります。その1つのX-Frame-Optionsは、ページを他人のサイトの枠に埋め込ませない設定です。MDNによると、埋め込みを使った攻撃を防ぐために使われます。<span class="mark-yellow">判定は、入っている設定の数だけで決まる</span>仕組みです。6つの中身は、<a href="security-headers.html">セキュリティヘッダーとは？ホームページに入れたい6つの設定｜確かめ方と入れるときの注意</a>で扱いました。</p>
+<ul class="ref">
+<li>参考：<a href="https://developer.mozilla.org/ja/docs/The_X-Frame-Options_response_header" target="_blank" rel="noopener noreferrer nofollow">X-Frame-Options ヘッダー｜MDN</a></li>
+</ul>
+
+<h3>なりすましメールは、SPFとDMARCの2つの設定を見る</h3>
+<p>なりすましメールの項目は、ドメインの公開情報にSPFとDMARCがあるかを見ます。両方ありでA、DMARCが見張りだけ（p=none）ならBです。どちらかがないとC、両方ないとDになります。Gmailは、2024年2月1日から送信者に要件を課しました。すべての送信者にSPFかDKIMを、1日5,000件以上ならDMARCも求めています。<span class="mark-yellow">要件を満たさないメールは、迷惑メールに回される</span>場合があるのです。自社のメールが届かない原因にもなるため、ホームページと一緒に見直しましょう。</p>
+<ul class="ref">
+<li>参考：<a href="https://support.google.com/mail/answer/81126?authuser=8" target="_blank" rel="noopener noreferrer nofollow">Email sender guidelines｜Gmail Help</a></li>
+</ul>
+
+<h2 id="s4">セキュリティ診断の結果の見方で迷いやすい「−」と、無料の診断で分からないこと</h2>
+<figure class="fig"><img loading="lazy" decoding="async" src="img/security-scan-result-guide-fig4.webp" alt="セキュリティ診断の結果の見方として、「−」が出た項目がWordPressのサイトかどうかで分かれ、対象外か外から読み取れなかったかを見分けて、管理画面で確かめるまでを示したフローチャート" width="1200" height="800"><figcaption>「−」は、問題なしではなく判定なしの印です</figcaption></figure>
+<p>「−」は判定なしの印で、外から読み取れなかった項目や、対象外の項目に付きます。<span class="mark-yellow">AでもEでもない、分からないという印</span>だと考えてください。</p>
+<p>外から見える範囲には、もともと限りがあります。「−」の扱いを知り、無料の診断が見ていない部分も押さえておきましょう。分からない部分をどう補うかまで決めておくと安心です。</p>
+
+<h3>「−」は、外から読み取れなかった項目に付く</h3>
+<p>スキゼロの公開ページでは、外から版が読み取れない項目は「−」と表示すると書かれています。版を隠す設定は、それ自体がよい対策だという説明です。PHPの公式マニュアルによると、PHPの版をヘッダーに出す設定は既定で有効になっています。それを止めているサイトでは、PHPが「−」になるわけです。<span class="mark-red"><strong>ただし、「−」は問題がないという意味ではありません</strong></span>。版そのものは、確かめられていない状態です。サーバーの管理画面で、今の版を自分で確かめましょう。</p>
+<ul class="ref">
+<li>参考：<a href="https://www.php.net/manual/ja/ini.core.php" target="_blank" rel="noopener noreferrer nofollow">コア php.ini ディレクティブに関する説明｜PHP マニュアル</a></li>
+</ul>
+
+<h3>WordPress以外のサイトでは、4つの項目が対象外になる</h3>
+<p>スキゼロのよくある質問によると、どのサイトでも点検できるのは4項目です。通信ののぞき見、土台のプログラム、守りの設定、なりすましメールが当たります。本体の更新漏れ、危ない追加機能、ログイン名、不要なファイルはWordPress向けです。WordPress以外のサイトでは、この4つが対象外として扱われます。<span class="mark-yellow">対象外の項目にも、弱点がないとは限らない</span>点に気をつけてください。ほかの仕組みでも、本体の更新や追加機能の管理は欠かせません。サイトを作った会社に、更新の予定を聞いてみましょう。</p>
+
+<h3>無料の診断では分からないことがある</h3>
+<p>無料簡易診断は、外から見える範囲だけを見る仕組みです。管理画面やファイル、データベースの中は見ていません。公開中のページは、分からないことの例として4つを挙げています。管理画面の中の設定やユーザーの権限と、サーバーの中にあるファイルの改ざんです。外から版が読めないプラグインと、WordPress以外の独自システムの弱点も入ります。<span class="mark-yellow">中の状態は、自分の目でも確かめておく</span>と安心でしょう。<a href="website-security-checklist.html">ホームページのセキュリティチェックリスト｜中小企業が自分で確かめる20項目</a>も使えます。</p>
+
+<h2 id="s5">セキュリティ診断の結果の見方がわかったら、直す順番と次の一手を決める</h2>
+<figure class="fig"><img loading="lazy" decoding="async" src="img/security-scan-result-guide-fig5.webp" alt="セキュリティ診断の結果を読んだあとに直す順番を、E、D、C、Bの順に番号つきの箱で左から並べ、最後にもう一度診断して確かめる流れを示した図" width="1200" height="800"><figcaption>悪い判定から順に直し、直したらもう一度確かめます</figcaption></figure>
+<p>結果を読んだら、悪い判定の項目から順に直す計画を立てます。<span class="mark-yellow">E、D、Cの順に、急ぐ度合いが下がって</span>いくからです。</p>
+<p>一度にすべてを直す必要はありません。直す順番と、自分で直すか任せるかを先に決めておくと、手が止まりにくくなります。IPAの20ヶ条も、定期的なセキュリティ検査（診断）を点検の項目に入れているのです。</p>
+<ul class="ref">
+<li>参考：<a href="https://www.ipa.go.jp/security/vuln/websecurity/sitecheck.html" target="_blank" rel="noopener noreferrer nofollow">安全なウェブサイトの運用管理に向けての20ヶ条｜IPA 独立行政法人 情報処理推進機構</a></li>
+</ul>
+
+<h3>EとDの項目から、先に手を付ける</h3>
+<p>判定の説明では、<span class="mark-red"><strong>Eはできるだけ早く、Dは1か月以内が対策の目安</strong></span>です。Cも、診断の画面では1か月以内を目安に直すよう案内しています。Bは急ぎではなく、次の更新のときに直す段階です。同じ判定が複数並んだときは、画面の一言を手がかりにします。結果の下には、まず手を付けたい項目が一文で出るのです。トップページの見本では、プラグインの更新を勧める文が出ていました。迷ったら、その一文に出た項目から始めてください。</p>
+
+<h3>結果票の「先に直す3つ」と対応の順番を使う</h3>
+<p>受付のメールアドレスあてに届く結果票は、A4で全8ページあります。1ページ目には、総合判定と部位図、先に直す3つが載る形です。先に直す3つは、直し方まで1ページ目にまとめてあります。2〜5ページ目は、8項目それぞれの結果と直し方の手順です。6ページ目には、<span class="mark-yellow">対応の順番と、自分で直すか任せるかの目安</span>が載っています。制作会社に直してもらう場合も、そのまま転送できる書式です。7〜8ページ目には、用語の説明と次に点検する時期の目安があります。</p>
+
+<h3>次の一手は、4つの中から選ぶ</h3>
+<p>迷ったら、お問い合わせの種類で「結果票の無料説明（オンライン30分）」を選んでください。中まで確かめるなら、詳細診断が29,800円です。作業を任せるなら、対策作業（単発）を14,800円から頼めます。見張りを続けるなら、定期診断のライトが月4,980円、スタンダードが月19,800円です。金額はどれも税込で、2026年11月28日時点の料金表に合わせました。<span class="mark-yellow">どれを選ぶかは、判定を見てから決めれば</span>十分です。無料と有料の違いは、<a href="website-security-diagnosis.html">ホームページのセキュリティ診断とは？無料と有料の違いと選び方</a>で扱いました。</p>
+
+<div class="art-cta"><strong>自分のサイトの判定を、外から確かめませんか</strong><p>URLを入れるだけで、8項目をA〜Eで無料判定します。見るのは外から見える範囲だけで、結果は数十秒で画面に出ます。結果票（A4・全8ページ）では、脆弱性情報（NVD）との照合も行います。詳細診断は29,800円、定期診断のライトは月4,980円です（どちらも税込）。</p><a class="btn btn-cta" href="../#top">無料で診断する</a></div>
+
+<h2 id="s6">セキュリティ診断の結果の見方に関するよくある質問</h2>
+
+<h3>判定がAばかりなら、サイトは安全だと言えますか？</h3>
+<p>外から見える範囲には問題が見つからなかった、という意味です。スキゼロのよくある質問でも、同じように答えています。管理画面の中の設定や、サーバーの中のファイルは見ていません。外から版が読めないプラグインの弱点も、判定には入らないのです。プラグインの弱点は、毎月のように新しく公表されています。Aが並んだあとも、中の点検と、時期を空けた診断を続けてください。</p>
+
+<h3>悪い判定が出たら、必ず有料の対策が必要ですか？</h3>
+<p>有料の対策が要るとは限りません。結果票には、自分で直せるものの手順も書かれています。たとえば、プラグインの更新や説明ファイルの削除は、社内で進められる場合もあるでしょう。社内で手が回らないときや、直し方が分からないときだけ相談すれば足ります。まずは結果票の無料説明で、どれを自社で直せるかを聞くこともできるでしょう。判定を見てから、必要なものだけを選んでください。</p>
+
+<h3>結果票を、制作会社にそのまま渡してもいいですか？</h3>
+<p>渡して大丈夫です。結果票は、制作会社にそのまま転送できる書式で作られています。項目ごとの結果と直し方の手順が載っているので、説明の手間も減るでしょう。対策を制作会社に頼むか、スキゼロに頼むかは選べます。保守の契約がある場合は、どこまでが契約の範囲かもあわせて確かめてください。範囲の外の作業は、先に見積もりを出してもらうと安心です。</p>
+
+<h3>直したあと、判定が上がったかはどう確かめますか？</h3>
+<p>同じURLで、もう一度無料簡易診断を受けてください。数十秒で、8項目の判定と総合判定が画面に出ます。結果票の受付は、同じメールアドレスから1日3回まで、同じドメインは1日5回までです。詳細診断を受けた場合は、対策後の再診断が1回無料で付いています。直したところを点検して、判定が上がったことを確かめる仕組みです。直した日と判定を、記録に残しておきましょう。</p>
+
+<h3>画面の判定だけでは、どのプラグインが古いのか分かりませんか？</h3>
+<p>画面に出るのは、判定と短い値までです。古いプラグインの名前は、メールで届く結果票に載せる仕組みになっています。結果票は、受付のメールアドレスあてに送る形です。メールアドレスのドメインがサイトと違う場合は、先に持ち主を確かめます。サイトと同じドメインのメールで受け取るか、確認用のタグをサイトに置く手順です。他人のサイトの詳しい結果は、送らない決まりになっています。</p>
+
+<h2 id="s7">まとめ</h2>
+<p>セキュリティ診断の結果の見方は、総合判定がいちばん悪い項目で決まると知ることから始まります。項目ごとの判定は、日数や版の古さ、見えているかどうか、設定の数で決まっていました。</p>
+<p>「−」は問題なしの印ではなく、外から読み取れなかったか対象外の印です。<span class="mark-yellow">E、D、Cの順に、結果票の手順で直して</span>いきましょう。迷ったときは、結果票の無料説明も使ってください。</p>
+
+    <div class="author"><div><b>この記事を書いた人</b><br>スキゼロ（運営：インフォサクセス）　WordPress制作12年以上、SEO 15年以上。SEO検定1級。<a href="../about.html">運営者情報</a></div></div>
+  </div>
+  <aside class="toc" aria-label="目次"><strong>目次</strong><ol><li><a href="#s1">A〜Eと総合判定</a></li><li><a href="#s2">通信と更新の項目</a></li><li><a href="#s3">見えている情報と設定の項目</a></li><li><a href="#s4">「−」と分からないこと</a></li><li><a href="#s5">直す順番と次の一手</a></li><li><a href="#s6">よくある質問</a></li><li><a href="#s7">まとめ</a></li></ol></aside>
+</div></section>
+<section class="cta-band">
+  <div class="wrap">
+    <div><h2>まずは、今の状態を知るところから。</h2><p>URLを入れるだけで、数十秒で判定が出ます。登録はいりません。</p></div>
+    <a href="../#top" class="btn btn-cta">無料で診断する</a>
+  </div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <a href="../" class="logo"><img class="logo-img" src="../assets/logo.svg?v=20261102a" alt="スキゼロ" width="322" height="100"></a>
+    <nav class="foot-links" aria-label="サイト情報">
+      <a href="../service.html">診断について</a><a href="../price.html">料金</a><a href="../partner.html">制作会社さまへ</a><a href="../blog/index.html">ブログ</a><a href="../faq.html">よくある質問</a><a href="../about.html">運営者情報</a><a href="../contact.html">お問い合わせ</a><a href="../tokushoho.html">特定商取引法に基づく表記</a><a href="../terms.html">利用規約</a><a href="../privacy.html">プライバシーポリシー</a>
+    </nav>
+  </div>
+</footer>
+<script src="../assets/site.js?v=20261106a"></script>
+</body>
+</html>
