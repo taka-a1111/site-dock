@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<!-- BUILD_TAG: 20261106a -->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>ホームページが急に遅い原因と改ざんの関係｜切り分けの順番と疑うべきサイン｜スキゼロ</title>
+<meta name="description" content="ホームページが急に遅いときの原因を、サーバー側とサイトの中に分けて切り分ける順番で解説します。速さの測り方や、改ざんを疑うべきサインと確かめ方、気づいたあとの次の一手も紹介します。">
+<link rel="canonical" href="https://sukizero.com/blog/website-suddenly-slow.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="ホームページが急に遅い原因と改ざんの関係｜切り分けの順番と疑うべきサイン">
+<meta property="og:description" content="ホームページが急に遅いときの原因を、サーバー側とサイトの中に分けて切り分ける順番で解説します。速さの測り方や、改ざんを疑うべきサインと確かめ方、気づいたあとの次の一手も紹介します。">
+<meta property="og:url" content="https://sukizero.com/blog/website-suddenly-slow.html">
+<meta property="og:image" content="https://sukizero.com/blog/img/eyecatch-053-v3.webp">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:site_name" content="スキゼロ">
+<meta property="og:locale" content="ja_JP">
+<meta property="article:published_time" content="2026-12-24">
+<meta property="article:section" content="診断・チェック">
+<meta name="robots" content="max-image-preview:large, max-snippet:-1">
+<link rel="alternate" type="application/rss+xml" title="スキゼロ ブログ" href="https://sukizero.com/feed.xml">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/favicon.svg?v=20261102a" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Zen+Kaku+Gothic+New:wght@700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css?v=20261106a">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "ホームページが急に遅い原因と改ざんの関係｜切り分けの順番と疑うべきサイン", "description": "ホームページが急に遅いときの原因を、サーバー側とサイトの中に分けて切り分ける順番で解説します。速さの測り方や、改ざんを疑うべきサインと確かめ方、気づいたあとの次の一手も紹介します。", "image": "https://sukizero.com/blog/img/eyecatch-053-v3.webp", "datePublished": "2026-12-24", "dateModified": "2026-12-24", "author": {"@type": "Organization", "name": "スキゼロ（インフォサクセス）", "url": "https://sukizero.com/about.html"}, "publisher": {"@type": "Organization", "@id": "https://sukizero.com/#org", "name": "スキゼロ", "url": "https://sukizero.com/", "logo": {"@type": "ImageObject", "url": "https://sukizero.com/assets/logo.svg"}}, "mainEntityOfPage": "https://sukizero.com/blog/website-suddenly-slow.html", "inLanguage": "ja", "articleSection": "診断・チェック", "isPartOf": {"@id": "https://sukizero.com/#website"}}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "PageSpeed Insightsの点数が、測るたびに変わるのはなぜですか？", "acceptedAnswer": {"@type": "Answer", "text": "回線の状態や端末の性能などで、結果がぶれるからです。公式のページも、ページを変えていなくても点数が変わることがあると書いています。1回の点数で良し悪しを決めず、同じ条件で何回か測ってください。点数だけでなく、読み込みの秒数などの指標の値も控えると、傾向をつかめます。急に遅くなった前後で、同じ測り方を続けることが大切でしょう。"}}, {"@type": "Question", "name": "表示が遅いだけで、改ざんされたと考えてよいですか？", "acceptedAnswer": {"@type": "Answer", "text": "遅さだけで、改ざんと決めることはできません。サーバーの混雑や、プラグインの更新、重い画像など、ほかの原因のほうが確かめやすいからです。まず外側から順に切り分け、それでも説明がつかないときに改ざんのサインを見ます。見覚えのないスクリプトや転送、知らない管理者が重なれば、疑いは強まるでしょう。その場合は、記録を残してから制作会社やサーバー会社に相談してください。"}}, {"@type": "Question", "name": "サーバー会社に問い合わせるときは、何を伝えればよいですか？", "acceptedAnswer": {"@type": "Answer", "text": "遅くなった日時、遅いページのURL、使った端末と回線を伝えましょう。PageSpeed Insightsで測った結果も、日時と一緒に添えると話が早く進みます。リソースモニターのグラフに変化があれば、その画面も控えておくと役立つのです。直前にプラグインやテーマを更新したかどうかも、忘れずに書いてください。サーバー会社が見られるのはサーバー側の状態で、サイトの中の作りまでは答えられない場合もあります。"}}, {"@type": "Question", "name": "無料の診断で、表示が遅い原因は分かりますか？", "acceptedAnswer": {"@type": "Answer", "text": "スキゼロの無料簡易診断は、表示の速さを測るものではありません。URLを入れるだけで、外から見える範囲の8項目をA〜Eで判定します。PHPやWordPress本体、プラグインの古さなど、改ざんの入口になりやすい点が分かるのです。速さはPageSpeed Insightsで、守りの状態は診断で、と分けて確かめてください。管理画面やファイルの中は見ないため、改ざんの有無までは分かりません。"}}, {"@type": "Question", "name": "プラグインを全部止めて確かめても、訪問者に影響はありませんか？", "acceptedAnswer": {"@type": "Answer", "text": "管理画面からふつうに停止すると、訪問者が見る画面も変わります。「Health Check &amp; Troubleshooting」なら、止まるのは自分だけです。機能を切るかログアウトするまで、その状態が続くと配布ページに書かれていました。それでも、作業の前にはバックアップを取っておきましょう。不安なときは、制作会社に頼むか、試験用のサイトで試してください。"}}]}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "トップ", "item": "https://sukizero.com/"}, {"@type": "ListItem", "position": 2, "name": "ブログ", "item": "https://sukizero.com/blog/index.html"}, {"@type": "ListItem", "position": 3, "name": "ホームページが急に遅い原因と改ざんの関係｜切り分けの順番と疑うべきサイン"}]}]</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a href="../" class="logo" aria-label="スキゼロ トップへ"><img class="logo-img" src="../assets/logo.svg?v=20261102a" alt="スキゼロ" width="322" height="100"></a>
+    <nav class="gnav" id="gnav" aria-label="メインメニュー"><a href="../service.html">診断について</a><a href="../price.html">料金</a><a href="../partner.html">制作会社さまへ</a><a href="../blog/index.html" class="current" aria-current="page">ブログ</a><a href="../faq.html">よくある質問</a><a href="../#top" class="btn btn-head">無料で診断する</a></nav>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="gnav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg><span>メニュー</span></button>
+  </div>
+</header>
+<main id="main">
+    <div class="page-hero"><div class="wrap">
+    <nav class="crumbs" aria-label="現在地"><a href="../">トップ</a> / <a href="index.html">ブログ</a> / 診断・チェック</nav>
+    <h1><span class="h1-main">ホームページが急に遅い原因と改ざんの関係</span><span class="h1-sub" data-sep="｜">切り分けの順番と疑うべきサイン</span></h1>
+    <p><time datetime="2026-12-24">2026.12.24</time></p>
+    <figure class="eyecatch"><img src="img/eyecatch-053-v3.webp" alt="ホームページが急に遅い原因と改ざんの関係。切り分けの順番と疑うべきサイン" width="1200" height="630"></figure>
+  </div></div>
+<section class="sub-sec"><div class="wrap article">
+  <div class="prose">
+<p>ホームページの表示が急に遅くなり、原因が分からず困っていませんか？</p>
+<p>遅さの原因には、サーバーの混雑や、プラグインの更新、重い画像などがあります。ただ、改ざんで入れられたスクリプトが、表示を重くしていることもあるのです。</p>
+<p>この記事では、<span class="mark-yellow">原因を外側から順に切り分ける手順</span>をまとめました。改ざんを疑うべきサインと、その確かめ方、次の一手も扱います。</p>
+<p>速さの測り方は、Googleの公式ヘルプとweb.devで確かめた範囲だけを書きました。サーバーの画面は、エックスサーバーの公式マニュアルを例にしています。</p>
+
+<h2 id="s1">ホームページが急に遅いと感じたら、まず速さを測って記録する</h2>
+<figure class="fig"><img loading="lazy" decoding="async" src="img/website-suddenly-slow-fig1.webp" alt="ホームページが急に遅いときにまず測る方法を、PageSpeed Insights、Search Console、遅い場面の記録の3枚のカードで横に並べた図" width="1200" height="800"><figcaption>切り分けの前に、今の速さを数字で残します</figcaption></figure>
+<p>ホームページが急に遅いと感じたら、最初にすることは速さを測ることです。<span class="mark-yellow">体感ではなく数字で残しておく</span>と、原因を探す手がかりになります。</p>
+<p>数字があれば、直したあとに速くなったかも比べられるからです。測る道具は、PageSpeed InsightsとSearch Consoleの2つで足ります。あわせて、遅いと感じた場面も書き留めておきましょう。</p>
+
+<h3>PageSpeed Insightsで、利用者の数字と試験の数字を分けて見る</h3>
+<p>PageSpeed Insightsは、URLを入れるとモバイルとパソコンの両方の結果を出します。結果には、2種類の数字が並ぶ仕組みです。1つは、実際の利用者から集めた数字で、過去28日間をまとめた値になります。もう1つは、Lighthouseという道具で読み込みを模擬した試験の数字です。<span class="mark-yellow">昨日からの急な遅さは、試験の数字のほうが早く映し</span>ます。利用者の数字は28日分をまとめているため、変化がゆっくり表れるからです。試験の点数は、90以上が良好、50未満が不良という区分でした。</p>
+<ul class="ref">
+<li>参考：<a href="https://developers.google.com/speed/docs/insights/v5/about?hl=ja" target="_blank" rel="noopener noreferrer nofollow">PageSpeed Insights について｜Google for Developers</a></li>
+</ul>
+
+<h3>Search Consoleで、サイト全体の傾向を見る</h3>
+<p>Search Consoleには、「Core Web Vitals」というレポートがあります。web.devによると、読み込み、操作への反応、表示の安定の3つを測る指標です。良好の目安は、読み込みが2.5秒以内、反応が200ミリ秒以下、ずれが0.1以下でした。元になるのは、実際の利用者の直近28日間のデータです。<span class="mark-yellow">似たページをグループにまとめて判定する</span>ので、遅いページの種類が分かります。データが足りないグループは、表示されません。未登録なら、PageSpeed Insightsの数字を控えましょう。</p>
+<ul class="ref">
+<li>参考：<a href="https://support.google.com/webmasters/answer/9205520" target="_blank" rel="noopener noreferrer nofollow">Core Web Vitals report｜Search Console Help</a></li>
+<li>参考：<a href="https://web.dev/articles/vitals?hl=ja" target="_blank" rel="noopener noreferrer nofollow">Web Vitals｜web.dev</a></li>
+</ul>
+
+<h3>いつ、どの端末で、どのページが遅いかを書き留める</h3>
+<p>数字と一緒に、遅いと感じた日時と場面を控えておきます。パソコンかスマートフォンか、会社の回線か携帯の回線かも書きましょう。<span class="mark-yellow">トップだけ遅いのか、全部のページが遅いのか</span>も大切な手がかりです。PageSpeed Insightsの試験の点数は、ページを変えていなくても実行ごとに変わります。公式のページは、回線の状態や端末の性能などが影響すると説明していました。1回の点数で決めず、同じページを何回か測って控えてください。この記録は、サーバー会社や制作会社に相談するときにも役立つのです。</p>
+<ul class="ref">
+<li>参考：<a href="https://developers.google.com/speed/docs/insights/v5/about?hl=ja" target="_blank" rel="noopener noreferrer nofollow">PageSpeed Insights について｜Google for Developers</a></li>
+</ul>
+
+<h2 id="s2">ホームページが急に遅い原因は、サーバー側かサイトの中かを先に分ける</h2>
+<figure class="fig"><img loading="lazy" decoding="async" src="img/website-suddenly-slow-fig2.webp" alt="ホームページが急に遅い原因を、障害情報やリソースのグラフで見るサーバー側と、直前の更新や画像で見るサイトの中に分けて左右に並べた比較の図" width="1200" height="800"><figcaption>先に、サーバー側かサイトの中かを見極めます</figcaption></figure>
+<p>ホームページが急に遅い原因は、大きく<span class="mark-yellow">サーバー側とサイトの中の2つに分かれ</span>ます。先にどちらかを見極めると、無駄な作業を減らせるのです。</p>
+<p>サーバー側の混雑なら、サイトの中をいくら直しても速くなりません。逆にサイトの中が原因なら、サーバー会社に聞いても答えは出ないでしょう。最初の確かめ方を、順に紹介します。</p>
+
+<h3>サーバー会社の障害・メンテナンス情報を見る</h3>
+<p>最初に、契約しているサーバー会社の障害の情報を開きます。エックスサーバーでは、「障害・メンテナンス情報」というページです。2026年11月28日に開くと、負荷の上昇でアクセスしづらくなった障害が2件載っていました。どちらも決まった番号のサーバーで、10〜20分ほど続いたものでした。<span class="mark-yellow">同じ時間に遅くなっていたなら、サーバー側の原因</span>を疑いましょう。同じサーバーを使うほかの契約者の負荷が、影響することもあるからです。障害が載っていなければ、次の確かめ方へ進んでください。</p>
+<ul class="ref">
+<li>参考：<a href="https://www.xserver.ne.jp/support/information.php" target="_blank" rel="noopener noreferrer nofollow">障害・メンテナンス情報｜エックスサーバー</a></li>
+<li>参考：<a href="https://www.xserver.ne.jp/news_detail.php?view_id=8185" target="_blank" rel="noopener noreferrer nofollow">他ユーザの影響を回避できる「CPU・メモリのリソース保証」機能を導入｜エックスサーバー</a></li>
+</ul>
+
+<h3>リソースモニターで、負荷の増え方を見る</h3>
+<p>エックスサーバーには、「リソースモニター」という画面があります。サーバーパネルから開き、CPU、メモリ、転送量の使い方を確かめられる機能です。旧サーバーパネルでは、過去3か月分を見られると書かれていました。<span class="mark-yellow">遅くなった日から急にグラフが上がっていないか</span>を見てください。web.devは、アクセスが急に増えるとCPUと回線が詰まりやすいと説明しています。応答の始まりが遅いときは、サーバーが上限に近い疑いがあるとも書いていました。グラフが上がっていたら、アクセスが増えた理由を探しましょう。</p>
+<ul class="ref">
+<li>参考：<a href="https://www.xserver.ne.jp/manual/man_server_resource_information.php" target="_blank" rel="noopener noreferrer nofollow">リソースモニター｜エックスサーバー マニュアル</a></li>
+<li>参考：<a href="https://web.dev/articles/overloaded-server?hl=ja" target="_blank" rel="noopener noreferrer nofollow">過負荷状態のサーバーを修正する｜web.dev</a></li>
+</ul>
+
+<h3>全部のページが遅いか、一部のページだけかを比べる</h3>
+<p>文字の少ない軽いページも、同じように遅いかを試してみましょう。軽いページまで遅いなら、サーバー側か、全ページに共通する部品が怪しくなります。共通する部品とは、テーマやプラグイン、ヘッダーに入れた外部のスクリプトなどです。<span class="mark-yellow">特定のページだけ遅いなら、そのページの中身</span>を見直します。大きな画像や埋め込みの動画、地図などが入っていないかを確かめてください。PageSpeed Insightsで、遅いページと軽いページを測り比べるのも有効です。比べた結果も記録に足しておくと、相談するときに伝わりやすくなります。</p>
+
+<h2 id="s3">ホームページが急に遅いとき、サイトの中で見直したい3つの部分</h2>
+<figure class="fig"><img loading="lazy" decoding="async" src="img/website-suddenly-slow-fig3.webp" alt="ホームページが急に遅いときにサイトの中で見直す順番を、直前の更新、大きすぎる画像、外部のスクリプトの3つの番号つきステップで示した図" width="1200" height="800"><figcaption>直前の変更から順に、サイトの中を見直します</figcaption></figure>
+<p>サイトの中が原因なら、<span class="mark-yellow">直前に変えたもの、画像、外部のスクリプト</span>の順に見直します。最近の変更ほど、遅さと結びつきやすいからです。</p>
+<p>WordPressの公式の手引きも、重いテーマや多すぎるプラグインを要因に挙げています。画像の形式や圧縮も、読み込みの時間を左右するとのことでした。どれも、手順を決めれば担当者が自分で確かめられます。作業の前には、バックアップを取っておきましょう。</p>
+<ul class="ref">
+<li>参考：<a href="https://developer.wordpress.org/advanced-administration/performance/optimization/" target="_blank" rel="noopener noreferrer nofollow">Optimization｜Advanced Administration Handbook</a></li>
+</ul>
+
+<h3>① 直前に更新したプラグインやテーマを切り分ける</h3>
+<p>遅くなる直前に、プラグインやテーマを更新したり足したりしていないか思い出しましょう。WordPressの公式の手引きは、プラグインを選んで止めながら比べる方法を勧めています。ただ、公開中のサイトで止めると、訪問者の画面まで変わるのが難点です。「Health Check &amp; Troubleshooting」を使う方法もあります。<span class="mark-yellow">自分のユーザーだけ、プラグインを止めて既定のテーマにする</span>機能です。1つずつ有効に戻せば、原因のプラグインが分かります。終えるときは、機能を切るかログアウトしてください。</p>
+<ul class="ref">
+<li>参考：<a href="https://developer.wordpress.org/advanced-administration/performance/optimization/" target="_blank" rel="noopener noreferrer nofollow">Optimization｜Advanced Administration Handbook</a></li>
+<li>参考：<a href="https://wordpress.org/plugins/health-check/" target="_blank" rel="noopener noreferrer nofollow">Health Check &amp; Troubleshooting｜WordPress.org</a></li>
+<li>参考：<a href="https://make.wordpress.org/support/handbook/appendix/troubleshooting-using-the-health-check/" target="_blank" rel="noopener noreferrer nofollow">Troubleshooting using the Health Check｜Make WordPress Support</a></li>
+</ul>
+
+<h3>② 大きすぎる画像が入っていないかを見る</h3>
+<p>最近のページに、撮ったままの写真を載せていないか確かめましょう。開発チームによると、写真は必要より大きく、Web向けでないことが多いそうです。そのため5.3からは、幅か高さが2560pxを超える画像を自動で縮める仕組みが入りました。ただし、<span class="mark-yellow">縮めたあとでも、表示する大きさより大きい</span>ことがあります。web.devは、Lighthouseの監査で画像の問題を見つける方法を紹介していました。載せる前に、表示する幅に合わせて縮めておくのが近道です。</p>
+<ul class="ref">
+<li>参考：<a href="https://make.wordpress.org/core/2019/10/09/introducing-handling-of-big-images-in-wordpress-5-3/" target="_blank" rel="noopener noreferrer nofollow">Introducing handling of big images in WordPress 5.3｜Make WordPress Core</a></li>
+<li>参考：<a href="https://web.dev/articles/overloaded-server?hl=ja" target="_blank" rel="noopener noreferrer nofollow">過負荷状態のサーバーを修正する｜web.dev</a></li>
+</ul>
+
+<h3>③ 外部のスクリプトが増えていないかを見る</h3>
+<p>外部のスクリプトとは、ほかの会社のサーバーから読み込む部品を指します。web.devの例は、広告、アクセス解析、チャット、共有ボタン、動画の埋め込みなどです。<span class="mark-red"><strong>相手のサーバーが応答しないと、表示が止まることがあり</strong></span>ます。読み込み方によっては、時間切れまで10〜80秒待つ場合もあるそうです。Chromeの開発者ツールの「ネットワーク」パネルでは、読み込んだ先が一覧で分かります。「サードパーティのリクエスト」で絞れば、外からの分だけが残るのです。不要なタグや、役割の重なる部品がないか確かめてください。</p>
+<ul class="ref">
+<li>参考：<a href="https://web.dev/articles/third-party-javascript?hl=ja" target="_blank" rel="noopener noreferrer nofollow">サードパーティの JavaScript のパフォーマンス｜web.dev</a></li>
+<li>参考：<a href="https://developer.chrome.com/docs/devtools/network/reference/?hl=ja" target="_blank" rel="noopener noreferrer nofollow">ネットワーク機能のリファレンス｜Chrome DevTools</a></li>
+</ul>
+
+<h2 id="s4">ホームページが急に遅い原因が、攻撃や大量のアクセスのとき</h2>
+<figure class="fig"><img loading="lazy" decoding="async" src="img/website-suddenly-slow-fig4.webp" alt="ホームページが急に遅いときに負荷が上がった理由を、紹介や広告の心当たりと、同じ場所への大量アクセスの2つの分かれ道で見分け、キャッシュ、ログイン画面の守り、改ざんのサインの確認に進むフローチャート" width="1200" height="800"><figcaption>アクセスログで、負荷が上がった理由を探します</figcaption></figure>
+<p>リソースのグラフが上がっていたら、<span class="mark-yellow">アクセスが増えた理由を確かめ</span>ます。テレビや雑誌での紹介など、喜ばしい理由で増えることもあるのです。</p>
+<p>一方で、ログイン画面を狙う攻撃や、機械による大量の読み込みでも負荷は上がります。どちらなのかは、サーバーのアクセスログを見ると見当がつくでしょう。理由ごとに、打つ手が変わります。</p>
+
+<h3>アクセスログで、どこに読み込みが集まっているかを見る</h3>
+<p>エックスサーバーでは、サーバーパネルの「アクセスログ」で見る形です。日を選んで「表示」を押すか、「ダウンロードする」で保存します。過去30日分を、日別に確かめられるとのことでした。<span class="mark-yellow">遅くなった日に、同じ場所への読み込みが続いていないか</span>を見ましょう。ログイン画面のwp-login.phpへの読み込みが並ぶなら、総当たりの疑いがあります。無関係な検索語での急増も、web.devでは攻撃の兆候の1つでした。ほかのサインは、<a href="website-tampering-check.html">ホームページが改ざんされたかも？確認したい7つのサインと自分でできる確かめ方</a>にまとめています。</p>
+<ul class="ref">
+<li>参考：<a href="https://www.xserver.ne.jp/manual/man_server_log.php" target="_blank" rel="noopener noreferrer nofollow">アクセスログ｜エックスサーバー マニュアル</a></li>
+<li>参考：<a href="https://web.dev/articles/faq-for-hacked-sites?hl=ja" target="_blank" rel="noopener noreferrer nofollow">ハッキングされたサイトに関するよくある質問｜web.dev</a></li>
+</ul>
+
+<h3>失敗に終わる総当たりでも、サイトは重くなる</h3>
+<p>総当たりは、ユーザー名とパスワードの組み合わせを当たるまで試す攻撃です。<span class="mark-red"><strong>攻撃が失敗しても、読み込みの多さでサイトが重くなる</strong></span>と公式の文書は書いています。守りの仕組みをプラグインで入れても、PHPの中で動くため負荷は残るそうです。そのため、PHPより手前のサーバーやCDNで止めるほうが、資源を温存できると説明していました。ログイン画面の守りは、長いパスワードと試行回数の制限が土台になります。ログインに成功した記録に心当たりがなければ、改ざんも疑ってください。</p>
+<ul class="ref">
+<li>参考：<a href="https://developer.wordpress.org/advanced-administration/security/brute-force/" target="_blank" rel="noopener noreferrer nofollow">Brute Force Attacks｜WordPress Developer Resources</a></li>
+</ul>
+
+<h3>紹介などで増えたときは、キャッシュで受け止める</h3>
+<p>心当たりのある紹介や広告で増えたなら、攻撃ではなく、受け止める力の問題です。エックスサーバーのよくある質問は、急なアクセスの集中が障害につながる恐れを挙げていました。対策の1つが、キャッシュの仕組みを使う方法です。<span class="mark-yellow">作ったページを使い回し、毎回の処理を減らす</span>考え方になります。使っていないプラグインの停止と削除や、CDNの利用も挙がっていました。web.devも、急ぎの手として読み込みの回数の制限や、キャッシュの見直しを勧めています。それでも足りなければ、制作会社と相談してプランの見直しも考えましょう。</p>
+<ul class="ref">
+<li>参考：<a href="https://www.xserver.ne.jp/support/faq/service_hp_wp_measures_againstload.php" target="_blank" rel="noopener noreferrer nofollow">WordPressで作ったサイトへのアクセスが増えてきました。負荷対策としてできることはありますか？｜エックスサーバー よくある質問</a></li>
+<li>参考：<a href="https://web.dev/articles/overloaded-server?hl=ja" target="_blank" rel="noopener noreferrer nofollow">過負荷状態のサーバーを修正する｜web.dev</a></li>
+</ul>
+
+<h2 id="s5">ホームページが急に遅いときに、改ざんを疑うべきサインと確かめ方</h2>
+<figure class="fig"><img loading="lazy" decoding="async" src="img/website-suddenly-slow-fig5.webp" alt="ホームページが急に遅いときに改ざんを疑うサインを、見覚えのないスクリプト、別のサイトへの転送、知らないページの増加、知らない管理者などのチェック欄つきで縦に並べた図" width="1200" height="800"><figcaption>サインが重なるときは、慌てず記録を残します</figcaption></figure>
+<p>次のようなサインが重なるときは、<span class="mark-yellow">遅さの裏に改ざんがないか</span>を確かめます。見覚えのないスクリプトや転送、知らないページや管理者、理由の分からないアクセスの急増などです。</p>
+<p>改ざんで入れられたコードは、見た目を変えずに動くこともあります。サインが1つでもあれば、慌てて消さずに記録を残してください。確かめ方は、外から見る方法とサイトの中を見る方法の2つです。</p>
+
+<h3>見覚えのないスクリプトや、別のサイトへの転送がないかを見る</h3>
+<p>Search Consoleのヘルプは、コードを差し込む改ざんの例を2つ挙げています。悪いサイトへの転送と、<span class="mark-red"><strong>閲覧者のブラウザーで仮想通貨の採掘を動かすこと</strong></span>です。見た目が同じでも、裏で余計な処理が動く改ざんがあるということになります。確かめるときは、「ネットワーク」パネルの絞り込みで読み込み先を見てください。入れた覚えのないドメインがあれば、制作会社に何の部品かを聞きましょう。見分け方は、次の記事にまとめました。<a href="website-unwanted-ads.html">ホームページに勝手に変な広告やページが出る原因｜パソコン側かサイトの改ざんかを見分ける方法</a>です。</p>
+<ul class="ref">
+<li>参考：<a href="https://support.google.com/webmasters/answer/9044101?hl=en" target="_blank" rel="noopener noreferrer nofollow">Security issues report｜Search Console Help</a></li>
+</ul>
+
+<h3>知らないページや管理者が増えていないかを見る</h3>
+<p>web.devは、管理者権限で新しく作られたアカウントを、攻撃の兆候に挙げています。<span class="mark-yellow">サイトに不審な新しいページが加わること</span>も、兆候の1つでした。Search Consoleのヘルプも、新しいページを勝手に作る改ざんを説明しています。そのページに、別のサイトへ転送するコードが入る場合もあるそうです。管理画面の「ユーザー」で、知らない管理者がいないか確かめましょう。大量なら、次の記事の手順で進めます。<a href="wordpress-spam-pages.html">WordPressにスパムページが大量に作られたときの対処｜検索結果から消すまでの手順</a>です。</p>
+<ul class="ref">
+<li>参考：<a href="https://web.dev/articles/faq-for-hacked-sites?hl=ja" target="_blank" rel="noopener noreferrer nofollow">ハッキングされたサイトに関するよくある質問｜web.dev</a></li>
+<li>参考：<a href="https://support.google.com/webmasters/answer/9044101?hl=en" target="_blank" rel="noopener noreferrer nofollow">Security issues report｜Search Console Help</a></li>
+</ul>
+
+<h3>疑いが強いときは、記録を残して次の一手に進む</h3>
+<p>WordPress.orgの手引きは、気づいた日時と直前の変更を記録するよう勧めています。調べる前に、感染したままでもバックアップを取るとのことでした。.htaccessやfunctions.phpなどは、念入りに見るよう書かれています。運営者の自社サイトの点検でも、uploadsのフォルダにPHPのファイルがないかを確かめました。<span class="mark-yellow">共有のサーバーでは、ほかのサイトにも影響が出ている</span>場合があるそうです。改ざんと分かったら、<a href="website-tampering-recovery.html">ホームページ改ざんの復旧手順｜発見から再発防止まで</a>に沿って進めてください。</p>
+<ul class="ref">
+<li>参考：<a href="https://wordpress.org/documentation/article/faq-my-site-was-hacked/" target="_blank" rel="noopener noreferrer nofollow">Help I think I’ve been hacked｜WordPress.org Documentation</a></li>
+</ul>
+
+<div class="art-cta"><strong>改ざんの入口になりやすい古さを、外から確かめませんか</strong><p>URLを入れるだけで、PHPやWordPress本体、プラグインなど8項目を無料で判定します。無料簡易診断が見るのは、外から見える範囲だけです。表示の速さは測りません。結果票（A4・全8ページ）は、受付のメールアドレスあてにお送りします。詳しく調べたい場合は、詳細診断（29,800円・税込）も選べます。</p><a class="btn btn-cta" href="../#top">無料で診断する</a></div>
+
+<h2 id="s6">ホームページが急に遅いときに関するよくある質問</h2>
+
+<h3>PageSpeed Insightsの点数が、測るたびに変わるのはなぜですか？</h3>
+<p>回線の状態や端末の性能などで、結果がぶれるからです。公式のページも、ページを変えていなくても点数が変わることがあると書いています。1回の点数で良し悪しを決めず、同じ条件で何回か測ってください。点数だけでなく、読み込みの秒数などの指標の値も控えると、傾向をつかめます。急に遅くなった前後で、同じ測り方を続けることが大切でしょう。</p>
+
+<h3>表示が遅いだけで、改ざんされたと考えてよいですか？</h3>
+<p>遅さだけで、改ざんと決めることはできません。サーバーの混雑や、プラグインの更新、重い画像など、ほかの原因のほうが確かめやすいからです。まず外側から順に切り分け、それでも説明がつかないときに改ざんのサインを見ます。見覚えのないスクリプトや転送、知らない管理者が重なれば、疑いは強まるでしょう。その場合は、記録を残してから制作会社やサーバー会社に相談してください。</p>
+
+<h3>サーバー会社に問い合わせるときは、何を伝えればよいですか？</h3>
+<p>遅くなった日時、遅いページのURL、使った端末と回線を伝えましょう。PageSpeed Insightsで測った結果も、日時と一緒に添えると話が早く進みます。リソースモニターのグラフに変化があれば、その画面も控えておくと役立つのです。直前にプラグインやテーマを更新したかどうかも、忘れずに書いてください。サーバー会社が見られるのはサーバー側の状態で、サイトの中の作りまでは答えられない場合もあります。</p>
+
+<h3>無料の診断で、表示が遅い原因は分かりますか？</h3>
+<p>スキゼロの無料簡易診断は、表示の速さを測るものではありません。URLを入れるだけで、外から見える範囲の8項目をA〜Eで判定します。PHPやWordPress本体、プラグインの古さなど、改ざんの入口になりやすい点が分かるのです。速さはPageSpeed Insightsで、守りの状態は診断で、と分けて確かめてください。管理画面やファイルの中は見ないため、改ざんの有無までは分かりません。</p>
+
+<h3>プラグインを全部止めて確かめても、訪問者に影響はありませんか？</h3>
+<p>管理画面からふつうに停止すると、訪問者が見る画面も変わります。「Health Check &amp; Troubleshooting」なら、止まるのは自分だけです。機能を切るかログアウトするまで、その状態が続くと配布ページに書かれていました。それでも、作業の前にはバックアップを取っておきましょう。不安なときは、制作会社に頼むか、試験用のサイトで試してください。</p>
+
+<h2 id="s7">まとめ</h2>
+<p>ホームページが急に遅いときは、まず速さを測り、日時や場面と一緒に記録します。そのうえで、サーバー側か、サイトの中かを分けていくのが近道です。</p>
+<p><span class="mark-yellow">直前の変更、画像、外部のスクリプト、アクセスの増加</span>の順に見ていきましょう。見覚えのないスクリプトや転送、知らないページや管理者があれば、改ざんを疑ってください。気づいたら、慌てて消さずに記録を残すことから始めます。</p>
+
+    <div class="author"><div><b>この記事を書いた人</b><br>スキゼロ（運営：インフォサクセス）　WordPress制作12年以上、SEO 15年以上。SEO検定1級。<a href="../about.html">運営者情報</a></div></div>
+  </div>
+  <aside class="toc" aria-label="目次"><strong>目次</strong><ol><li><a href="#s1">まず速さを測って記録する</a></li><li><a href="#s2">サーバー側かサイトの中か</a></li><li><a href="#s3">サイトの中で見直す3つ</a></li><li><a href="#s4">攻撃や大量のアクセス</a></li><li><a href="#s5">改ざんを疑うサイン</a></li><li><a href="#s6">よくある質問</a></li><li><a href="#s7">まとめ</a></li></ol></aside>
+</div></section>
+<section class="cta-band">
+  <div class="wrap">
+    <div><h2>まずは、今の状態を知るところから。</h2><p>URLを入れるだけで、数十秒で判定が出ます。登録はいりません。</p></div>
+    <a href="../#top" class="btn btn-cta">無料で診断する</a>
+  </div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <a href="../" class="logo"><img class="logo-img" src="../assets/logo.svg?v=20261102a" alt="スキゼロ" width="322" height="100"></a>
+    <nav class="foot-links" aria-label="サイト情報">
+      <a href="../service.html">診断について</a><a href="../price.html">料金</a><a href="../partner.html">制作会社さまへ</a><a href="../blog/index.html">ブログ</a><a href="../faq.html">よくある質問</a><a href="../about.html">運営者情報</a><a href="../contact.html">お問い合わせ</a><a href="../tokushoho.html">特定商取引法に基づく表記</a><a href="../terms.html">利用規約</a><a href="../privacy.html">プライバシーポリシー</a>
+    </nav>
+  </div>
+</footer>
+<script src="../assets/site.js?v=20261106a"></script>
+</body>
+</html>
