@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<!-- BUILD_TAG: 20261106a -->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>WordPressのコメント欄はスパム対策のために閉じるべき？｜会社のサイトの判断と閉じ方、開けておくときの設定｜スキゼロ</title>
+<meta name="description" content="WordPressのコメント欄はスパム対策のために閉じるべきかを、会社のサイトの判断の基準から解説します。ディスカッション設定と一括編集での閉じ方、開けておくときの承認制やリンクの数の設定、溜まったスパムの片付け方も紹介します。">
+<link rel="canonical" href="https://sukizero.com/blog/wordpress-comment-spam.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="WordPressのコメント欄はスパム対策のために閉じるべき？｜会社のサイトの判断と閉じ方、開けておくときの設定">
+<meta property="og:description" content="WordPressのコメント欄はスパム対策のために閉じるべきかを、会社のサイトの判断の基準から解説します。ディスカッション設定と一括編集での閉じ方、開けておくときの承認制やリンクの数の設定、溜まったスパムの片付け方も紹介します。">
+<meta property="og:url" content="https://sukizero.com/blog/wordpress-comment-spam.html">
+<meta property="og:image" content="https://sukizero.com/blog/img/eyecatch-057-v3.webp">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:site_name" content="スキゼロ">
+<meta property="og:locale" content="ja_JP">
+<meta property="article:published_time" content="2026-12-28">
+<meta property="article:section" content="WordPress・プラグイン">
+<meta name="robots" content="max-image-preview:large, max-snippet:-1">
+<link rel="alternate" type="application/rss+xml" title="スキゼロ ブログ" href="https://sukizero.com/feed.xml">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/favicon.svg?v=20261102a" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Zen+Kaku+Gothic+New:wght@700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css?v=20261106a">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "WordPressのコメント欄はスパム対策のために閉じるべき？｜会社のサイトの判断と閉じ方、開けておくときの設定", "description": "WordPressのコメント欄はスパム対策のために閉じるべきかを、会社のサイトの判断の基準から解説します。ディスカッション設定と一括編集での閉じ方、開けておくときの承認制やリンクの数の設定、溜まったスパムの片付け方も紹介します。", "image": "https://sukizero.com/blog/img/eyecatch-057-v3.webp", "datePublished": "2026-12-28", "dateModified": "2026-12-28", "author": {"@type": "Organization", "name": "スキゼロ（インフォサクセス）", "url": "https://sukizero.com/about.html"}, "publisher": {"@type": "Organization", "@id": "https://sukizero.com/#org", "name": "スキゼロ", "url": "https://sukizero.com/", "logo": {"@type": "ImageObject", "url": "https://sukizero.com/assets/logo.svg"}}, "mainEntityOfPage": "https://sukizero.com/blog/wordpress-comment-spam.html", "inLanguage": "ja", "articleSection": "WordPress・プラグイン", "isPartOf": {"@id": "https://sukizero.com/#website"}}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "コメント欄を閉じると、今までのコメントは消えますか？", "acceptedAnswer": {"@type": "Answer", "text": "消えません。閉じると、新しいコメントと返信を受け付けなくなるだけです。編集画面の「ディスカッション」にも、既存のコメントは表示されたままと書かれています。表示されているスパムは、閉じたあとに「コメント」の画面で外してください。本物のコメントだけを残す形にできます。古いやり取りを見せたくない場合は、1件ずつゴミ箱へ移しましょう。"}}, {"@type": "Question", "name": "固定ページのコメント欄も閉じる必要がありますか？", "acceptedAnswer": {"@type": "Answer", "text": "新しく作る固定ページは、WordPress 7.1.5ではコメントを閉じた状態で始まります。ただし、個別に設定を変えたページは、開いたままのこともあるのです。「固定ページ一覧」でも、「一括操作」の「編集」から「コメント」を選べます。投稿と同じ手順で、「許可しない」にそろえておくと安心でしょう。会社の案内やアクセスのページは、とくに見ておいてください。"}}, {"@type": "Question", "name": "Akismetは、会社のサイトでも無料で使えますか？", "acceptedAnswer": {"@type": "Answer", "text": "無料の鍵は、個人の非商用のサイトに限られています。Akismetの案内では、事業やサービスの宣伝をするサイトは商用の扱いです。広告のコードやアフィリエイトのリンクがあるサイトも、同じ扱いでした。決まりに反すると、知らせなしで止められると書かれています。会社のサイトで使うなら、有料のプランを選んでください。費用をかけたくない場合は、コメント欄を閉じるのが手堅いでしょう。"}}, {"@type": "Question", "name": "お問い合わせフォームのスパムも、同じ設定で止まりますか？", "acceptedAnswer": {"@type": "Answer", "text": "コメントの設定だけでは足りません。「ディスカッション」の画面は、WordPressのコメントのための設定です。お問い合わせフォームは、フォームのプラグインの側で対策を足します。自動返信の悪用やボットの送信など、フォームならではの被害もあるのです。自動返信の見直しやボットの判定を、別に確かめてください。コメント欄を閉じても、フォームのスパムは減らないと考えておきましょう。"}}, {"@type": "Question", "name": "無料の診断で、コメント欄のスパム対策は分かりますか？", "acceptedAnswer": {"@type": "Answer", "text": "スキゼロの無料簡易診断は、コメント欄の設定を判定の項目に入れていません。見るのは、WordPress本体やプラグインの版、ログイン名の見え方など8項目です。どれも外から見える範囲だけで、管理画面の中は見ない作りになります。コメント欄の設定は、この記事の手順で管理画面から確かめてください。結果票（A4・全8ページ）では、脆弱性情報（NVD）との照合も行っています。外からの診断と中の点検を、組み合わせて使いましょう。"}}]}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "トップ", "item": "https://sukizero.com/"}, {"@type": "ListItem", "position": 2, "name": "ブログ", "item": "https://sukizero.com/blog/index.html"}, {"@type": "ListItem", "position": 3, "name": "WordPressのコメント欄はスパム対策のために閉じるべき？｜会社のサイトの判断と閉じ方、開けておくときの設定"}]}]</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a href="../" class="logo" aria-label="スキゼロ トップへ"><img class="logo-img" src="../assets/logo.svg?v=20261102a" alt="スキゼロ" width="322" height="100"></a>
+    <nav class="gnav" id="gnav" aria-label="メインメニュー"><a href="../service.html">診断について</a><a href="../price.html">料金</a><a href="../partner.html">制作会社さまへ</a><a href="../blog/index.html" class="current" aria-current="page">ブログ</a><a href="../faq.html">よくある質問</a><a href="../#top" class="btn btn-head">無料で診断する</a></nav>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="gnav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg><span>メニュー</span></button>
+  </div>
+</header>
+<main id="main">
+    <div class="page-hero"><div class="wrap">
+    <nav class="crumbs" aria-label="現在地"><a href="../">トップ</a> / <a href="index.html">ブログ</a> / WordPress・プラグイン</nav>
+    <h1><span class="h1-main">WordPressのコメント欄はスパム対策のために閉じるべき？</span><span class="h1-sub" data-sep="｜">会社のサイトの判断と閉じ方、開けておくときの設定</span></h1>
+    <p><time datetime="2026-12-28">2026.12.28</time></p>
+    <figure class="eyecatch"><img src="img/eyecatch-057-v3.webp" alt="WordPressのコメント欄はスパム対策のために閉じるべきか。会社のサイトの判断と閉じ方、開けておくときの設定" width="1200" height="630"></figure>
+  </div></div>
+<section class="sub-sec"><div class="wrap article">
+  <div class="prose">
+<p>会社のWordPressのコメント欄に、英語の宣伝や怪しいリンクばかり届いて困っていませんか？</p>
+<p>コメントのスパムは、会社を名指しで狙ったものとは限りません。WordPressの公式の手引きは、多くのサイトにまとめて送られるものだと説明しています。</p>
+<p>この記事では、<span class="mark-yellow">コメント欄を閉じるか開けておくかの決め方</span>を先にまとめました。閉じる手順、開けておくときの設定、溜まったスパムの片付け方も順に紹介します。</p>
+<p>画面の名前は、WordPress 7.1.5の日本語版の表記です。2026年11月28日に、公式の資料と配布ファイルで確かめました。</p>
+
+<h2 id="s1">WordPressのコメント欄にスパムが届く理由と、会社のサイトでの考え方</h2>
+<figure class="fig"><img loading="lazy" decoding="async" src="img/wordpress-comment-spam-fig1.webp" alt="WordPressのコメント欄にスパムが届く理由を、リンクを置くための投稿、訪問者と検索への影響、会社のサイトで要る場面の少なさ、の3枚のカードで横に並べた図" width="1200" height="800"><figcaption>スパムの狙いはリンクで、会社のサイトでは閉じる選択も取れます</figcaption></figure>
+<p>WordPressのコメント欄にスパムが届くのは、そこがリンクを置ける場所だからです。<span class="mark-yellow">会社を名指しで狙っているわけではなく</span>、多くのサイトへまとめて送られています。</p>
+<p>会社のサイトでは、コメント欄がなくても困らない場合が多いでしょう。まずはスパムの狙いと、放置したときの影響から見ていきます。閉じるか開けておくかは、そのあとで決めれば十分です。</p>
+
+<h3>スパムコメントは、リンクを置くためにまとめて送られる</h3>
+<p>WordPressの公式の手引きは、スパムを宣伝などの目的で送られる望まれない投稿と説明しています。コメント欄では、話と関係のない文や怪しいリンク、同じ語の繰り返しとして現れるそうです。送る側の多くは、特定のサイトを狙っていません。多くのサイトへまとめて投稿し、<span class="mark-yellow">できるだけ多くの場所にリンクを置く</span>のが目的とされています。小さな会社のサイトにも届くのは、そのためです。届く数が多くても、自社だけが狙われたと心配しなくてよいでしょう。</p>
+<ul class="ref">
+<li>参考：<a href="https://wordpress.org/documentation/article/comment-spam/" target="_blank" rel="noopener noreferrer nofollow">Understanding comment spam｜WordPress.org Documentation</a></li>
+</ul>
+
+<h3>放置すると、訪問者と検索の両方に響く</h3>
+<p>承認したスパムが表示されたままだと、訪問者は怪しいリンクを目にします。手入れの届いていないサイトだという印象も、与えてしまうでしょう。Googleの検索の公式の資料も、開いたコメント欄はスパムに使われやすいと注意しています。対策として、<span class="mark-yellow">信用できない投稿のリンクにnofollowかugc</span>を付けることを勧めていました。WordPressは5.3から、コメントのリンクにugcを付ける仕組みを入れています。ただし、リンクが残る限り、訪問者が開いてしまうおそれは消えません。</p>
+<ul class="ref">
+<li>参考：<a href="https://developers.google.com/search/docs/monitor-debug/prevent-abuse" target="_blank" rel="noopener noreferrer nofollow">Prevent user-generated spam on your site and platform｜Google Search Central</a></li>
+<li>参考：<a href="https://make.wordpress.org/core/2019/10/03/wp-5-3-introduces-new-functions-to-add-ugc-attribute-to-links-and-implements-it-to-comments/" target="_blank" rel="noopener noreferrer nofollow">WP 5.3 introduces new functions to add UGC attribute to links, and implements it to comments｜Make WordPress Core</a></li>
+</ul>
+
+<h3>会社のサイトでコメント欄が要る場面は少ない</h3>
+<p>会社のサイトの記事は、お知らせや事例の紹介が中心になりがちです。読んだ人の質問は、問い合わせの窓口で受けても困らない場合が多いでしょう。公式の手引きも、<span class="mark-yellow">コメントが要らない投稿では、完全に止める</span>方法を挙げています。閉じても、これまでに承認したコメントは表示されたままです。一方で、コメントで読者と交流しているなら、開けておく理由になります。問い合わせの窓口にも、別の形のスパムは届くのです。<a href="contact-form-spam.html">お問い合わせフォームがスパムに使われるのを防ぐ方法｜自動返信の悪用と5つの対策</a>で対策を紹介しました。</p>
+<ul class="ref">
+<li>参考：<a href="https://wordpress.org/documentation/article/comment-spam/" target="_blank" rel="noopener noreferrer nofollow">Understanding comment spam｜WordPress.org Documentation</a></li>
+</ul>
+
+<h2 id="s2">WordPressのコメント欄をスパム対策で閉じるかを決める3つの問い</h2>
+<figure class="fig"><img loading="lazy" decoding="async" src="img/wordpress-comment-spam-fig2.webp" alt="WordPressのコメント欄を閉じるかを、本物のコメントが届いているか、返事をする担当がいるか、預かる情報を扱えるか、の3つの分かれ道で判断するフローチャート" width="1200" height="800"><figcaption>3つの問いのどれかが「いいえ」なら、閉じる側に寄せます</figcaption></figure>
+<p>コメント欄を閉じるかどうかは、<span class="mark-yellow">スパムの量より、使い道があるかで決め</span>ます。スパムが少なくても、使っていない窓口なら閉じて困りません。逆に、お客さまの声が届く場なら、守りを固めて残す道もあります。</p>
+<p>迷うときは、次の3つの問いに順に答えてみてください。1つでも「いいえ」なら、閉じる側に寄せるのが手堅いでしょう。開けておく場合も、手入れにかかる手間を先に見込めます。</p>
+
+<h3>① この1年で、本物のコメントが届いたか</h3>
+<p>管理画面の「コメント」を開き、「承認済み」の一覧を見てください。お客さまや取引先からの本物のコメントが、どれだけあったかを数えます。1年で1件もなければ、コメント欄は使われていないと考えてよいでしょう。「スパム」の一覧ばかり増えているなら、<span class="mark-yellow">守る手間だけがかかっている状態</span>です。記事の種類ごとに分けて見ると、判断しやすくなります。お知らせの記事だけ閉じる、という決め方もできるのです。迷ったら、閉じておいて必要になったら開け直せます。</p>
+
+<h3>② コメントに目を通して返事をする担当はいるか</h3>
+<p>コメント欄を開けておくと、承認や返事の作業が続きます。承認制にすれば、表示の前に誰かが確かめる必要があるのです。担当が決まっていないと、承認待ちのコメントが何か月も残りかねません。質問に返事がないままだと、かえって印象を下げるでしょう。「ディスカッション」の設定では、<span class="mark-yellow">承認待ちになったときにメールで知らせる</span>欄を選べます。知らせの届く先は、「一般」の設定にある管理者のメールアドレスです。退職した人のアドレスのままなら、直しておきましょう。</p>
+<ul class="ref">
+<li>参考：<a href="https://wordpress.org/documentation/article/settings-discussion-screen/" target="_blank" rel="noopener noreferrer nofollow">Settings Discussion Screen｜WordPress.org Documentation</a></li>
+</ul>
+
+<h3>③ 名前とメールアドレスを預かる準備はあるか</h3>
+<p>WordPressの初期の設定では、コメントに名前とメールアドレスの入力が要ります。「コメントの投稿者の名前とメールアドレスの入力を必須にする」が最初から有効だからです。コメント欄を開けておくと、投稿した人の情報がサイトに溜まっていきます。<span class="mark-yellow">個人情報を預かる窓口が1つ増える</span>と考えてください。その扱いを、個人情報保護方針で説明できるかも判断の材料になるでしょう。使っていないなら、閉じて預かる情報を減らすのも1つの守りです。</p>
+<ul class="ref">
+<li>参考：<a href="https://wordpress.org/documentation/article/settings-discussion-screen/" target="_blank" rel="noopener noreferrer nofollow">Settings Discussion Screen｜WordPress.org Documentation</a></li>
+</ul>
+
+<h2 id="s3">WordPressのコメント欄を閉じてスパムを止める手順</h2>
+<figure class="fig"><img loading="lazy" decoding="async" src="img/wordpress-comment-spam-fig3.webp" alt="WordPressのコメント欄を閉じる手順を、ディスカッションの設定、投稿一覧での一括編集、固定ページの確認、ピンバックの停止、の4つの番号つきステップで示した図" width="1200" height="800"><figcaption>設定の変更と、公開済みの投稿の一括編集を両方行います</figcaption></figure>
+<p>コメント欄を閉じる作業は、<span class="mark-yellow">設定の変更と、公開済みの投稿の手直し</span>の2つです。設定を変えるだけでは、作業の半分しか終わりません。</p>
+<p>どちらも管理画面から行え、ファイルを触る必要はないのです。作業の前には、念のためバックアップを取っておくと安心でしょう。トラックバックとピンバックも、同じ流れで止められます。公開済みの記事が多いサイトでも、一括編集を使えば短い時間で済むのです。</p>
+
+<h3>「ディスカッション」の設定で、新しい投稿のコメントを止める</h3>
+<p>管理画面の「設定」から「ディスカッション」を開きます。一番上の「デフォルトの投稿設定」に、3つのチェック欄が並んでいるはずです。「新しい投稿へのコメントを許可する」の印を外し、「変更を保存」を押してください。あわせて、「古い投稿のコメントを自動的に閉じる」も使えます。日数を入れておくと、その日数を過ぎた投稿のコメント欄が閉じる仕組みです。初期の設定では外れているので、自分で印を付けます。<span class="mark-yellow">開けておく場合の保険としても役に立つ</span>でしょう。</p>
+<ul class="ref">
+<li>参考：<a href="https://wordpress.org/documentation/article/settings-discussion-screen/" target="_blank" rel="noopener noreferrer nofollow">Settings Discussion Screen｜WordPress.org Documentation</a></li>
+</ul>
+
+<h3>公開済みの投稿は「一括編集」でまとめて閉じる</h3>
+<p><span class="mark-red"><strong>設定を変えても、公開済みの投稿のコメント欄は開いたまま</strong></span>です。設定の画面にも、変更は新しい投稿にだけ適用されると書かれています。「投稿一覧」で投稿を選び、「一括操作」の「編集」を選んで「適用」を押しましょう。開いた欄で「コメント」を「許可しない」に変え、「更新」を押します。「表示オプション」で1ページの件数を増やすと、まとめて選べて便利です。1件だけなら、編集画面の「ディスカッション」で「受け付けません」を選んでください。</p>
+<ul class="ref">
+<li>参考：<a href="https://wordpress.org/documentation/article/posts-screen/" target="_blank" rel="noopener noreferrer nofollow">Posts screen｜WordPress.org Documentation</a></li>
+<li>参考：<a href="https://wordpress.org/documentation/article/comment-spam/" target="_blank" rel="noopener noreferrer nofollow">Understanding comment spam｜WordPress.org Documentation</a></li>
+</ul>
+
+<h3>トラックバック・ピンバックも、同じ2か所で止める</h3>
+<p>トラックバックとピンバックは、ほかのブログからリンクされたことを知らせる仕組みです。受け付けると、その知らせがコメント欄に並びます。止めるには、「デフォルトの投稿設定」の2つ目の欄の印を外しましょう。「他のブログからの通知 (ピンバック・トラックバック) を受け付ける」という欄です。公開済みの投稿は、「一括編集」の「トラックバック/ピンバック」を「許可しない」にします。<span class="mark-yellow">ピンバックの受け口になるxmlrpc.php</span>の扱いは、<a href="wordpress-xmlrpc.html">WordPressのxmlrpc.phpとは？止めるべきかの判断と安全な止め方</a>で紹介しました。</p>
+<ul class="ref">
+<li>参考：<a href="https://wordpress.org/documentation/article/trackbacks-and-pingbacks/" target="_blank" rel="noopener noreferrer nofollow">Trackbacks and Pingbacks｜WordPress.org Documentation</a></li>
+<li>参考：<a href="https://wordpress.org/documentation/article/settings-discussion-screen/" target="_blank" rel="noopener noreferrer nofollow">Settings Discussion Screen｜WordPress.org Documentation</a></li>
+</ul>
+
+<h2 id="s4">WordPressのコメント欄を開けておくときのスパム対策の設定</h2>
+<figure class="fig"><img loading="lazy" decoding="async" src="img/wordpress-comment-spam-fig4.webp" alt="WordPressのコメント欄を開けておくときの設定を、手動の承認、承認済みの投稿者、リンクの数、承認待ちの語、許可されない語、判定の道具、サーバーの制限の7つのチェック欄で縦に並べた図" width="1200" height="800"><figcaption>表示の前に止める設定から順に見直します</figcaption></figure>
+<p>開けておくなら、<span class="mark-yellow">スパムが表示される前に止める設定</span>を重ねます。WordPressの「ディスカッション」の画面だけでも、かなりの部分を絞れるのです。</p>
+<p>Googleの検索の資料も、手動の承認でスパムをかなり減らせると書いていました。足りない分は、判定の道具やサーバーの機能で補いましょう。設定を変えたら、自分で試しに投稿して動きを確かめてください。</p>
+<ul class="ref">
+<li>参考：<a href="https://developers.google.com/search/docs/monitor-debug/prevent-abuse" target="_blank" rel="noopener noreferrer nofollow">Prevent user-generated spam on your site and platform｜Google Search Central</a></li>
+</ul>
+
+<h3>承認制にして、表示の前に人の目を通す</h3>
+<p>「ディスカッション」の「コメント表示条件」には、2つのチェック欄が並ぶ形です。1つ目の「コメントの手動承認を必須にする」は、初期の設定では外れています。印を付けると、管理者が承認するまで、どのコメントも表示されません。2つ目は、前に承認された人のコメントだけを自動で表示する欄です。こちらは初期の設定で有効で、知らない相手のコメントは承認待ちになります。<span class="mark-yellow">会社のサイトなら、1つ目にも印を付ける</span>と安心でしょう。</p>
+<ul class="ref">
+<li>参考：<a href="https://wordpress.org/documentation/article/settings-discussion-screen/" target="_blank" rel="noopener noreferrer nofollow">Settings Discussion Screen｜WordPress.org Documentation</a></li>
+</ul>
+
+<h3>リンクの数とキーワードで、承認待ちに回す</h3>
+<p>「コメントモデレーション」には、リンクの数で承認待ちにする欄があります。WordPress 7.1.5の初期の値は2で、リンクが2個以上なら承認待ちになる作りです。下の大きな欄に語やIPアドレスを1行ずつ書くと、含むコメントが承認待ちに回ります。語は単語の途中にも当たり、「press」は「WordPress」にも当たるそうです。その下の「コメント内で許可されないキーワード」は、扱いが違います。<span class="mark-red"><strong>当てはまったコメントは、承認待ちを通らずゴミ箱へ</strong></span>入るのです。本物のコメントを消さないよう、語は絞って入れてください。</p>
+<ul class="ref">
+<li>参考：<a href="https://wordpress.org/documentation/article/comment-moderation/" target="_blank" rel="noopener noreferrer nofollow">Comment moderation｜WordPress.org Documentation</a></li>
+</ul>
+
+<h3>Akismetなどの判定の道具と、サーバーの制限を足す</h3>
+<p>設定で絞りきれない分は、判定の道具とサーバーの機能で補います。Akismetは、スパムを自動で見分けるWordPressのプラグインです。無料の鍵は個人の非商用のサイト向けで、会社の宣伝をするサイトは有料になります。2026年11月28日時点で、商用のProは年払いで月9.95米ドルでした。エックスサーバーには、「コメント・トラックバック制限設定」があります。<span class="mark-yellow">スパムの投稿があると一時的に止める項目</span>は、初期の設定でオンです。国外からの投稿を止める項目はオフで、要らなければオンにするよう勧めています。</p>
+<ul class="ref">
+<li>参考：<a href="https://akismet.com/getting-started/free-or-paid/" target="_blank" rel="noopener noreferrer nofollow">Should I choose a free or paid subscription?｜Akismet</a></li>
+<li>参考：<a href="https://akismet.com/pricing/" target="_blank" rel="noopener noreferrer nofollow">Pricing｜Akismet</a></li>
+<li>参考：<a href="https://www.xserver.ne.jp/manual/man_server_wpsecurity.php" target="_blank" rel="noopener noreferrer nofollow">WordPressセキュリティ設定｜エックスサーバー マニュアル</a></li>
+</ul>
+
+<h2 id="s5">WordPressに溜まったスパムコメントを片付ける手順と、そのあとの見張り</h2>
+<figure class="fig"><img loading="lazy" decoding="async" src="img/wordpress-comment-spam-fig5.webp" alt="WordPressに溜まったスパムコメントの片付け方を、スパムの一覧はまとめて削除、承認待ちの一覧は1件ずつ見分ける、の左右に分けて比べた図" width="1200" height="800"><figcaption>スパムの一覧と承認待ちの一覧で、片付け方を変えます</figcaption></figure>
+<p>溜まったスパムコメントは、<span class="mark-yellow">一覧ごとに片付け方を変える</span>と早く済みます。「スパム」に入ったものはまとめて消し、「承認待ち」は中身を見て分けましょう。</p>
+<p>片付ける前に、閉じるか開けておくかの設定を先に済ませてください。入口を絞らないと、消したそばからまた溜まるからです。片付けたあとも、月に1回ほど一覧を見る習慣を付けると安心でしょう。</p>
+
+<h3>「スパム」の一覧は、中身を少し見てからまとめて消す</h3>
+<p>管理画面の「コメント」を開くと、上に「承認待ち」「スパム」などの絞り込みが並びます。「スパム」を押し、本物のコメントが紛れていないかを数件見てください。件数は、「スパム」の横のかっこ内の数字で分かります。紛れていたら、その行の「スパム解除」で一覧から戻しましょう。確かめたら、「スパムをすべて削除」のボタンを押します。<span class="mark-yellow">選んでいないものも含めて、すべて消える</span>ボタンです。完全に消えて戻せないので、気になる場合は先にバックアップを取ってください。</p>
+<ul class="ref">
+<li>参考：<a href="https://wordpress.org/documentation/article/comments-screen/" target="_blank" rel="noopener noreferrer nofollow">Comments screen｜WordPress.org Documentation</a></li>
+</ul>
+
+<h3>「承認待ち」に残ったものは、1件ずつ見分ける</h3>
+<p>「承認待ち」には、設定で止めたコメントが並びます。本物のお客さまの声と、スパムが混ざっている一覧です。宣伝の文や話と関係のないリンクがあれば、その行の「スパム」を押しましょう。数が多いときは、チェック欄で選んで「一括操作」の「スパムとしてマーク」を使えます。「承認」や「ゴミ箱へ移動」も、同じ場所から選べるのです。判断に迷うものは、承認せずに残しておいても構いません。<span class="mark-yellow">本物のコメントは承認し、返事を付けて</span>おきましょう。</p>
+<ul class="ref">
+<li>参考：<a href="https://wordpress.org/documentation/article/comments-screen/" target="_blank" rel="noopener noreferrer nofollow">Comments screen｜WordPress.org Documentation</a></li>
+</ul>
+
+<h3>承認済みのスパムが表示されていたら、外して記録する</h3>
+<p>「承認済み」の一覧に、スパムが混ざっていないかも確かめましょう。開けていた期間に承認したものは、今もページに表示されています。<span class="mark-red"><strong>表示されたままの怪しいリンクは、訪問者が開くおそれがある</strong></span>のです。見つけたら行の「スパム」を押して外し、付いていた投稿を控えておきます。コメントではなく、知らないページが大量に増えているなら別の問題です。<a href="wordpress-spam-pages.html">WordPressにスパムページが大量に作られたときの対処｜検索結果から消すまでの手順</a>で扱いました。</p>
+
+<div class="art-cta"><strong>コメント欄の外にある弱点も、外から確かめませんか</strong><p>URLを入れるだけで、WordPress本体やプラグイン、ログイン名の見え方など8項目を無料で判定します。無料簡易診断が見るのは、外から見える範囲だけです。コメント欄の設定や、溜まったコメントの中身は見ません。結果票（A4・全8ページ）は、受付のメールアドレスあてにお送りします。</p><a class="btn btn-cta" href="../#top">無料で診断する</a></div>
+
+<h2 id="s6">WordPressのコメント欄のスパム対策に関するよくある質問</h2>
+
+<h3>コメント欄を閉じると、今までのコメントは消えますか？</h3>
+<p>消えません。閉じると、新しいコメントと返信を受け付けなくなるだけです。編集画面の「ディスカッション」にも、既存のコメントは表示されたままと書かれています。表示されているスパムは、閉じたあとに「コメント」の画面で外してください。本物のコメントだけを残す形にできます。古いやり取りを見せたくない場合は、1件ずつゴミ箱へ移しましょう。</p>
+
+<h3>固定ページのコメント欄も閉じる必要がありますか？</h3>
+<p>新しく作る固定ページは、WordPress 7.1.5ではコメントを閉じた状態で始まります。ただし、個別に設定を変えたページは、開いたままのこともあるのです。「固定ページ一覧」でも、「一括操作」の「編集」から「コメント」を選べます。投稿と同じ手順で、「許可しない」にそろえておくと安心でしょう。会社の案内やアクセスのページは、とくに見ておいてください。</p>
+
+<h3>Akismetは、会社のサイトでも無料で使えますか？</h3>
+<p>無料の鍵は、個人の非商用のサイトに限られています。Akismetの案内では、事業やサービスの宣伝をするサイトは商用の扱いです。広告のコードやアフィリエイトのリンクがあるサイトも、同じ扱いでした。決まりに反すると、知らせなしで止められると書かれています。会社のサイトで使うなら、有料のプランを選んでください。費用をかけたくない場合は、コメント欄を閉じるのが手堅いでしょう。</p>
+
+<h3>お問い合わせフォームのスパムも、同じ設定で止まりますか？</h3>
+<p>コメントの設定だけでは足りません。「ディスカッション」の画面は、WordPressのコメントのための設定です。お問い合わせフォームは、フォームのプラグインの側で対策を足します。自動返信の悪用やボットの送信など、フォームならではの被害もあるのです。自動返信の見直しやボットの判定を、別に確かめてください。コメント欄を閉じても、フォームのスパムは減らないと考えておきましょう。</p>
+
+<h3>無料の診断で、コメント欄のスパム対策は分かりますか？</h3>
+<p>スキゼロの無料簡易診断は、コメント欄の設定を判定の項目に入れていません。見るのは、WordPress本体やプラグインの版、ログイン名の見え方など8項目です。どれも外から見える範囲だけで、管理画面の中は見ない作りになります。コメント欄の設定は、この記事の手順で管理画面から確かめてください。結果票（A4・全8ページ）では、脆弱性情報（NVD）との照合も行っています。外からの診断と中の点検を、組み合わせて使いましょう。</p>
+
+<h2 id="s7">まとめ</h2>
+<p>会社のWordPressのコメント欄は、使い道がなければ閉じるのが手堅い選択です。閉じるときは、「ディスカッション」の設定と、公開済みの投稿の「一括編集」の両方を行います。</p>
+<p>開けておくなら、<span class="mark-yellow">承認制とリンクの数、キーワードの一覧</span>を組み合わせましょう。溜まったスパムは、一覧ごとに片付け方を変えると早く済みます。月に1回、「承認待ち」と「スパム」の一覧を見る日を決めておいてください。</p>
+
+    <div class="author"><div><b>この記事を書いた人</b><br>スキゼロ（運営：インフォサクセス）　WordPress制作12年以上、SEO 15年以上。SEO検定1級。<a href="../about.html">運営者情報</a></div></div>
+  </div>
+  <aside class="toc" aria-label="目次"><strong>目次</strong><ol><li><a href="#s1">スパムが届く理由と考え方</a></li><li><a href="#s2">閉じるかを決める3つの問い</a></li><li><a href="#s3">閉じる手順</a></li><li><a href="#s4">開けておくときの設定</a></li><li><a href="#s5">溜まったスパムの片付け方</a></li><li><a href="#s6">よくある質問</a></li><li><a href="#s7">まとめ</a></li></ol></aside>
+</div></section>
+<section class="cta-band">
+  <div class="wrap">
+    <div><h2>まずは、今の状態を知るところから。</h2><p>URLを入れるだけで、数十秒で判定が出ます。登録はいりません。</p></div>
+    <a href="../#top" class="btn btn-cta">無料で診断する</a>
+  </div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <a href="../" class="logo"><img class="logo-img" src="../assets/logo.svg?v=20261102a" alt="スキゼロ" width="322" height="100"></a>
+    <nav class="foot-links" aria-label="サイト情報">
+      <a href="../service.html">診断について</a><a href="../price.html">料金</a><a href="../partner.html">制作会社さまへ</a><a href="../blog/index.html">ブログ</a><a href="../faq.html">よくある質問</a><a href="../about.html">運営者情報</a><a href="../contact.html">お問い合わせ</a><a href="../tokushoho.html">特定商取引法に基づく表記</a><a href="../terms.html">利用規約</a><a href="../privacy.html">プライバシーポリシー</a>
+    </nav>
+  </div>
+</footer>
+<script src="../assets/site.js?v=20261106a"></script>
+</body>
+</html>
