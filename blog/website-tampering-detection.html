@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<!-- BUILD_TAG: 20261106a -->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>改ざん検知でホームページを毎日チェックする仕組み｜外から見る方法と中から見る方法の組み合わせ方｜スキゼロ</title>
+<meta name="description" content="改ざん検知の仕組みを、外から画面を見る方法と中からファイルを見る方法に分けて解説します。毎日回すときの見る場所・頻度・担当の決め方と、知らせを受けたときの動き方、検知の限界も紹介します。">
+<link rel="canonical" href="https://sukizero.com/blog/website-tampering-detection.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="改ざん検知でホームページを毎日チェックする仕組み｜外から見る方法と中から見る方法の組み合わせ方">
+<meta property="og:description" content="改ざん検知の仕組みを、外から画面を見る方法と中からファイルを見る方法に分けて解説します。毎日回すときの見る場所・頻度・担当の決め方と、知らせを受けたときの動き方、検知の限界も紹介します。">
+<meta property="og:url" content="https://sukizero.com/blog/website-tampering-detection.html">
+<meta property="og:image" content="https://sukizero.com/blog/img/eyecatch-060-v3.webp">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:site_name" content="スキゼロ">
+<meta property="og:locale" content="ja_JP">
+<meta property="article:published_time" content="2026-12-31">
+<meta property="article:section" content="診断・チェック">
+<meta name="robots" content="max-image-preview:large, max-snippet:-1">
+<link rel="alternate" type="application/rss+xml" title="スキゼロ ブログ" href="https://sukizero.com/feed.xml">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/favicon.svg?v=20261102a" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Zen+Kaku+Gothic+New:wght@700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css?v=20261106a">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "改ざん検知でホームページを毎日チェックする仕組み｜外から見る方法と中から見る方法の組み合わせ方", "description": "改ざん検知の仕組みを、外から画面を見る方法と中からファイルを見る方法に分けて解説します。毎日回すときの見る場所・頻度・担当の決め方と、知らせを受けたときの動き方、検知の限界も紹介します。", "image": "https://sukizero.com/blog/img/eyecatch-060-v3.webp", "datePublished": "2026-12-31", "dateModified": "2026-12-31", "author": {"@type": "Organization", "name": "スキゼロ（インフォサクセス）", "url": "https://sukizero.com/about.html"}, "publisher": {"@type": "Organization", "@id": "https://sukizero.com/#org", "name": "スキゼロ", "url": "https://sukizero.com/", "logo": {"@type": "ImageObject", "url": "https://sukizero.com/assets/logo.svg"}}, "mainEntityOfPage": "https://sukizero.com/blog/website-tampering-detection.html", "inLanguage": "ja", "articleSection": "診断・チェック", "isPartOf": {"@id": "https://sukizero.com/#website"}}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "改ざん検知の仕組みは、小さな会社のホームページにも要りますか？", "acceptedAnswer": {"@type": "Answer", "text": "要ると考えてください。JPCERT/CCの四半期レポートでも、2026年7〜9月の改ざんの報告は600件を超えていました。改ざんは、見た目を変えずに裏でリンクを足す形もあるため、規模に関係なく気づきにくいのです。まずは、Search Consoleの登録と、メッセージのメール転送から始めるとよいでしょう。外からの見張りを、手軽に1つ足せます。"}}, {"@type": "Question", "name": "サーバーに入れなくても、できる改ざん検知はありますか？", "acceptedAnswer": {"@type": "Answer", "text": "外から見る方法なら、サーバーに入る権限がなくても始められます。Search Consoleや、セーフブラウジングのサイトステータスがその例です。トップや入力画面を毎日開き、前の日と見比べるだけでも、気づける変化はあるでしょう。ただし、サーバーの中に置かれたファイルは、外からは見えません。中は、制作会社やサーバー会社に見てもらう形を考えてください。"}}, {"@type": "Question", "name": "改ざん検知のプラグインとサーバーの機能は、両方要りますか？", "acceptedAnswer": {"@type": "Answer", "text": "見る場所が違うので、組み合わせる意味はあります。エックスサーバーのWeb改ざん検知設定は、指定したURLからリンクをたどって診断する機能です。Wordfence Securityのようなプラグインは、ファイルを公式のものと比べます。ページを見る側とファイルを見る側に分かれるため、重ねても役割はぶつかりません。WordPressの公式の手引きは、見張りを攻撃者に止められにくい形で動かすよう勧めています。"}}, {"@type": "Question", "name": "毎日チェックするのが難しいときは、どうすればよいですか？", "acceptedAnswer": {"@type": "Answer", "text": "人が毎日見るのが難しければ、自動で知らせが届く形を先に作りましょう。Search Consoleのメッセージの転送や、サーバー会社の検知の機能がその例です。人が見る点検は、JPCERT/CCの目安にある週に1回から始めても構いません。続けられない頻度を決めるより、無理のない頻度で記録を残すほうが役に立ちます。自社で回せないときは、保守を頼んでいる制作会社に、見張りの範囲を相談してください。"}}, {"@type": "Question", "name": "スキゼロの無料簡易診断で、改ざんされたかどうか分かりますか？", "acceptedAnswer": {"@type": "Answer", "text": "分かりません。無料簡易診断は、外から見える範囲だけを見て、8項目をA〜Eで判定するものです。管理画面やファイル、データベースの中は見ないため、改ざんの有無は判定しません。分かるのは、PHPや本体、プラグインの古さなど、改ざんの入口になりやすい弱点です。改ざん検知の仕組みと組み合わせて、入口の点検に使ってください。"}}]}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "トップ", "item": "https://sukizero.com/"}, {"@type": "ListItem", "position": 2, "name": "ブログ", "item": "https://sukizero.com/blog/index.html"}, {"@type": "ListItem", "position": 3, "name": "改ざん検知でホームページを毎日チェックする仕組み｜外から見る方法と中から見る方法の組み合わせ方"}]}]</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a href="../" class="logo" aria-label="スキゼロ トップへ"><img class="logo-img" src="../assets/logo.svg?v=20261102a" alt="スキゼロ" width="322" height="100"></a>
+    <nav class="gnav" id="gnav" aria-label="メインメニュー"><a href="../service.html">診断について</a><a href="../price.html">料金</a><a href="../partner.html">制作会社さまへ</a><a href="../blog/index.html" class="current" aria-current="page">ブログ</a><a href="../faq.html">よくある質問</a><a href="../#top" class="btn btn-head">無料で診断する</a></nav>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="gnav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg><span>メニュー</span></button>
+  </div>
+</header>
+<main id="main">
+    <div class="page-hero"><div class="wrap">
+    <nav class="crumbs" aria-label="現在地"><a href="../">トップ</a> / <a href="index.html">ブログ</a> / 診断・チェック</nav>
+    <h1><span class="h1-main">改ざん検知でホームページを毎日チェックする仕組み</span><span class="h1-sub" data-sep="｜">外から見る方法と中から見る方法の組み合わせ方</span></h1>
+    <p><time datetime="2026-12-31">2026.12.31</time></p>
+    <figure class="eyecatch"><img src="img/eyecatch-060-v3.webp" alt="改ざん検知でホームページを毎日チェックする仕組み。外から見る方法と中から見る方法の組み合わせ方" width="1200" height="630"></figure>
+  </div></div>
+<section class="sub-sec"><div class="wrap article">
+  <div class="prose">
+<p>ホームページが改ざんされても、気づくまでに何日もかかったらどうしようと不安になっていませんか？</p>
+<p>改ざんの中には、画面の見た目を変えずに、裏でリンクやスクリプトを足すものがあります。たまに開いて眺めるだけでは、見落としやすいのです。</p>
+<p>この記事では、<span class="mark-yellow">改ざん検知を毎日回す仕組みの組み方</span>をまとめました。外から見る方法と中から見る方法の違い、通知を受けたときの動き方、検知の限界も扱います。</p>
+<p>内容は、警察庁やIPA、JPCERT/CC、Googleなどの公式の資料で確かめました。サーバーの機能は、エックスサーバーの公式マニュアルを例にしています。画面の名前や数字は、2026年11月29日に確かめたものです。</p>
+
+<h2 id="s1">改ざん検知とは？外から見る方法と中から見る方法の違い</h2>
+<figure class="fig"><img loading="lazy" decoding="async" src="img/website-tampering-detection-fig1.webp" alt="改ざん検知の2つの方法を、訪問者と同じ画面を見る外からの方法と、サーバーのファイルを見る中からの方法に分けて左右に並べた比較の図" width="1200" height="800"><figcaption>見る場所が違うので、2つを組み合わせます</figcaption></figure>
+<p>改ざん検知とは、ホームページが書き換えられたことに早く気づくための仕組みです。大きく、<span class="mark-yellow">外から画面を見る方法と、中からファイルを見る方法</span>の2つに分かれます。</p>
+<p>外から見る方法は、訪問者と同じ立場でページを開いて変化を探すやり方です。中から見る方法は、サーバーに置いたファイルそのものの変化を調べます。見える範囲が違うので、片方だけでは見落としが残るのです。</p>
+
+<h3>外から見る方法は、訪問者が見る画面の変化を探す</h3>
+<p>警察庁は、改ざんを見つけるための着眼点を挙げています。会員の入力画面や購入画面に、不審なJavaScriptが置かれていないかが1つ目です。入力画面が不正なURLになっていないか、いつもと違う画面が出ていないかも挙がっていました。<span class="mark-yellow">どれも、サイトの外からページを開けば確かめられる</span>項目になります。WordPressの公式の手引きも、外から見張るサービスを挙げていました。書き換えや、不正なコードの埋め込みに気づけるという説明です。</p>
+<ul class="ref">
+<li>参考：<a href="https://www.npa.go.jp/bureau/cyber/countermeasures/hacked-website.html" target="_blank" rel="noopener noreferrer nofollow">ウェブサイト改ざん対策｜警察庁</a></li>
+<li>参考：<a href="https://developer.wordpress.org/advanced-administration/security/hardening/" target="_blank" rel="noopener noreferrer nofollow">Hardening WordPress｜WordPress Developer Resources</a></li>
+</ul>
+
+<h3>中から見る方法は、サーバーのファイルの変化を探す</h3>
+<p>WordPressの公式の手引きは、攻撃があるとログやファイルに跡が残ると書いています。新しく足されたファイルや、書き換えられたファイルがその跡です。中から見る方法は、<span class="mark-yellow">サーバーに置いたファイルの変化を直接探す</span>やり方になります。画面に出てこない裏口のファイルにも、気づける点が強みです。その代わり、サーバーに入る権限や、コマンドを動かせる環境が要ります。手引きは、見張りの仕組みを攻撃者に止められにくい形で動かすことも勧めていました。</p>
+<ul class="ref">
+<li>参考：<a href="https://developer.wordpress.org/advanced-administration/security/hardening/" target="_blank" rel="noopener noreferrer nofollow">Hardening WordPress｜WordPress Developer Resources</a></li>
+</ul>
+
+<h3>見た目を変えない改ざんがあるため、両方を組み合わせる</h3>
+<p>2026年7〜9月のWebサイト改ざんの報告は、JPCERT/CCの四半期レポートで603件でした。前の四半期の181件から、大きく増えています。<span class="mark-red"><strong>HTMLが非表示のまま5,000行以上埋め込まれた例</strong></span>も報告されました。海外のカジノのサイトなどへのリンクで、画面を眺めても見えない形です。こうした書き換えは、ページのソースを前と比べるか、ファイルの変化を見れば気づけます。外と中の両方を見る形にしておくと、見落としを減らせるでしょう。</p>
+<ul class="ref">
+<li>参考：<a href="https://www.jpcert.or.jp/qr/2026/QR_FY2026-Q2.pdf" target="_blank" rel="noopener noreferrer nofollow">JPCERT/CC 四半期レポート［2026年7月1日～2026年9月30日］｜JPCERT/CC</a></li>
+</ul>
+
+<h2 id="s2">外から見る改ざん検知の3つの方法</h2>
+<figure class="fig"><img loading="lazy" decoding="async" src="img/website-tampering-detection-fig2.webp" alt="外から見る改ざん検知の方法を、ページの中身とリンクの比較、Search Consoleのセキュリティの問題、セーフブラウジングのサイトステータスの3枚のカードで横に並べた図" width="1200" height="800"><figcaption>サーバーに入らなくても、外から見張れます</figcaption></figure>
+<p>外から見る改ざん検知は、<span class="mark-yellow">サーバーに入らなくても始められる</span>のが強みです。ページの中身を比べる方法と、Googleの仕組みを借りる方法があります。</p>
+<p>どれも、管理画面やFTPのパスワードを渡さずに使える方法です。そのぶん、見えるのは公開されている部分に限られます。サーバーの中のファイルは、中から見る方法で補いましょう。</p>
+
+<h3>① ページの中身とリンク、スクリプトの変化を比べる</h3>
+<p><span class="mark-yellow">毎日同じページのHTMLを取って、前の日と比べる</span>と、足されたリンクやスクリプトに気づけます。先に見たいのは、トップページと、問い合わせなどの入力画面です。警察庁が着眼点に挙げたのも、入力画面の不審なJavaScriptでした。外から読み込む部品の読み込み先が、見覚えのないドメインに変わっていないかも見ます。条件によって別のサイトへ移す改ざんもあるため、スマートフォンからも開きましょう。サインの見分け方は、<a href="website-tampering-check.html">ホームページが改ざんされたかも？確認したい7つのサインと自分でできる確かめ方</a>にまとめています。</p>
+<ul class="ref">
+<li>参考：<a href="https://www.npa.go.jp/bureau/cyber/countermeasures/hacked-website.html" target="_blank" rel="noopener noreferrer nofollow">ウェブサイト改ざん対策｜警察庁</a></li>
+</ul>
+
+<h3>② Search Consoleの「セキュリティの問題」とメッセージを受け取る</h3>
+<p>Googleがマルウェアを見つけると、Search Consoleのメッセージに通知が出ます。メッセージをメールに転送する設定にすれば、すぐに気づけるとのことでした。「セキュリティの問題」のレポートには、ハッキングされたコンテンツなどの3つの分類があります。問題がなければ、緑色のチェックマークが表示される仕組みです。ただし、<span class="mark-yellow">一覧は網羅的ではなく、ページの見本だけ</span>が載ると書かれていました。運営者も、自社のサイトをSearch Consoleに登録しています。</p>
+<ul class="ref">
+<li>参考：<a href="https://developers.google.com/search/docs/monitor-debug/security/prevent-malware?hl=ja" target="_blank" rel="noopener noreferrer nofollow">マルウェアへの感染を防止する｜Google 検索セントラル</a></li>
+<li>参考：<a href="https://support.google.com/webmasters/answer/9044101?hl=ja" target="_blank" rel="noopener noreferrer nofollow">セキュリティの問題レポート｜Search Console ヘルプ</a></li>
+</ul>
+
+<h3>③ セーフブラウジングのサイトステータスで、Googleの判定を見る</h3>
+<p>Googleの透明性レポートには、セーフブラウジングの「サイトステータス」というツールがあります。URLやドメインを入れると、そのページの最新の分析結果が返ってくる仕組みです。2017年3月の公式ブログは、ページを開かずに安全かどうかを確かめられると説明していました。<span class="mark-yellow">自社のサイトが危ないと判定されていないか</span>を、外から見る手段になります。載るのはGoogleの分析の結果なので、何も出なくても無事とは言い切れません。</p>
+<ul class="ref">
+<li>参考：<a href="https://developers.google.com/search/blog/2017/03/updates-to-google-safe-browsings-site?hl=ja" target="_blank" rel="noopener noreferrer nofollow">Google セーフ ブラウジングのサイト ステータス ツールの更新｜Google 検索セントラル ブログ</a></li>
+</ul>
+
+<h2 id="s3">中から見る改ざん検知の3つの方法</h2>
+<figure class="fig"><img loading="lazy" decoding="async" src="img/website-tampering-detection-fig3.webp" alt="中から見る改ざん検知の方法を、ハッシュの一覧の比較、WordPress本体とプラグインの照合、更新日時とログの確認の3段に分けて縦に並べた一覧の図" width="1200" height="800"><figcaption>変わったファイルと、増えたファイルを見つけます</figcaption></figure>
+<p>中から見る改ざん検知は、ハッシュの比較、公式の値との照合、更新日時とログの3つが柱です。<span class="mark-yellow">変わったファイルと、増えたファイルを見つける</span>のが共通の目的になります。</p>
+<p>どれも、サーバーに入る権限や、コマンドを動かせる環境があると進めやすい方法です。自分で扱えないときは、制作会社やサーバー会社に頼む部分になるでしょう。試す前に、ファイルとデータベースのバックアップを取ってください。</p>
+
+<h3>① ハッシュの一覧を作り、前の日と比べる</h3>
+<p>JPCERT/CCは、Webサーバ上のファイルを点検する方法を示しています。ファイル名、サイズ、更新日時、ハッシュ値の一覧を作り、バックアップと比べるやり方です。ハッシュ値は、ファイルの中身から計算した値で、中身が変われば値も変わります。<span class="mark-yellow">この一覧を毎日作り、前の日と比べれば</span>、自動の見張りとして使えるのです。WordPressの公式の手引きは、diffやGitなどの道具を例に挙げています。見る対象は、PHPのように実行されるファイルに絞る考え方です。</p>
+<ul class="ref">
+<li>参考：<a href="https://www.jpcert.or.jp/pr/2016/pr160004.html" target="_blank" rel="noopener noreferrer nofollow">注意喚起「サイバー攻撃に備えてWebサイトの定期的な点検を」｜JPCERT/CC</a></li>
+<li>参考：<a href="https://developer.wordpress.org/advanced-administration/security/hardening/" target="_blank" rel="noopener noreferrer nofollow">Hardening WordPress｜WordPress Developer Resources</a></li>
+</ul>
+
+<h3>② WordPress本体とプラグインを、公式の値と照合する</h3>
+<p>WP-CLIという道具には、「wp core verify-checksums」があります。WordPress.orgから今の版のハッシュ値を取り寄せ、本体のファイルと照合するコマンドです。プラグインには、「wp plugin verify-checksums」が用意されています。<span class="mark-yellow">比べる相手はWordPress.orgの値</span>なので、そこで配られていないものは照合できません。管理画面で使うなら、Wordfence Securityにも、公式のファイルと比べる検査があります。</p>
+<ul class="ref">
+<li>参考：<a href="https://developer.wordpress.org/cli/commands/core/verify-checksums/" target="_blank" rel="noopener noreferrer nofollow">wp core verify-checksums｜WP-CLI Command｜WordPress Developer Resources</a></li>
+<li>参考：<a href="https://developer.wordpress.org/cli/commands/plugin/verify-checksums/" target="_blank" rel="noopener noreferrer nofollow">wp plugin verify-checksums｜WP-CLI Command｜WordPress Developer Resources</a></li>
+<li>参考：<a href="https://wordpress.org/plugins/wordfence/" target="_blank" rel="noopener noreferrer nofollow">Wordfence Security｜WordPress.org</a></li>
+</ul>
+
+<h3>③ 更新日時とログで、いつ何が起きたかを見る</h3>
+<p>IPAは、「安全なウェブサイトの運用管理に向けての20ヶ条」を公開しています。その中で、ログの保管と定期的な確認を求めていました。ログを見ることが、不審な動きに気づくきっかけになるという説明です。IPAは、アクセスログから攻撃の跡を探すツールも公開しています。<span class="mark-yellow">ファイルの更新日時と、同じ時刻のログを突き合わせる</span>と、入られた経路の見当がつくでしょう。JPCERT/CCも、接続元のIPアドレスや時刻、要求されたURLを見るよう挙げていました。</p>
+<ul class="ref">
+<li>参考：<a href="https://www.ipa.go.jp/security/vuln/websecurity/sitecheck.html" target="_blank" rel="noopener noreferrer nofollow">安全なウェブサイトの運用管理に向けての20ヶ条 〜セキュリティ対策のチェックポイント〜｜IPA</a></li>
+<li>参考：<a href="https://www.jpcert.or.jp/at/2016/at160047.html" target="_blank" rel="noopener noreferrer nofollow">Web サイト改ざんに関する注意喚起｜JPCERT/CC</a></li>
+</ul>
+
+<h2 id="s4">改ざん検知を毎日回す仕組みの組み方</h2>
+<figure class="fig"><img loading="lazy" decoding="async" src="img/website-tampering-detection-fig4.webp" alt="改ざん検知を毎日回す仕組みの組み方を、見る場所を決める、頻度を決める、知らせを受ける人を決めるの3つの番号つきステップで示した図" width="1200" height="800"><figcaption>どこを、どの頻度で、誰が見るかを先に決めます</figcaption></figure>
+<p>改ざん検知を毎日回すには、<span class="mark-yellow">どこを、どの頻度で、誰が見るか</span>を先に決めます。道具を入れるだけでは、届いた知らせが読まれずに終わることがあるからです。</p>
+<p>自動で毎日見る部分と、人が週に1回見る部分に分けると続けやすくなります。JPCERT/CCは2016年の注意喚起で、ファイルの確認を1週間に1回程度としていました。毎日の自動の見張りは、その間を埋める役目です。組み方の例を、表にまとめました。</p>
+<table>
+<tr><th>見る場所</th><th>方法</th><th>頻度の例</th></tr>
+<tr><td>トップページと入力画面</td><td>HTMLを前の日と比べる、サーバー会社の検知の機能</td><td>毎日（自動）</td></tr>
+<tr><td>Googleの判定</td><td>Search Consoleのメッセージをメールで受け取る</td><td>届いたとき</td></tr>
+<tr><td>WordPress本体とプラグイン</td><td>wp core verify-checksums などで照合する</td><td>毎日（自動）</td></tr>
+<tr><td>サーバーのPHPのファイル</td><td>ハッシュの一覧を作って比べる</td><td>毎日（自動）</td></tr>
+<tr><td>ログと結果の記録</td><td>人が開いて、知らせと突き合わせる</td><td>週に1回</td></tr>
+</table>
+<ul class="ref">
+<li>参考：<a href="https://www.jpcert.or.jp/pr/2016/pr160004.html" target="_blank" rel="noopener noreferrer nofollow">注意喚起「サイバー攻撃に備えてWebサイトの定期的な点検を」｜JPCERT/CC</a></li>
+</ul>
+
+<h3>毎日見る場所は、トップと入力画面とPHPのファイルから選ぶ</h3>
+<p>すべてのページを毎日見ようとすると、手間も知らせも増えすぎます。先に選びたいのは、訪問者が最初に開くトップページと、問い合わせなどの入力画面です。警察庁の着眼点でも、入力画面の不審なJavaScriptが挙がっていました。中から見るなら、WordPress本体とプラグインの照合が手軽でしょう。<span class="mark-yellow">ハッシュの比較は、PHPのファイルに絞る</span>と、画像を足しただけの知らせが出ません。運営者の自社サイトの点検でも、uploadsのフォルダにPHPのファイルがないかを確かめました。</p>
+<ul class="ref">
+<li>参考：<a href="https://www.npa.go.jp/bureau/cyber/countermeasures/hacked-website.html" target="_blank" rel="noopener noreferrer nofollow">ウェブサイト改ざん対策｜警察庁</a></li>
+</ul>
+
+<h3>毎日の自動の見張りは、サーバーの機能やCronで動かす</h3>
+<p>エックスサーバーには、「Web改ざん検知設定」という機能があります。1日1回、指定したURLからリンクをたどり、30ページ分を診断する仕組みです。改ざんやマルウェアなどを確認すると、通知のメールが届きます。2026年11月29日の時点で、対象はビジネスプラン、設定できるのは1サイトだけでした。自分で組むなら、「Cron設定」で決まった時刻にコマンドを動かせます。<span class="mark-yellow">Cronの結果を通知のアドレスに送る</span>設定もあるので、照合の結果を毎朝メールで受け取れるのです。</p>
+<ul class="ref">
+<li>参考：<a href="https://www.xserver.ne.jp/manual/man_server_security_scan.php" target="_blank" rel="noopener noreferrer nofollow">Web改ざん検知設定｜エックスサーバー マニュアル</a></li>
+<li>参考：<a href="https://www.xserver.ne.jp/manual/man_program_cron.php" target="_blank" rel="noopener noreferrer nofollow">Cron設定｜エックスサーバー マニュアル</a></li>
+</ul>
+
+<h3>知らせを受ける人と、相談する先を決めておく</h3>
+<p>知らせのメールは、1人だけでなく2人以上が受け取る形にしましょう。担当者が休みの日にも、誰かが気づけるからです。<span class="mark-red"><strong>知らせを読む人が決まっていないと、検知は役に立ちません</strong></span>。JPCERT/CCは、緊急時の手順や対応者の連絡先を、前もって確かめるよう勧めています。WordPressの公式の手引きは、決まった保守の間は見張りを止める考え方でした。無駄な知らせを避けるためです。作業の予定は、受け取る人にも共有してください。</p>
+<ul class="ref">
+<li>参考：<a href="https://www.jpcert.or.jp/pr/2016/pr160004.html" target="_blank" rel="noopener noreferrer nofollow">注意喚起「サイバー攻撃に備えてWebサイトの定期的な点検を」｜JPCERT/CC</a></li>
+<li>参考：<a href="https://developer.wordpress.org/advanced-administration/security/hardening/" target="_blank" rel="noopener noreferrer nofollow">Hardening WordPress｜WordPress Developer Resources</a></li>
+</ul>
+
+<h2 id="s5">改ざん検知の知らせを受けたときの動き方と、検知の限界</h2>
+<figure class="fig"><img loading="lazy" decoding="async" src="img/website-tampering-detection-fig5.webp" alt="改ざん検知の知らせを受けたときの動き方を、予定していた作業による変更か、見覚えのないファイルや読み込み先があるかの2つの分かれ道で見分けるフローチャート" width="1200" height="800"><figcaption>慌てて消さず、予定の作業かどうかから確かめます</figcaption></figure>
+<p>改ざん検知の知らせが届いたら、まず<span class="mark-yellow">予定していた変更かどうか</span>を確かめます。自分たちの更新による知らせなら、記録を残して閉じれば足りるでしょう。</p>
+<p>心当たりのない変更なら、慌てて消さずに記録を残してください。消してしまうと、入られた経路を調べる手がかりまで失われるからです。あわせて、検知の仕組みでは分からないことも知っておきましょう。</p>
+
+<h3>知らせが来たら、予定の作業か、本当の書き換えかを見分ける</h3>
+<p>本体やプラグインを更新した日は、ファイルの変化の知らせが届いて当然です。まず、知らせの時刻と、作業した時刻を比べましょう。照合のコマンドも、意図して手を入れたファイルは合わないと出ます。公式の例でも、readme.htmlなどが合わないと出て、外す指定をすると成功と出ていました。<span class="mark-yellow">心当たりのないPHPのファイルや、見覚えのない読み込み先</span>があれば、本物の書き換えを疑います。判断がつかないときは、そのファイルを消さずに制作会社に見てもらうのが安全です。</p>
+<ul class="ref">
+<li>参考：<a href="https://developer.wordpress.org/cli/commands/core/verify-checksums/" target="_blank" rel="noopener noreferrer nofollow">wp core verify-checksums｜WP-CLI Command｜WordPress Developer Resources</a></li>
+</ul>
+
+<h3>書き換えと分かったら、記録を残して相談する</h3>
+<p>書き換えと分かったら、画面の写し、知らせのメール、気づいた日時を残します。ファイルは消す前に、名前と場所、更新日時を控えてください。IPAの20ヶ条は、改ざんを見つけたらJPCERT/CCの窓口に連絡するよう案内しています。<span class="mark-yellow">気づくのが早いほど、戻せるバックアップも残りやすい</span>道理です。運営者の自社サイトでは、自動バックアップがWebデータ7日分、データベース14日分でした。戻し方は、<a href="website-tampering-recovery.html">ホームページ改ざんの復旧手順｜発見から再発防止まで</a>を見てください。</p>
+<ul class="ref">
+<li>参考：<a href="https://www.ipa.go.jp/security/vuln/websecurity/sitecheck.html" target="_blank" rel="noopener noreferrer nofollow">安全なウェブサイトの運用管理に向けての20ヶ条 〜セキュリティ対策のチェックポイント〜｜IPA</a></li>
+</ul>
+
+<h3>検知は守りではなく、見ている範囲の外は分からない</h3>
+<p><span class="mark-red"><strong>改ざん検知は、書き換えを止める仕組みではありません</strong></span>。書き換えられたあとに、早く気づくための道具です。WordPressの公式の手引きも、安全対策は危険をなくすのではなく減らすものだと書いています。見ている範囲の外も分かりません。エックスサーバーの機能が1日に見るのは、リンクをたどった30ページ分です。Search Consoleの一覧も、問題のあるページの見本だけが載ると書かれています。入口をふさぐ設定は、<a href="tampering-recurrence-prevention.html">改ざんの再発防止で見直す5つの設定｜復旧のあとの確かめ方と続け方</a>を見てください。</p>
+<ul class="ref">
+<li>参考：<a href="https://developer.wordpress.org/advanced-administration/security/hardening/" target="_blank" rel="noopener noreferrer nofollow">Hardening WordPress｜WordPress Developer Resources</a></li>
+<li>参考：<a href="https://www.xserver.ne.jp/manual/man_server_security_scan.php" target="_blank" rel="noopener noreferrer nofollow">Web改ざん検知設定｜エックスサーバー マニュアル</a></li>
+<li>参考：<a href="https://support.google.com/webmasters/answer/9044101?hl=ja" target="_blank" rel="noopener noreferrer nofollow">セキュリティの問題レポート｜Search Console ヘルプ</a></li>
+</ul>
+
+<div class="art-cta"><strong>外から見える弱点を、まず無料で確かめませんか</strong><p>スキゼロの無料簡易診断は、URLを入れるだけで、PHPやWordPress本体、プラグインなど8項目をA〜Eで判定します。見るのは外から見える範囲だけで、ファイルの改ざんの有無は調べません。結果票（A4・全8ページ）は、受付のメールアドレスあてにお送りします。今の状態を見たうえで続けて見ていきたい場合は、定期診断（ライト月4,980円・スタンダード月19,800円、税込）もあります。</p><a class="btn btn-cta" href="../#top">無料で診断する</a></div>
+
+<h2 id="s6">改ざん検知に関するよくある質問</h2>
+
+<h3>改ざん検知の仕組みは、小さな会社のホームページにも要りますか？</h3>
+<p>要ると考えてください。JPCERT/CCの四半期レポートでも、2026年7〜9月の改ざんの報告は600件を超えていました。改ざんは、見た目を変えずに裏でリンクを足す形もあるため、規模に関係なく気づきにくいのです。まずは、Search Consoleの登録と、メッセージのメール転送から始めるとよいでしょう。外からの見張りを、手軽に1つ足せます。</p>
+
+<h3>サーバーに入れなくても、できる改ざん検知はありますか？</h3>
+<p>外から見る方法なら、サーバーに入る権限がなくても始められます。Search Consoleや、セーフブラウジングのサイトステータスがその例です。トップや入力画面を毎日開き、前の日と見比べるだけでも、気づける変化はあるでしょう。ただし、サーバーの中に置かれたファイルは、外からは見えません。中は、制作会社やサーバー会社に見てもらう形を考えてください。</p>
+
+<h3>改ざん検知のプラグインとサーバーの機能は、両方要りますか？</h3>
+<p>見る場所が違うので、組み合わせる意味はあります。エックスサーバーのWeb改ざん検知設定は、指定したURLからリンクをたどって診断する機能です。Wordfence Securityのようなプラグインは、ファイルを公式のものと比べます。ページを見る側とファイルを見る側に分かれるため、重ねても役割はぶつかりません。WordPressの公式の手引きは、見張りを攻撃者に止められにくい形で動かすよう勧めています。</p>
+
+<h3>毎日チェックするのが難しいときは、どうすればよいですか？</h3>
+<p>人が毎日見るのが難しければ、自動で知らせが届く形を先に作りましょう。Search Consoleのメッセージの転送や、サーバー会社の検知の機能がその例です。人が見る点検は、JPCERT/CCの目安にある週に1回から始めても構いません。続けられない頻度を決めるより、無理のない頻度で記録を残すほうが役に立ちます。自社で回せないときは、保守を頼んでいる制作会社に、見張りの範囲を相談してください。</p>
+
+<h3>スキゼロの無料簡易診断で、改ざんされたかどうか分かりますか？</h3>
+<p>分かりません。無料簡易診断は、外から見える範囲だけを見て、8項目をA〜Eで判定するものです。管理画面やファイル、データベースの中は見ないため、改ざんの有無は判定しません。分かるのは、PHPや本体、プラグインの古さなど、改ざんの入口になりやすい弱点です。改ざん検知の仕組みと組み合わせて、入口の点検に使ってください。</p>
+
+<h2 id="s7">まとめ</h2>
+<p>改ざん検知は、外から画面を見る方法と、中からファイルを見る方法の2つを組み合わせて使います。外はSearch Consoleやページの比較、中はハッシュの比較や本体の照合が中心です。</p>
+<p><span class="mark-yellow">知らせを受ける人と、相談する先</span>まで決めておけば、毎日の仕組みとして回り始めます。検知は守りの代わりにはならないので、更新や設定の見直しと一緒に続けてください。</p>
+
+    <div class="author"><div><b>この記事を書いた人</b><br>スキゼロ（運営：インフォサクセス）　WordPress制作12年以上、SEO 15年以上。SEO検定1級。<a href="../about.html">運営者情報</a></div></div>
+  </div>
+  <aside class="toc" aria-label="目次"><strong>目次</strong><ol><li><a href="#s1">改ざん検知とは</a></li><li><a href="#s2">外から見る3つの方法</a></li><li><a href="#s3">中から見る3つの方法</a></li><li><a href="#s4">毎日回す仕組みの組み方</a></li><li><a href="#s5">知らせを受けたときと限界</a></li><li><a href="#s6">よくある質問</a></li><li><a href="#s7">まとめ</a></li></ol></aside>
+</div></section>
+<section class="cta-band">
+  <div class="wrap">
+    <div><h2>まずは、今の状態を知るところから。</h2><p>URLを入れるだけで、数十秒で判定が出ます。登録はいりません。</p></div>
+    <a href="../#top" class="btn btn-cta">無料で診断する</a>
+  </div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <a href="../" class="logo"><img class="logo-img" src="../assets/logo.svg?v=20261102a" alt="スキゼロ" width="322" height="100"></a>
+    <nav class="foot-links" aria-label="サイト情報">
+      <a href="../service.html">診断について</a><a href="../price.html">料金</a><a href="../partner.html">制作会社さまへ</a><a href="../blog/index.html">ブログ</a><a href="../faq.html">よくある質問</a><a href="../about.html">運営者情報</a><a href="../contact.html">お問い合わせ</a><a href="../tokushoho.html">特定商取引法に基づく表記</a><a href="../terms.html">利用規約</a><a href="../privacy.html">プライバシーポリシー</a>
+    </nav>
+  </div>
+</footer>
+<script src="../assets/site.js?v=20261106a"></script>
+</body>
+</html>
