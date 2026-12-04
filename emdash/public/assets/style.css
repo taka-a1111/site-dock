@@ -436,7 +436,7 @@ section + section{border-top:1px solid var(--rule-soft)}
 .prose h2{font-family:var(--serif);font-weight:800;font-size:clamp(18.5px,2vw,23px);line-height:1.5;margin:56px 0 16px;padding-bottom:10px;border-bottom:1.5px solid var(--ink);word-break:auto-phrase;text-wrap:balance;scroll-margin-top:90px}
 .prose h2:first-child{margin-top:0}
 .prose h3{font-size:16px;margin:32px 0 10px;padding-left:12px;border-left:4px solid var(--stamp);line-height:1.5}
-.prose p{margin:0 0 18px}
+.prose p{margin:0 0 1.6em}
 .prose ul,.prose ol{margin:0 0 18px 1.4em}
 .prose li{margin:5px 0}
 .prose table{width:100%;border-collapse:collapse;margin:0 0 20px;font-size:14px;background:var(--sheet)}

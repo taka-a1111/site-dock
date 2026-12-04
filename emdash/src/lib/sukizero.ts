@@ -180,8 +180,9 @@ export function renderArticle(p: Post): string {
 	const faq: unknown[] = [];
 	const m = /<h2 id="s\d+">[^<]*よくある質問<\/h2>([\s\S]*?)(?=<h2)/.exec(body);
 	if (m) {
-		for (const q of m[1].matchAll(/<h3>([\s\S]*?)<\/h3>\s*<p>([\s\S]*?)<\/p>/g))
-			faq.push({ "@type": "Question", name: q[1], acceptedAnswer: { "@type": "Answer", text: q[2].replace(/<[^>]+>/g, "") } });
+		// 答えは h3 のあとに続く段落すべて（1段落2文までに分けたため、2026-12-04）
+		for (const q of m[1].matchAll(/<h3>([\s\S]*?)<\/h3>\s*((?:<p>[\s\S]*?<\/p>\s*)+)/g))
+			faq.push({ "@type": "Question", name: q[1], acceptedAnswer: { "@type": "Answer", text: q[2].replace(/<\/p>\s*<p>/g, "").replace(/<[^>]+>/g, "").trim() } });
 	}
 	const url = `${BASE}/blog/${p.slug}.html`;
 	const ld: unknown[] = [
