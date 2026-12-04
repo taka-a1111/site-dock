@@ -25,7 +25,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Zen+Kaku+Gothic+New:wght@700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/style.css?v=20261106a">
+<link rel="stylesheet" href="../assets/style.css?v=20261204a">
 <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "WordPressの会員サイトのセキュリティで気をつけること｜予約サイトにも共通する登録の設定と個人情報の守り方", "description": "WordPressの会員サイトや予約サイトのセキュリティで気をつけることを解説します。ユーザー登録の設定と新規ユーザーの権限、会員・予約のプラグインの弱点、預かる個人情報の減らし方、漏れたときの備えを順に紹介します。", "image": "https://sukizero.com/blog/img/eyecatch-052-v3.webp", "datePublished": "2026-12-23", "dateModified": "2026-12-23", "author": {"@type": "Organization", "name": "スキゼロ（インフォサクセス）", "url": "https://sukizero.com/about.html"}, "publisher": {"@type": "Organization", "@id": "https://sukizero.com/#org", "name": "スキゼロ", "url": "https://sukizero.com/", "logo": {"@type": "ImageObject", "url": "https://sukizero.com/assets/logo.svg"}}, "mainEntityOfPage": "https://sukizero.com/blog/wordpress-membership-site-security.html", "inLanguage": "ja", "articleSection": "WordPress・プラグイン", "isPartOf": {"@id": "https://sukizero.com/#website"}}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "会員登録がなく予約フォームだけのサイトでも、同じ対策が必要ですか？", "acceptedAnswer": {"@type": "Answer", "text": "申込みの内容がサイトに残る作りなら、同じ考え方で備えてください。預かっているのは、会員サイトと同じお客さまの個人情報です。まず、予約のプラグインが最新の版かを確かめます。次に、古い予約のデータを消せるかを見ましょう。登録の機能を使っていないなら、「だれでもユーザー登録ができるようにする」はオフのままで足ります。フォームの項目を減らすことも、有効な備えです。"}}, {"@type": "Question", "name": "会員の権限は「購読者」のままで問題ありませんか？", "acceptedAnswer": {"@type": "Answer", "text": "WordPress本体の登録機能を使うなら、購読者のままにしてください。公式ドキュメントによると、購読者が扱えるのは自分のプロフィールだけです。会員のプラグインが独自の権限グループを作る場合は、その権限の中身を確かめましょう。投稿の編集やファイルのアップロードができる権限は、会員には要りません。WordPress 7.0からは、設定の選択肢から管理者と編集者が外れています。7.0より前から運営しているサイトでは、設定の値を自分の目で見てください。"}}, {"@type": "Question", "name": "クレジットカードの決済も受けています。追加で気をつけることはありますか？", "acceptedAnswer": {"@type": "Answer", "text": "カード決済を受けるなら、個人情報とは別の決まりも確かめてください。経済産業省は、クレジットカード・セキュリティガイドラインの改訂を知らせています。割賦販売法が定める対策義務の、実務上の指針という位置づけです。2025年3月の改訂では、EC加盟店にウェブサイトの脆弱性対策が求められました。本人認証のEMV-3Dセキュアの導入と、不正ログインへの対策も挙がっています。自社がどの対策の対象になるかは、契約している決済会社に確かめましょう。"}}, {"@type": "Question", "name": "無料の簡易診断で、会員情報が守られているかは分かりますか？", "acceptedAnswer": {"@type": "Answer", "text": "分かりません。スキゼロの無料簡易診断が見るのは、外から見える範囲だけです。管理画面やファイル、データベースの中は見ません。判定するのは、WordPress本体の更新漏れや危ない追加機能など8項目です。登録の設定や会員の権限は、この記事の手順で管理画面から確かめてください。外から見える弱点を先に減らす使い方が、向いているでしょう。"}}, {"@type": "Question", "name": "外部の予約サービスを使えば、自社で守るものは減りますか？", "acceptedAnswer": {"@type": "Answer", "text": "予約の情報が自社のサイトに残らないぶん、WordPressの側で守る範囲は小さくなります。ただし、任せきりにはできません。個人情報保護委員会の資料は、クラウドサービスを選ぶ側にも確認を求めました。適切な対策が講じられているかを、利用規約や安全性の資料で確かめるという内容です。サービスの管理画面のパスワードと、ログインできる人の見直しも続けてください。解約のときにデータがどう扱われるかも、先に見ておきましょう。"}}]}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "トップ", "item": "https://sukizero.com/"}, {"@type": "ListItem", "position": 2, "name": "ブログ", "item": "https://sukizero.com/blog/index.html"}, {"@type": "ListItem", "position": 3, "name": "WordPressの会員サイトのセキュリティで気をつけること｜予約サイトにも共通する登録の設定と個人情報の守り方"}]}]</script>
 </head>
 <body>
@@ -53,10 +53,10 @@
 <h2 id="s1">WordPressの会員サイトのセキュリティが、会社案内のサイトと違う理由</h2>
 <figure class="fig"><img loading="lazy" decoding="async" src="img/wordpress-membership-site-security-fig1.webp" alt="WordPressの会社案内のサイトと会員サイト・予約サイトの違いを、載せる情報、ログインする人、漏れたときに困る情報の3点で左右に並べて比べた図" width="1200" height="800"><figcaption>預かる情報とログインする人が、会社案内のサイトと違います</figcaption></figure>
 <p>WordPressの会員サイトは、<span class="mark-yellow">お客さまの情報とログインを預かる</span>点でセキュリティが変わります。会社案内のサイトなら、載っているのは公開済みの情報でしょう。</p>
-<p>会員サイトで狙われるのは、名前や連絡先、予約の内容です。ログインできる人も、社内の数人からお客さま全員に広がります。予約フォームだけのサイトも、情報を預かる点は変わりません。</p>
+<p>会員サイトで狙われるのは、名前や連絡先、予約の内容です。ログインできる人も、社内の数人からお客さま全員に広がります。</p><p>予約フォームだけのサイトも、情報を預かる点は変わりません。</p>
 
 <h3>お客さまの個人情報がサイトの中にたまる</h3>
-<p>会員の登録や予約の受付をすると、氏名やメールアドレス、電話番号がサイトにたまります。WordPressの公式ドキュメントも、名前やメール、電話番号を個人データの例に挙げました。個人情報保護委員会は2026年10月7日、大規模な漏洩を受けて注意喚起を出しています。同じ日に改訂された資料には、<span class="mark-yellow">消すべき古いデータが残り、被害の範囲が広がった例</span>が載りました。たまった量が、そのまま漏れたときの被害の大きさになるのです。集める項目と残す期間を、一度書き出してみましょう。</p>
+<p>会員の登録や予約の受付をすると、氏名やメールアドレス、電話番号がサイトにたまります。WordPressの公式ドキュメントも、名前やメール、電話番号を個人データの例に挙げました。</p><p>個人情報保護委員会は2026年10月7日、大規模な漏洩を受けて注意喚起を出しています。同じ日に改訂された資料には、<span class="mark-yellow">消すべき古いデータが残り、被害の範囲が広がった例</span>が載りました。</p><p>たまった量が、そのまま漏れたときの被害の大きさになるのです。集める項目と残す期間を、一度書き出してみましょう。</p>
 <ul class="ref">
 <li>参考：<a href="https://wordpress.org/documentation/article/wordpress-privacy/" target="_blank" rel="noopener noreferrer nofollow">WordPress Privacy｜WordPress.org Documentation</a></li>
 <li>参考：<a href="https://www.ppc.go.jp/news/careful_information/261007_alert/" target="_blank" rel="noopener noreferrer nofollow">大規模な漏えい等事案を踏まえた対応について（注意喚起）｜個人情報保護委員会</a></li>
@@ -64,28 +64,28 @@
 </ul>
 
 <h3>ログインの仕組みをお客さまに渡している</h3>
-<p>会員サイトでは、お客さまがIDとパスワードでログインします。IPAの「安全なウェブサイトの作り方」は、ログイン機能を持つサイト全般に注意が要ると書きました。会員専用サイトも、例に挙がっています。ログイン中の状態を横取りされると、<span class="mark-yellow">本人になりすまして非公開の個人情報を見られる</span>のです。同じ資料は、ログイン中の人が他人のデータを見られる作りの弱点にも触れました。URLの中の利用者の番号を書き換えると、他人の情報が出てしまう作りです。</p>
+<p>会員サイトでは、お客さまがIDとパスワードでログインします。IPAの「安全なウェブサイトの作り方」は、ログイン機能を持つサイト全般に注意が要ると書きました。</p><p>会員専用サイトも、例に挙がっています。ログイン中の状態を横取りされると、<span class="mark-yellow">本人になりすまして非公開の個人情報を見られる</span>のです。</p><p>同じ資料は、ログイン中の人が他人のデータを見られる作りの弱点にも触れました。URLの中の利用者の番号を書き換えると、他人の情報が出てしまう作りです。</p>
 <ul class="ref">
 <li>参考：<a href="https://www.ipa.go.jp/security/vuln/websecurity/session-management.html" target="_blank" rel="noopener noreferrer nofollow">安全なウェブサイトの作り方 - 1.4 セッション管理の不備｜IPA 独立行政法人 情報処理推進機構</a></li>
 <li>参考：<a href="https://www.ipa.go.jp/security/vuln/websecurity/access-control.html" target="_blank" rel="noopener noreferrer nofollow">安全なウェブサイトの作り方 - 1.11 アクセス制御や認可制御の欠落｜IPA 独立行政法人 情報処理推進機構</a></li>
 </ul>
 
 <h3>予約フォームだけのサイトも考え方は同じ</h3>
-<p>会員登録がなく、予約やセミナー申込みのフォームだけを置くサイトもあります。申込みの内容がサイトのデータベースに残る作りなら、預かる情報は会員サイトと同じです。予約のプラグインには、お客さまごとの予約の記録を持つものがあります。<span class="mark-yellow">管理画面で申込みの一覧を見られるなら、中に残っている</span>と考えてください。フォームを悪用した迷惑メールへの備えは、別の記事にまとめました。<a href="contact-form-spam.html">お問い合わせフォームがスパムに使われるのを防ぐ方法｜自動返信の悪用と5つの対策</a>です。</p>
+<p>会員登録がなく、予約やセミナー申込みのフォームだけを置くサイトもあります。申込みの内容がサイトのデータベースに残る作りなら、預かる情報は会員サイトと同じです。</p><p>予約のプラグインには、お客さまごとの予約の記録を持つものがあります。<span class="mark-yellow">管理画面で申込みの一覧を見られるなら、中に残っている</span>と考えてください。</p><p>フォームを悪用した迷惑メールへの備えは、別の記事にまとめました。<a href="contact-form-spam.html">お問い合わせフォームがスパムに使われるのを防ぐ方法｜自動返信の悪用と5つの対策</a>です。</p>
 
 <h2 id="s2">WordPressの会員サイトのセキュリティは、登録の設定の確認から始める</h2>
 <figure class="fig"><img loading="lazy" decoding="async" src="img/wordpress-membership-site-security-fig2.webp" alt="WordPressの会員サイトで確かめる登録の設定を、一般設定を開く、だれでも登録のチェック欄、新規ユーザーの権限グループ、サイトヘルスの知らせ、プラグイン側の登録設定、ユーザー一覧の見直しの順にチェック欄つきで縦に並べた図" width="1200" height="800"><figcaption>登録できる人と、付く権限を先に確かめます</figcaption></figure>
 <p>WordPressの会員サイトのセキュリティでは、<span class="mark-yellow">だれが登録できて、どの権限が付くか</span>を先に見ます。本体の設定を1つ誤るだけで、知らない人が管理画面に入れる状態になるのです。</p>
-<p>確かめる場所は、「設定」の「一般」に2つあります。会員のプラグインを入れているなら、プラグイン側の登録の設定もあわせて見ましょう。どちらも数分で終わる確認です。</p>
+<p>確かめる場所は、「設定」の「一般」に2つあります。会員のプラグインを入れているなら、プラグイン側の登録の設定もあわせて見ましょう。</p><p>どちらも数分で終わる確認です。</p>
 
 <h3>「だれでもユーザー登録ができるようにする」を確かめる</h3>
-<p>「設定」の「一般」を開くと、「メンバーシップ」という項目があります。チェック欄の名前は、「だれでもユーザー登録ができるようにする」です。公式ドキュメントによると、チェックを入れるとだれでもアカウントを登録できます。本体のプログラムでは、初期の状態はオフでした。オンにすると、ログイン画面に「登録」のリンクが出る作りです。<span class="mark-yellow">会員登録を受けていないサイトでは、オフにして</span>ください。登録があると、管理者メールアドレスに知らせが届きます。</p>
+<p>「設定」の「一般」を開くと、「メンバーシップ」という項目があります。チェック欄の名前は、「だれでもユーザー登録ができるようにする」です。</p><p>公式ドキュメントによると、チェックを入れるとだれでもアカウントを登録できます。本体のプログラムでは、初期の状態はオフでした。</p><p>オンにすると、ログイン画面に「登録」のリンクが出る作りです。<span class="mark-yellow">会員登録を受けていないサイトでは、オフにして</span>ください。</p><p>登録があると、管理者メールアドレスに知らせが届きます。</p>
 <ul class="ref">
 <li>参考：<a href="https://wordpress.org/documentation/article/settings-general-screen/" target="_blank" rel="noopener noreferrer nofollow">Settings General screen｜WordPress.org Documentation</a></li>
 </ul>
 
 <h3>新規ユーザーの権限グループを購読者にする</h3>
-<p>同じ画面の「新規ユーザーのデフォルト権限グループ」は、登録した人に付く権限です。公式ドキュメントによると、購読者は自分のプロフィールだけを扱えます。会員の登録を受けるなら、この欄は購読者にしましょう。<span class="mark-red"><strong>だれでも登録できて権限が管理者だと、サイトを渡したも同然</strong></span>です。WordPress 7.0からは、この欄の選択肢から管理者と編集者が外れました。登録を開いたまま高い権限が残るサイトには、「ツール」の「サイトヘルス」に知らせが出ます。</p>
+<p>同じ画面の「新規ユーザーのデフォルト権限グループ」は、登録した人に付く権限です。公式ドキュメントによると、購読者は自分のプロフィールだけを扱えます。</p><p>会員の登録を受けるなら、この欄は購読者にしましょう。<span class="mark-red"><strong>だれでも登録できて権限が管理者だと、サイトを渡したも同然</strong></span>です。</p><p>WordPress 7.0からは、この欄の選択肢から管理者と編集者が外れました。登録を開いたまま高い権限が残るサイトには、「ツール」の「サイトヘルス」に知らせが出ます。</p>
 <ul class="ref">
 <li>参考：<a href="https://wordpress.org/documentation/article/roles-and-capabilities/" target="_blank" rel="noopener noreferrer nofollow">Roles and Capabilities｜WordPress.org Documentation</a></li>
 <li>参考：<a href="https://make.wordpress.org/core/2026/05/14/wordpress-7-0-field-guide/" target="_blank" rel="noopener noreferrer nofollow">WordPress 7.0 Field Guide｜Make WordPress Core</a></li>
@@ -93,7 +93,7 @@
 </ul>
 
 <h3>プラグインの登録設定とユーザー一覧を見る</h3>
-<p>会員のプラグインは、独自の登録フォームと権限の設定を持つことがあります。プラグイン側の設定画面で、登録した人に付く権限を確かめてください。公式ドキュメントによると、権限グループは追加や変更ができる仕組みです。会員用の権限に、<span class="mark-yellow">投稿の編集などの余分な権限が付いていないか</span>も見ましょう。次に、「ユーザー」の「ユーザー一覧」を開きます。一覧の上のリンクで、権限グループごとにしぼれる作りです。覚えのない管理者や編集者がいないかを確かめてください。</p>
+<p>会員のプラグインは、独自の登録フォームと権限の設定を持つことがあります。プラグイン側の設定画面で、登録した人に付く権限を確かめてください。</p><p>公式ドキュメントによると、権限グループは追加や変更ができる仕組みです。会員用の権限に、<span class="mark-yellow">投稿の編集などの余分な権限が付いていないか</span>も見ましょう。</p><p>次に、「ユーザー」の「ユーザー一覧」を開きます。一覧の上のリンクで、権限グループごとにしぼれる作りです。</p><p>覚えのない管理者や編集者がいないかを確かめてください。</p>
 <ul class="ref">
 <li>参考：<a href="https://wordpress.org/documentation/article/roles-and-capabilities/" target="_blank" rel="noopener noreferrer nofollow">Roles and Capabilities｜WordPress.org Documentation</a></li>
 <li>参考：<a href="https://patchstack.com/articles/two-path-to-privilege-escalation-bugs-found-in-the-simple-membership-plugin/" target="_blank" rel="noopener noreferrer nofollow">Vulnerability In The Simple Membership Plugin｜Patchstack</a></li>
@@ -102,24 +102,24 @@
 <h2 id="s3">WordPressの会員サイトのセキュリティで狙われる、会員・予約のプラグイン</h2>
 <figure class="fig"><img loading="lazy" decoding="async" src="img/wordpress-membership-site-security-fig3.webp" alt="WordPressの会員・予約のプラグインで公表された弱点の例を、Ultimate Member 2.6.6以前、User Registration 5.1.2以前、Amelia 2.2以前の3枚のカードで横に並べ、修正版を添えた図" width="1200" height="800"><figcaption>公表された3つの例と、それぞれの修正版です</figcaption></figure>
 <p>WordPressの会員サイトのセキュリティで狙われやすいのは、会員や予約のプラグインです。<span class="mark-yellow">登録や予約の入口を、ログインしていない人にも開いて</span>います。</p>
-<p>弱点が見つかること自体は、どのプラグインでも珍しくありません。大切なのは、修正版が出たらすぐに更新できる体制でしょう。公表された例を見ながら、備え方を確かめてください。</p>
+<p>弱点が見つかること自体は、どのプラグインでも珍しくありません。大切なのは、修正版が出たらすぐに更新できる体制でしょう。</p><p>公表された例を見ながら、備え方を確かめてください。</p>
 
 <h3>登録の仕組みから管理者にされた例</h3>
-<p>弱点の情報を集めるPatchstackに、会員プラグインの例が載っています。Ultimate Memberの2.6.6以前には、権限を引き上げられる弱点がありました。公表は2023年6月29日で、修正版は2.6.7です。<span class="mark-red"><strong>ログインしていない人が管理者になれる</strong></span>弱点で、悪用も確認されています。2026年3月3日には、User Registrationでも同じ種類の弱点が公表されました。対象は5.1.2以前で、修正版は5.1.3です。どちらも、修正版より古い版のまま使っていないかを確かめてください。</p>
+<p>弱点の情報を集めるPatchstackに、会員プラグインの例が載っています。Ultimate Memberの2.6.6以前には、権限を引き上げられる弱点がありました。</p><p>公表は2023年6月29日で、修正版は2.6.7です。<span class="mark-red"><strong>ログインしていない人が管理者になれる</strong></span>弱点で、悪用も確認されています。</p><p>2026年3月3日には、User Registrationでも同じ種類の弱点が公表されました。対象は5.1.2以前で、修正版は5.1.3です。</p><p>どちらも、修正版より古い版のまま使っていないかを確かめてください。</p>
 <ul class="ref">
 <li>参考：<a href="https://patchstack.com/database/wordpress/plugin/ultimate-member/vulnerability/wordpress-ultimate-member-plugin-2-6-5-unauthenticated-privilege-escalation" target="_blank" rel="noopener noreferrer nofollow">WordPress Ultimate Member Plugin &lt;= 2.6.6 is vulnerable to a high priority Privilege Escalation｜Patchstack</a></li>
 <li>参考：<a href="https://patchstack.com/database/wordpress/plugin/user-registration/vulnerability/wordpress-user-registration-membership-plugin-5-1-2-unauthenticated-privilege-escalation-via-membership-registration-vulnerability" target="_blank" rel="noopener noreferrer nofollow">WordPress User Registration Plugin &lt;= 5.1.2 is vulnerable to a high priority Privilege Escalation｜Patchstack</a></li>
 </ul>
 
 <h3>予約の情報が外から読まれる弱点の例</h3>
-<p>予約のプラグインでも、同じように弱点が見つかっています。Ameliaという予約プラグインでは、2.2以前に情報が外から読まれる弱点がありました。Patchstackの公表は2026年4月23日で、修正版は2.2.1です。<span class="mark-yellow">ログインなしで非公開の情報に届くおそれがある</span>と分類されました。同じデータベースには、2026年に公表された別の弱点も複数載っています。予約の記録には、氏名や連絡先、来店の日時が入るでしょう。予約のプラグインも、会員のプラグインと同じ重さで扱ってください。</p>
+<p>予約のプラグインでも、同じように弱点が見つかっています。Ameliaという予約プラグインでは、2.2以前に情報が外から読まれる弱点がありました。</p><p>Patchstackの公表は2026年4月23日で、修正版は2.2.1です。<span class="mark-yellow">ログインなしで非公開の情報に届くおそれがある</span>と分類されました。</p><p>同じデータベースには、2026年に公表された別の弱点も複数載っています。予約の記録には、氏名や連絡先、来店の日時が入るでしょう。</p><p>予約のプラグインも、会員のプラグインと同じ重さで扱ってください。</p>
 <ul class="ref">
 <li>参考：<a href="https://patchstack.com/database/wordpress/plugin/ameliabooking/vulnerability/wordpress-amelia-plugin-2-2-sensitive-data-exposure-vulnerability" target="_blank" rel="noopener noreferrer nofollow">WordPress Amelia Plugin &lt;= 2.2 is vulnerable to a medium priority Sensitive Data Exposure｜Patchstack</a></li>
 <li>参考：<a href="https://patchstack.com/database/wordpress/plugin/ameliabooking/vulnerabilities" target="_blank" rel="noopener noreferrer nofollow">Amelia Vulnerability Disclosure Program｜Patchstack</a></li>
 </ul>
 
 <h3>修正版をすぐ入れ、使わないものは消す</h3>
-<p>Patchstackの2026年版の報告書では、2025年の新しい弱点は11,334件でした。その91%がプラグインのものです。影響の大きい弱点は、約半数が24時間以内に悪用されたとあります。権限の確認の抜けを突く攻撃は、従来のWAFで止めにくいとも書かれました。<span class="mark-yellow">会員や予約のプラグインは、更新を後回しにしない</span>でください。公式の手引きも、使わないプラグインは消すよう勧めています。対処の流れは<a href="wordpress-plugin-vulnerability.html">WordPressのプラグインに脆弱性が見つかったときの対処法</a>にまとめました。</p>
+<p>Patchstackの2026年版の報告書では、2025年の新しい弱点は11,334件でした。その91%がプラグインのものです。</p><p>影響の大きい弱点は、約半数が24時間以内に悪用されたとあります。権限の確認の抜けを突く攻撃は、従来のWAFで止めにくいとも書かれました。</p><p><span class="mark-yellow">会員や予約のプラグインは、更新を後回しにしない</span>でください。公式の手引きも、使わないプラグインは消すよう勧めています。</p><p>対処の流れは<a href="wordpress-plugin-vulnerability.html">WordPressのプラグインに脆弱性が見つかったときの対処法</a>にまとめました。</p>
 <ul class="ref">
 <li>参考：<a href="https://patchstack.com/whitepaper/state-of-wordpress-security-in-2026/" target="_blank" rel="noopener noreferrer nofollow">State of WordPress Security in 2026｜Patchstack</a></li>
 <li>参考：<a href="https://developer.wordpress.org/advanced-administration/security/hardening/" target="_blank" rel="noopener noreferrer nofollow">Hardening WordPress｜WordPress Developer Resources</a></li>
@@ -128,23 +128,23 @@
 <h2 id="s4">WordPressの会員サイトのセキュリティは、預かる情報を減らして守る</h2>
 <figure class="fig"><img loading="lazy" decoding="async" src="img/wordpress-membership-site-security-fig4.webp" alt="WordPressの会員サイトで預かる個人情報の守り方を、中央の預かる個人情報から、集める項目を減らす、使い終えたら消す、見られる人をしぼる、通信を暗号化する、管理者に2段階認証の5つへ放射状に広げて示した図" width="1200" height="800"><figcaption>減らす、しぼる、通り道を守るの順に考えます</figcaption></figure>
 <p>WordPressの会員サイトのセキュリティは、<span class="mark-yellow">預かる情報そのものを減らすと守りやすく</span>なります。持っていない情報は、漏れることがないからです。</p>
-<p>個人情報保護法は、個人データの安全管理のための措置を事業者に求めています。難しく聞こえますが、考え方は単純でしょう。集める量を減らし、見られる人をしぼり、通り道を守るという順番です。</p>
+<p>個人情報保護法は、個人データの安全管理のための措置を事業者に求めています。難しく聞こえますが、考え方は単純でしょう。</p><p>集める量を減らし、見られる人をしぼり、通り道を守るという順番です。</p>
 
 <h3>要らない項目を集めず、使い終えたら消す</h3>
-<p>登録フォームや予約フォームの項目を、1つずつ見直します。生年月日や住所は、本当に要る場面だけにしましょう。個人情報保護法の第22条は、<span class="mark-yellow">使う必要がなくなった個人データを遅滞なく消す</span>よう努めることを求めます。個人情報保護委員会も、2026年10月の注意喚起でこの点を改めて促しました。退会した会員や、終わったセミナーの申込みが残っていないでしょうか？保存の期間を決め、期限が来たら消す日を予定に入れてください。法令で保存の期間が決まっているものは、別に扱います。</p>
+<p>登録フォームや予約フォームの項目を、1つずつ見直します。生年月日や住所は、本当に要る場面だけにしましょう。</p><p>個人情報保護法の第22条は、<span class="mark-yellow">使う必要がなくなった個人データを遅滞なく消す</span>よう努めることを求めます。個人情報保護委員会も、2026年10月の注意喚起でこの点を改めて促しました。</p><p>退会した会員や、終わったセミナーの申込みが残っていないでしょうか？保存の期間を決め、期限が来たら消す日を予定に入れてください。</p><p>法令で保存の期間が決まっているものは、別に扱います。</p>
 <ul class="ref">
 <li>参考：<a href="https://www.ppc.go.jp/files/pdf/261007_alert_dataleakage.pdf" target="_blank" rel="noopener noreferrer nofollow">大規模な漏えい等事案を踏まえた対応について（注意喚起）｜個人情報保護委員会</a></li>
 </ul>
 
 <h3>個人データの消去ツールとその限界を知る</h3>
-<p>WordPressには、「ツール」の中に「個人データの消去」という機能があります。ユーザー名かメールアドレスを入れると、本人に確認のメールが届く仕組みです。本人が確認したあとで、管理者が消去を実行します。消したデータは元に戻せないと、公式ドキュメントに書かれました。注意点もあります。<span class="mark-yellow">バックアップの中のデータは消えない</span>のです。対応していないプラグインのデータも、対象に入りません。登録ユーザーそのものは、管理者がユーザー一覧から削除してください。</p>
+<p>WordPressには、「ツール」の中に「個人データの消去」という機能があります。ユーザー名かメールアドレスを入れると、本人に確認のメールが届く仕組みです。</p><p>本人が確認したあとで、管理者が消去を実行します。消したデータは元に戻せないと、公式ドキュメントに書かれました。</p><p>注意点もあります。<span class="mark-yellow">バックアップの中のデータは消えない</span>のです。</p><p>対応していないプラグインのデータも、対象に入りません。登録ユーザーそのものは、管理者がユーザー一覧から削除してください。</p>
 <ul class="ref">
 <li>参考：<a href="https://wordpress.org/documentation/article/tools-erase-personal-data-screen/" target="_blank" rel="noopener noreferrer nofollow">Tools Erase Personal Data screen｜WordPress.org Documentation</a></li>
 <li>参考：<a href="https://wordpress.org/documentation/article/wordpress-privacy/" target="_blank" rel="noopener noreferrer nofollow">WordPress Privacy｜WordPress.org Documentation</a></li>
 </ul>
 
 <h3>見られる人をしぼり、通り道を守る</h3>
-<p>会員や予約の情報を見られる人を、必要な担当者だけにします。個人情報保護委員会の資料は、担当者と範囲を限定するアクセス制御を求めました。権限の棚卸しも、手法の例に挙がっています。例の部分は見直しの途中で、確定は2027年4月の予定です。通り道については、IPAが<span class="mark-yellow">重要な情報を扱うページの通信を暗号化する</span>よう勧めました。管理者には、2段階認証も足しましょう。手順は次の記事にまとめました。<a href="wordpress-two-factor.html">WordPressのログインに2段階認証を設定する方法｜プラグイン選びと締め出されない準備</a>です。</p>
+<p>会員や予約の情報を見られる人を、必要な担当者だけにします。個人情報保護委員会の資料は、担当者と範囲を限定するアクセス制御を求めました。</p><p>権限の棚卸しも、手法の例に挙がっています。例の部分は見直しの途中で、確定は2027年4月の予定です。</p><p>通り道については、IPAが<span class="mark-yellow">重要な情報を扱うページの通信を暗号化する</span>よう勧めました。管理者には、2段階認証も足しましょう。</p><p>手順は次の記事にまとめました。<a href="wordpress-two-factor.html">WordPressのログインに2段階認証を設定する方法｜プラグイン選びと締め出されない準備</a>です。</p>
 <ul class="ref">
 <li>参考：<a href="https://www.ppc.go.jp/files/pdf/261007_alert_dataleakage.pdf" target="_blank" rel="noopener noreferrer nofollow">大規模な漏えい等事案を踏まえた対応について（注意喚起）｜個人情報保護委員会</a></li>
 <li>参考：<a href="https://www.ipa.go.jp/security/vuln/websecurity/ug65p900000196e2-att/000017316.pdf" target="_blank" rel="noopener noreferrer nofollow">安全なウェブサイトの作り方 改訂第7版｜IPA 独立行政法人 情報処理推進機構</a></li>
@@ -153,23 +153,23 @@
 <h2 id="s5">WordPressの会員サイトのセキュリティで、漏れたときに備えること</h2>
 <figure class="fig"><img loading="lazy" decoding="async" src="img/wordpress-membership-site-security-fig5.webp" alt="WordPressの会員サイトで個人情報が漏れたときの備えを、記録を残す、会員への連絡を用意する、報告の要否と期限を知る、の3つの番号つきステップで左から右へ並べた図" width="1200" height="800"><figcaption>記録、連絡、報告の3つを平時に決めておきます</figcaption></figure>
 <p>WordPressの会員サイトのセキュリティでは、<span class="mark-yellow">漏れたあとに早く動ける準備</span>も欠かせません。WordPressの公式の手引きも、予防だけでは足りない場合があると書いています。</p>
-<p>準備は、記録、連絡、報告の3つに分けて考えましょう。どれも、平時のうちに決めておけば済む内容です。慌ててからでは、間に合いません。</p>
+<p>準備は、記録、連絡、報告の3つに分けて考えましょう。どれも、平時のうちに決めておけば済む内容です。</p><p>慌ててからでは、間に合いません。</p>
 
 <h3>記録を残し、見る日を決める</h3>
-<p>何が起きたかを調べるには、記録が要ります。WordPressの公式の手引きは、記録がサイトで起きていることを知る助けになると書きました。個人情報保護委員会の資料には、<span class="mark-yellow">記録の決まりがなく不正アクセスに気づくのが遅れた例</span>があります。対策として挙がったのは、保存の期間を決めて定期的に分析することです。アクセスの記録が何日分残るかを、サーバーの管理画面で確かめてください。新規ユーザー登録の通知メールも、手がかりになります。月に1度など、記録を見る日も決めておきましょう。</p>
+<p>何が起きたかを調べるには、記録が要ります。WordPressの公式の手引きは、記録がサイトで起きていることを知る助けになると書きました。</p><p>個人情報保護委員会の資料には、<span class="mark-yellow">記録の決まりがなく不正アクセスに気づくのが遅れた例</span>があります。対策として挙がったのは、保存の期間を決めて定期的に分析することです。</p><p>アクセスの記録が何日分残るかを、サーバーの管理画面で確かめてください。新規ユーザー登録の通知メールも、手がかりになります。</p><p>月に1度など、記録を見る日も決めておきましょう。</p>
 <ul class="ref">
 <li>参考：<a href="https://developer.wordpress.org/advanced-administration/security/hardening/" target="_blank" rel="noopener noreferrer nofollow">Hardening WordPress｜WordPress Developer Resources</a></li>
 <li>参考：<a href="https://www.ppc.go.jp/files/pdf/261007_warning.pdf" target="_blank" rel="noopener noreferrer nofollow">WARNING 不正アクセスによる個人データ漏えい防止のための注意喚起｜個人情報保護委員会</a></li>
 </ul>
 
 <h3>会員への連絡とパスワードの案内を用意する</h3>
-<p>漏れた疑いが出たら、会員に知らせる場面が来ます。サイトを止めても会員に連絡できる手段があるかを、確かめておきましょう。個人情報保護委員会の資料は、IDやパスワードが漏れた可能性がある場合の対応を挙げました。<span class="mark-red"><strong>パスワードを初期化するか、利用者に変更を案内する</strong></span>という内容です。案内の文面は、平時にひな形を作っておきます。問い合わせの窓口と担当者も、先に決めてください。会員の数が多いサイトほど、当日に文面を考える余裕はありません。</p>
+<p>漏れた疑いが出たら、会員に知らせる場面が来ます。サイトを止めても会員に連絡できる手段があるかを、確かめておきましょう。</p><p>個人情報保護委員会の資料は、IDやパスワードが漏れた可能性がある場合の対応を挙げました。<span class="mark-red"><strong>パスワードを初期化するか、利用者に変更を案内する</strong></span>という内容です。</p><p>案内の文面は、平時にひな形を作っておきます。問い合わせの窓口と担当者も、先に決めてください。</p><p>会員の数が多いサイトほど、当日に文面を考える余裕はありません。</p>
 <ul class="ref">
 <li>参考：<a href="https://www.ppc.go.jp/files/pdf/261007_warning.pdf" target="_blank" rel="noopener noreferrer nofollow">WARNING 不正アクセスによる個人データ漏えい防止のための注意喚起｜個人情報保護委員会</a></li>
 </ul>
 
 <h3>報告の要否と期限を先に知っておく</h3>
-<p>個人情報の漏洩は、内容によって個人情報保護委員会への報告が必要になります。不正の目的で行われたおそれがある漏洩は、その対象の1つです。期限は短く、調べながら準備を進める形になるでしょう。<span class="mark-yellow">だれが判断し、だれが報告するかを先に決めて</span>ください。制作会社やサーバー会社の連絡先も、同じ紙にまとめます。報告が必要になる場合と期限は、別の記事にくわしく書きました。<a href="personal-data-leak-response.html">ホームページから個人情報が漏れたら？会社がすべきこと｜報告が必要な4つの場合と最初の動き方</a>です。</p>
+<p>個人情報の漏洩は、内容によって個人情報保護委員会への報告が必要になります。不正の目的で行われたおそれがある漏洩は、その対象の1つです。</p><p>期限は短く、調べながら準備を進める形になるでしょう。<span class="mark-yellow">だれが判断し、だれが報告するかを先に決めて</span>ください。</p><p>制作会社やサーバー会社の連絡先も、同じ紙にまとめます。報告が必要になる場合と期限は、別の記事にくわしく書きました。</p><p><a href="personal-data-leak-response.html">ホームページから個人情報が漏れたら？会社がすべきこと｜報告が必要な4つの場合と最初の動き方</a>です。</p>
 <ul class="ref">
 <li>参考：<a href="https://www.ppc.go.jp/personalinfo/legal/leakAction/" target="_blank" rel="noopener noreferrer nofollow">漏えい等の対応とお役立ち資料｜個人情報保護委員会</a></li>
 </ul>
@@ -179,29 +179,29 @@
 <h2 id="s6">WordPressの会員サイトのセキュリティに関するよくある質問</h2>
 
 <h3>会員登録がなく予約フォームだけのサイトでも、同じ対策が必要ですか？</h3>
-<p>申込みの内容がサイトに残る作りなら、同じ考え方で備えてください。預かっているのは、会員サイトと同じお客さまの個人情報です。まず、予約のプラグインが最新の版かを確かめます。次に、古い予約のデータを消せるかを見ましょう。登録の機能を使っていないなら、「だれでもユーザー登録ができるようにする」はオフのままで足ります。フォームの項目を減らすことも、有効な備えです。</p>
+<p>申込みの内容がサイトに残る作りなら、同じ考え方で備えてください。預かっているのは、会員サイトと同じお客さまの個人情報です。</p><p>まず、予約のプラグインが最新の版かを確かめます。次に、古い予約のデータを消せるかを見ましょう。</p><p>登録の機能を使っていないなら、「だれでもユーザー登録ができるようにする」はオフのままで足ります。フォームの項目を減らすことも、有効な備えです。</p>
 
 <h3>会員の権限は「購読者」のままで問題ありませんか？</h3>
-<p>WordPress本体の登録機能を使うなら、購読者のままにしてください。公式ドキュメントによると、購読者が扱えるのは自分のプロフィールだけです。会員のプラグインが独自の権限グループを作る場合は、その権限の中身を確かめましょう。投稿の編集やファイルのアップロードができる権限は、会員には要りません。WordPress 7.0からは、設定の選択肢から管理者と編集者が外れています。7.0より前から運営しているサイトでは、設定の値を自分の目で見てください。</p>
+<p>WordPress本体の登録機能を使うなら、購読者のままにしてください。公式ドキュメントによると、購読者が扱えるのは自分のプロフィールだけです。</p><p>会員のプラグインが独自の権限グループを作る場合は、その権限の中身を確かめましょう。投稿の編集やファイルのアップロードができる権限は、会員には要りません。</p><p>WordPress 7.0からは、設定の選択肢から管理者と編集者が外れています。7.0より前から運営しているサイトでは、設定の値を自分の目で見てください。</p>
 
 <h3>クレジットカードの決済も受けています。追加で気をつけることはありますか？</h3>
-<p>カード決済を受けるなら、個人情報とは別の決まりも確かめてください。経済産業省は、クレジットカード・セキュリティガイドラインの改訂を知らせています。割賦販売法が定める対策義務の、実務上の指針という位置づけです。2025年3月の改訂では、EC加盟店にウェブサイトの脆弱性対策が求められました。本人認証のEMV-3Dセキュアの導入と、不正ログインへの対策も挙がっています。自社がどの対策の対象になるかは、契約している決済会社に確かめましょう。</p>
+<p>カード決済を受けるなら、個人情報とは別の決まりも確かめてください。経済産業省は、クレジットカード・セキュリティガイドラインの改訂を知らせています。</p><p>割賦販売法が定める対策義務の、実務上の指針という位置づけです。2025年3月の改訂では、EC加盟店にウェブサイトの脆弱性対策が求められました。</p><p>本人認証のEMV-3Dセキュアの導入と、不正ログインへの対策も挙がっています。自社がどの対策の対象になるかは、契約している決済会社に確かめましょう。</p>
 <ul class="ref">
 <li>参考：<a href="https://www.meti.go.jp/press/2024/03/20250305002/20250305002.html" target="_blank" rel="noopener noreferrer nofollow">「クレジットカード・セキュリティガイドライン」が改訂されました｜経済産業省</a></li>
 </ul>
 
 <h3>無料の簡易診断で、会員情報が守られているかは分かりますか？</h3>
-<p>分かりません。スキゼロの無料簡易診断が見るのは、外から見える範囲だけです。管理画面やファイル、データベースの中は見ません。判定するのは、WordPress本体の更新漏れや危ない追加機能など8項目です。登録の設定や会員の権限は、この記事の手順で管理画面から確かめてください。外から見える弱点を先に減らす使い方が、向いているでしょう。</p>
+<p>分かりません。スキゼロの無料簡易診断が見るのは、外から見える範囲だけです。</p><p>管理画面やファイル、データベースの中は見ません。判定するのは、WordPress本体の更新漏れや危ない追加機能など8項目です。</p><p>登録の設定や会員の権限は、この記事の手順で管理画面から確かめてください。外から見える弱点を先に減らす使い方が、向いているでしょう。</p>
 
 <h3>外部の予約サービスを使えば、自社で守るものは減りますか？</h3>
-<p>予約の情報が自社のサイトに残らないぶん、WordPressの側で守る範囲は小さくなります。ただし、任せきりにはできません。個人情報保護委員会の資料は、クラウドサービスを選ぶ側にも確認を求めました。適切な対策が講じられているかを、利用規約や安全性の資料で確かめるという内容です。サービスの管理画面のパスワードと、ログインできる人の見直しも続けてください。解約のときにデータがどう扱われるかも、先に見ておきましょう。</p>
+<p>予約の情報が自社のサイトに残らないぶん、WordPressの側で守る範囲は小さくなります。ただし、任せきりにはできません。</p><p>個人情報保護委員会の資料は、クラウドサービスを選ぶ側にも確認を求めました。適切な対策が講じられているかを、利用規約や安全性の資料で確かめるという内容です。</p><p>サービスの管理画面のパスワードと、ログインできる人の見直しも続けてください。解約のときにデータがどう扱われるかも、先に見ておきましょう。</p>
 <ul class="ref">
 <li>参考：<a href="https://www.ppc.go.jp/files/pdf/261007_warning.pdf" target="_blank" rel="noopener noreferrer nofollow">WARNING 不正アクセスによる個人データ漏えい防止のための注意喚起｜個人情報保護委員会</a></li>
 </ul>
 
 <h2 id="s7">まとめ</h2>
 <p>WordPressの会員サイトや予約サイトは、お客さまの個人情報とログインの仕組みを預かっています。会社案内のサイトより、一段深い備えが要るのです。</p>
-<p>まず<span class="mark-yellow">登録の設定と新規ユーザーの権限を確かめて</span>ください。会員や予約のプラグインは早く更新し、預かる情報は減らしましょう。漏れたときの記録、連絡、報告の準備も、平時のうちに済ませておきます。</p>
+<p>まず<span class="mark-yellow">登録の設定と新規ユーザーの権限を確かめて</span>ください。会員や予約のプラグインは早く更新し、預かる情報は減らしましょう。</p><p>漏れたときの記録、連絡、報告の準備も、平時のうちに済ませておきます。</p>
 
     <div class="author"><div><b>この記事を書いた人</b><br>スキゼロ（運営：インフォサクセス）　WordPress制作12年以上、SEO 15年以上。SEO検定1級。<a href="../about.html">運営者情報</a></div></div>
   </div>
@@ -222,6 +222,6 @@
     </nav>
   </div>
 </footer>
-<script src="../assets/site.js?v=20261106a"></script>
+<script src="../assets/site.js?v=20261204a"></script>
 </body>
 </html>

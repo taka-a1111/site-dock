@@ -25,8 +25,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Zen+Kaku+Gothic+New:wght@700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/style.css?v=20261106a">
-<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "WordPressの管理画面に不正ログインされたときの対処｜すぐやる3つと再発防止", "description": "WordPressの管理画面に不正ログインされたときに、すぐやることを順番にまとめました。記録と控え、パスワードの変更、知らないユーザーの削除から、裏口の確認、再発を防ぐ設定、専門家に頼む目安まで解説します。", "image": "https://sukizero.com/blog/img/eyecatch-013-v3.webp", "datePublished": "2026-11-14", "dateModified": "2026-11-14", "author": {"@type": "Organization", "name": "スキゼロ（インフォサクセス）", "url": "https://sukizero.com/about.html"}, "publisher": {"@type": "Organization", "@id": "https://sukizero.com/#org", "name": "スキゼロ", "url": "https://sukizero.com/", "logo": {"@type": "ImageObject", "url": "https://sukizero.com/assets/logo.svg"}}, "mainEntityOfPage": "https://sukizero.com/blog/wordpress-unauthorized-login.html", "inLanguage": "ja", "articleSection": "ログイン・アカウント", "isPartOf": {"@id": "https://sukizero.com/#website"}}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "管理画面に入れなくなりました。まず何をすればいいですか？", "acceptedAnswer": {"@type": "Answer", "text": "まず、ログイン画面の「パスワードをお忘れですか？」から再設定を試してください。メールが届かないときは、管理者メールアドレスを変えられている可能性があります。"}}, {"@type": "Question", "name": "不正ログインされたら、WordPressを入れ直したほうがいいですか？", "acceptedAnswer": {"@type": "Answer", "text": "入れ直しだけでは、データベースやアップロードしたファイルに残った仕掛けは消えません。公式の手引きは、本体のファイルを同じ版の公式のファイルで置き換える方法を示しています。"}}, {"@type": "Question", "name": "ログインの試行回数の制限だけで、不正ログインは防げますか？", "acceptedAnswer": {"@type": "Answer", "text": "回数の制限は、総当たりで次々に試す攻撃には効果があります。ただ、使い回しのパスワードを最初から知られていると、少ない回数で入られてしまうのです。"}}, {"@type": "Question", "name": "不正ログインされたことを、お客さまに知らせる必要はありますか？", "acceptedAnswer": {"@type": "Answer", "text": "訪問者や会員の個人情報が漏れたおそれがあるなら、本人への通知が必要になる場合があります。報告の対象になる事態では、委員会への報告と本人への通知の両方が義務です。"}}, {"@type": "Question", "name": "不正ログインを防ぐために、日ごろからできることはありますか？", "acceptedAnswer": {"@type": "Answer", "text": "本体とプラグインを最新に保ち、使っていないプラグインやユーザーを消しておくことです。バックアップを、サーバーとは別の場所にも定期的に残しておくと立て直しが早くなります。"}}]}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "トップ", "item": "https://sukizero.com/"}, {"@type": "ListItem", "position": 2, "name": "ブログ", "item": "https://sukizero.com/blog/index.html"}, {"@type": "ListItem", "position": 3, "name": "WordPressの管理画面に不正ログインされたときの対処｜すぐやる3つと再発防止"}]}]</script>
+<link rel="stylesheet" href="../assets/style.css?v=20261204a">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "WordPressの管理画面に不正ログインされたときの対処｜すぐやる3つと再発防止", "description": "WordPressの管理画面に不正ログインされたときに、すぐやることを順番にまとめました。記録と控え、パスワードの変更、知らないユーザーの削除から、裏口の確認、再発を防ぐ設定、専門家に頼む目安まで解説します。", "image": "https://sukizero.com/blog/img/eyecatch-013-v3.webp", "datePublished": "2026-11-14", "dateModified": "2026-11-14", "author": {"@type": "Organization", "name": "スキゼロ（インフォサクセス）", "url": "https://sukizero.com/about.html"}, "publisher": {"@type": "Organization", "@id": "https://sukizero.com/#org", "name": "スキゼロ", "url": "https://sukizero.com/", "logo": {"@type": "ImageObject", "url": "https://sukizero.com/assets/logo.svg"}}, "mainEntityOfPage": "https://sukizero.com/blog/wordpress-unauthorized-login.html", "inLanguage": "ja", "articleSection": "ログイン・アカウント", "isPartOf": {"@id": "https://sukizero.com/#website"}}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "管理画面に入れなくなりました。まず何をすればいいですか？", "acceptedAnswer": {"@type": "Answer", "text": "まず、ログイン画面の「パスワードをお忘れですか？」から再設定を試してください。メールが届かないときは、管理者メールアドレスを変えられている可能性があります。その場合は、サーバーの管理画面からデータベースに入り、パスワードを直すのが次の手です。操作に自信がなければ、サーバー会社や制作会社に相談してください。"}}, {"@type": "Question", "name": "不正ログインされたら、WordPressを入れ直したほうがいいですか？", "acceptedAnswer": {"@type": "Answer", "text": "入れ直しだけでは、データベースやアップロードしたファイルに残った仕掛けは消えません。公式の手引きは、本体のファイルを同じ版の公式のファイルで置き換える方法を示しています。管理画面の再インストールの機能は使わないよう書かれている点に注意してください。テーマやプラグインも、公式の配布元から入れ直すのが安全です。"}}, {"@type": "Question", "name": "ログインの試行回数の制限だけで、不正ログインは防げますか？", "acceptedAnswer": {"@type": "Answer", "text": "回数の制限は、総当たりで次々に試す攻撃には効果があります。ただ、使い回しのパスワードを最初から知られていると、少ない回数で入られてしまうのです。二段階認証や、管理画面に入れる場所を絞る設定と組み合わせてください。サーバー側で制限をかけられる場合もあります。どれか1つに頼らず、重ねて守るのが基本です。"}}, {"@type": "Question", "name": "不正ログインされたことを、お客さまに知らせる必要はありますか？", "acceptedAnswer": {"@type": "Answer", "text": "訪問者や会員の個人情報が漏れたおそれがあるなら、本人への通知が必要になる場合があります。報告の対象になる事態では、委員会への報告と本人への通知の両方が義務です。対象かどうか迷うときは、委員会の案内や専門家に確かめてください。個人情報が関わらない書き換えだけでも、お知らせを出すと信頼を保ちやすくなります。"}}, {"@type": "Question", "name": "不正ログインを防ぐために、日ごろからできることはありますか？", "acceptedAnswer": {"@type": "Answer", "text": "本体とプラグインを最新に保ち、使っていないプラグインやユーザーを消しておくことです。バックアップを、サーバーとは別の場所にも定期的に残しておくと立て直しが早くなります。月に1度は、ユーザーの一覧とアプリケーションパスワードを見直してください。ログインを知らせるプラグインを入れると、不審な入り方に早く気づけます。外からの点検なら、このサイトの無料簡易診断が手軽です。"}}]}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "トップ", "item": "https://sukizero.com/"}, {"@type": "ListItem", "position": 2, "name": "ブログ", "item": "https://sukizero.com/blog/index.html"}, {"@type": "ListItem", "position": 3, "name": "WordPressの管理画面に不正ログインされたときの対処｜すぐやる3つと再発防止"}]}]</script>
 </head>
 <body>
 <header class="site-header">
@@ -53,7 +53,7 @@
 <h2 id="s1">WordPressに不正ログインされたかを確かめるサイン</h2>
 <figure class="fig"><img loading="lazy" decoding="async" src="img/wordpress-unauthorized-login-fig1.webp" alt="WordPressに不正ログインされたかを確かめるサインを、知らないユーザー、身に覚えのない変更、ログインできない、の3つに分けて示した図" width="1200" height="800"><figcaption>管理画面のふだんと違う変化に、早めに気づくことが大切です</figcaption></figure>
 <p>WordPressへの不正ログインは、持ち主に気づかれないよう静かに行われることが多くあります。入った側は、見つからないまま長く使い続けたいからです。</p>
-<p><span class="mark-yellow">管理画面のふだんと違う小さな変化</span>を見逃さないことが、最初の一歩になります。確かめたいサインを、3つに分けました。サーバーの記録で分かることもありますが、まずは管理画面で確かめられる点から見ていきます。</p>
+<p><span class="mark-yellow">管理画面のふだんと違う小さな変化</span>を見逃さないことが、最初の一歩になります。確かめたいサインを、3つに分けました。</p><p>サーバーの記録で分かることもありますが、まずは管理画面で確かめられる点から見ていきます。</p>
 
 <h3>知らないユーザーや権限の変更</h3>
 <p>まず、管理画面の「ユーザー」の一覧を開いてください。見覚えのない名前や、最近作られた管理者がいないかを確かめます。</p>
@@ -62,7 +62,7 @@
 
 <h3>身に覚えのない投稿・プラグイン・設定</h3>
 <p>次に、投稿と固定ページ、プラグインの一覧を見直します。入れた覚えのないプラグインや、更新日が最近になっている古いページは怪しいサインです。</p>
-<p>検索結果から来たときだけ、別のサイトに飛ばされる例もあります。<span class="mark-yellow">自分で開いたときは普通に見える</span>ので、気づくのが遅れがちです。スマホや別の回線から開いて確かめる方法もあります。</p>
+<p>検索結果から来たときだけ、別のサイトに飛ばされる例もあります。<span class="mark-yellow">自分で開いたときは普通に見える</span>ので、気づくのが遅れがちです。</p><p>スマホや別の回線から開いて確かめる方法もあります。</p>
 <p>改ざんの見分け方は、<a href="website-tampering-check.html">ホームページが改ざんされたかも？確認したい7つのサインと自分でできる確かめ方</a>にまとめました。</p>
 
 <h3>ログインできない・管理者のメールが変わった</h3>
@@ -76,11 +76,11 @@
 <h2 id="s2">WordPressに不正ログインされたらすぐやる3つのこと</h2>
 <figure class="fig"><img loading="lazy" decoding="async" src="img/wordpress-unauthorized-login-fig2.webp" alt="WordPressに不正ログインされたらすぐやる3つのことを、記録して控えを取る、パスワードを変えて締め出す、知らないユーザーと合鍵を消す、の順に並べた図" width="1200" height="800"><figcaption>記録、締め出し、片付けの順に進めます</figcaption></figure>
 <p>不正ログインに気づいたら、慌てて手当たりしだいに消す前に、順番を決めて動きます。WordPressの公式の手引きも、落ち着いて記録を取ることから始めるよう勧める内容です。</p>
-<p><span class="mark-yellow">記録、締め出し、片付けの順</span>で進めると、手戻りが少なくなります。それぞれの中身を確かめてください。どの作業も、終わった時刻と内容を記録に足していくと後で役立ちます。</p>
+<p><span class="mark-yellow">記録、締め出し、片付けの順</span>で進めると、手戻りが少なくなります。それぞれの中身を確かめてください。</p><p>どの作業も、終わった時刻と内容を記録に足していくと後で役立ちます。</p>
 
 <h3>① 今の状態を記録して控えを取る</h3>
 <p>まず、気づいた日時と、おかしいと感じた点をメモに残します。最近入れたプラグインや、変えた設定も一緒に書き出してください。</p>
-<p>そのうえで、今の状態のままファイルとデータベースの控えを取ります。<span class="mark-yellow">おかしい状態のままでも、先に控えを残す</span>のが公式の手引きの順番です。控えはサーバーの中だけでなく、自分のパソコンにも残しておきましょう。</p>
+<p>そのうえで、今の状態のままファイルとデータベースの控えを取ります。<span class="mark-yellow">おかしい状態のままでも、先に控えを残す</span>のが公式の手引きの順番です。</p><p>控えはサーバーの中だけでなく、自分のパソコンにも残しておきましょう。</p>
 <p>原因を調べるときや、専門家に頼むときの手がかりになります。片付けで消してしまった証拠は、あとから取り戻せないからです。</p>
 
 <h3>② すべてのパスワードを変えて締め出す</h3>
@@ -99,7 +99,7 @@
 <h2 id="s3">WordPressの不正ログインのあとに確かめる場所</h2>
 <figure class="fig"><img loading="lazy" decoding="async" src="img/wordpress-unauthorized-login-fig3.webp" alt="WordPressの不正ログインのあとに確かめる場所を、プラグインとファイル、サーバーとメール、自分のパソコンと検索エンジン、の3つに分けた図" width="1200" height="800"><figcaption>締め出したあとは、残された裏口を探します</figcaption></figure>
 <p>パスワードを変えて締め出しても、それで終わりではありません。入られている間に、後から戻るための仕掛けを残されていることがあるからです。</p>
-<p><span class="mark-red"><strong>見える場所を直しても、裏口が残っていれば同じことがくり返されます</strong></span>。確かめたい場所を、3つに分けました。見た目が元に戻っていても、中に残った仕掛けが動き続ける例もあります。1つずつ順に確かめてください。</p>
+<p><span class="mark-red"><strong>見える場所を直しても、裏口が残っていれば同じことがくり返されます</strong></span>。確かめたい場所を、3つに分けました。</p><p>見た目が元に戻っていても、中に残った仕掛けが動き続ける例もあります。1つずつ順に確かめてください。</p>
 
 <h3>追加されたプラグインと書き換えられたファイル</h3>
 <p>公式の手引きは、重点的に確かめるファイルを挙げています。.htaccess、index.php、header.php、functions.phpなどです。</p>
@@ -113,7 +113,7 @@
 
 <h3>自分のパソコンと検索エンジンの警告</h3>
 <p>パスワードが盗まれた原因が、自分のパソコンにあることもあります。ウイルス対策ソフトで、管理画面を開くパソコンを一通り検査してください。</p>
-<p>あわせて、検索エンジンに危険なサイトとして登録されていないかも確かめます。<span class="mark-yellow">Search Consoleのセキュリティの項目</span>に、警告が出ていないかを見るのが手軽です。警告が出ていたら、片付けたあとに審査をお願いする手続きが必要になります。Bingにも同じような管理ツールがあるので、あわせて登録しておきましょう。</p>
+<p>あわせて、検索エンジンに危険なサイトとして登録されていないかも確かめます。<span class="mark-yellow">Search Consoleのセキュリティの項目</span>に、警告が出ていないかを見るのが手軽です。</p><p>警告が出ていたら、片付けたあとに審査をお願いする手続きが必要になります。Bingにも同じような管理ツールがあるので、あわせて登録しておきましょう。</p>
 <ul class="ref">
 <li>参考：<a href="https://wordpress.org/documentation/article/faq-my-site-was-hacked/" target="_blank" rel="noopener noreferrer nofollow">FAQ My site was hacked｜WordPress.org</a></li>
 </ul>
@@ -121,7 +121,7 @@
 <h2 id="s4">WordPressの不正ログインを防ぐ設定</h2>
 <figure class="fig"><img loading="lazy" decoding="async" src="img/wordpress-unauthorized-login-fig4.webp" alt="WordPressの不正ログインを防ぐ設定を、鍵を増やす二段階認証、入り口を狭くするアクセス制限、権限を絞る管理者の見直し、の3つで示した図" width="1200" height="800"><figcaption>鍵を増やし、入り口を狭くし、権限を絞ります</figcaption></figure>
 <p>片付けが済んだら、同じ入られ方をしないための設定に移ります。不正ログインは、パスワードを機械で次々に試す総当たりや、使い回しから起こることが少なくありません。</p>
-<p><span class="mark-yellow">入り口を狭くし、鍵を増やし、権限を絞る</span>の3つで考えてください。どれも、一度設定すれば効き続けるものです。反対に、片付けだけで終えると、同じ手口でまた入られるおそれが残ります。</p>
+<p><span class="mark-yellow">入り口を狭くし、鍵を増やし、権限を絞る</span>の3つで考えてください。どれも、一度設定すれば効き続けるものです。</p><p>反対に、片付けだけで終えると、同じ手口でまた入られるおそれが残ります。</p>
 
 <h3>二段階認証と強いパスワード</h3>
 <p>公式の手引きは、推測されにくいパスワードと、二段階認証を足すことを勧めています。二段階認証は、パスワードに加えてスマホのアプリなどに出る数字を入れる仕組みです。</p>
@@ -145,7 +145,7 @@
 <h2 id="s5">WordPressの不正ログインで専門家や窓口に頼るべきとき</h2>
 <figure class="fig"><img loading="lazy" decoding="async" src="img/wordpress-unauthorized-login-fig5.webp" alt="WordPressの不正ログインで専門家や窓口に頼るべきときを、改ざんや不審なファイル、個人情報が漏れたおそれ、原因が分からない、の3つの場面で示した図" width="1200" height="800"><figcaption>3つの場面では、自分だけで抱え込まないでください</figcaption></figure>
 <p>不正ログインは、自分で片付けられることもあれば、専門家に任せたほうがよいこともあります。判断を誤ると、気づかないうちに被害が広がってしまうのです。</p>
-<p><span class="mark-yellow">自分だけで抱え込まない目安</span>を、3つの場面で確かめてください。迷ったときは、早めに相談したほうが結果として手間も費用も小さく済みます。相談先は、サーバー会社、制作会社、セキュリティの専門家などです。</p>
+<p><span class="mark-yellow">自分だけで抱え込まない目安</span>を、3つの場面で確かめてください。迷ったときは、早めに相談したほうが結果として手間も費用も小さく済みます。</p><p>相談先は、サーバー会社、制作会社、セキュリティの専門家などです。</p>
 
 <h3>改ざんや不審なファイルが見つかった</h3>
 <p>ページの書き換えや、見慣れないPHPファイルが見つかったときは、専門家に頼む時期です。裏口が1つでも残っていると、片付けてもすぐに戻られてしまいます。</p>
@@ -180,7 +180,7 @@
 
 <h3>ログインの試行回数の制限だけで、不正ログインは防げますか？</h3>
 <p>回数の制限は、総当たりで次々に試す攻撃には効果があります。ただ、使い回しのパスワードを最初から知られていると、少ない回数で入られてしまうのです。</p>
-<p>二段階認証や、管理画面に入れる場所を絞る設定と組み合わせてください。サーバー側で制限をかけられる場合もあります。どれか1つに頼らず、重ねて守るのが基本です。</p>
+<p>二段階認証や、管理画面に入れる場所を絞る設定と組み合わせてください。サーバー側で制限をかけられる場合もあります。</p><p>どれか1つに頼らず、重ねて守るのが基本です。</p>
 
 <h3>不正ログインされたことを、お客さまに知らせる必要はありますか？</h3>
 <p>訪問者や会員の個人情報が漏れたおそれがあるなら、本人への通知が必要になる場合があります。報告の対象になる事態では、委員会への報告と本人への通知の両方が義務です。</p>
@@ -188,7 +188,7 @@
 
 <h3>不正ログインを防ぐために、日ごろからできることはありますか？</h3>
 <p>本体とプラグインを最新に保ち、使っていないプラグインやユーザーを消しておくことです。バックアップを、サーバーとは別の場所にも定期的に残しておくと立て直しが早くなります。</p>
-<p>月に1度は、ユーザーの一覧とアプリケーションパスワードを見直してください。ログインを知らせるプラグインを入れると、不審な入り方に早く気づけます。外からの点検なら、このサイトの無料簡易診断が手軽です。</p>
+<p>月に1度は、ユーザーの一覧とアプリケーションパスワードを見直してください。ログインを知らせるプラグインを入れると、不審な入り方に早く気づけます。</p><p>外からの点検なら、このサイトの無料簡易診断が手軽です。</p>
 
 <h2 id="s7">まとめ</h2>
 <p>WordPressの不正ログインに気づいたら、慌てて消す前に、今の状態を記録して控えを取ります。次に、すべてのパスワードを変え、知らないユーザーと合鍵を取り消してください。</p>
@@ -214,6 +214,6 @@
     </nav>
   </div>
 </footer>
-<script src="../assets/site.js?v=20261106a"></script>
+<script src="../assets/site.js?v=20261204a"></script>
 </body>
 </html>

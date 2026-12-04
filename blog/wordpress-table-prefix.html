@@ -25,7 +25,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Zen+Kaku+Gothic+New:wght@700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/style.css?v=20261106a">
+<link rel="stylesheet" href="../assets/style.css?v=20261204a">
 <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "WordPressのテーブル接頭辞は変えるべき？｜防げることと限界、後から変えるときの注意", "description": "WordPressのテーブル接頭辞を変えると何が防げて何が防げないかを、公式の説明をもとに解説します。運用中のサイトで後から変えるときの注意と、接頭辞より先にやりたい守りも紹介します。", "image": "https://sukizero.com/blog/img/eyecatch-059-v3.webp", "datePublished": "2026-12-30", "dateModified": "2026-12-30", "author": {"@type": "Organization", "name": "スキゼロ（インフォサクセス）", "url": "https://sukizero.com/about.html"}, "publisher": {"@type": "Organization", "@id": "https://sukizero.com/#org", "name": "スキゼロ", "url": "https://sukizero.com/", "logo": {"@type": "ImageObject", "url": "https://sukizero.com/assets/logo.svg"}}, "mainEntityOfPage": "https://sukizero.com/blog/wordpress-table-prefix.html", "inLanguage": "ja", "articleSection": "設定・バックアップ", "isPartOf": {"@id": "https://sukizero.com/#website"}}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "接頭辞には、どんな文字を使えますか？", "acceptedAnswer": {"@type": "Answer", "text": "半角の英数字とアンダースコアだけです。wp-config.phpの見本にも、そのように書かれています。インストールの画面では、空のままや、ほかの文字を含む値はエラーになる作りでした。開発者向けの説明の例は「r235_」で、最後をアンダースコアにしています。表の名前との区切りが分かりやすくなるので、同じ形にそろえるとよいでしょう。"}}, {"@type": "Question", "name": "これから新しくサイトを作るなら、接頭辞は変えておくべきですか？", "acceptedAnswer": {"@type": "Answer", "text": "インストールの画面で変えるだけなので、手間はほとんどかかりません。公式の手引きが挙げるとおり、一部の自動の攻撃を外せる利点はあります。一方で、ロリポップのマニュアルのように、wp_のままでかまわないとする案内もあるのです。変えるなら、決めた値を記録に残し、引き継ぎの資料にも書いてください。どちらを選んでも、更新やパスワードの守りのほうが先になります。"}}, {"@type": "Question", "name": "接頭辞がwp_のままだと、スキゼロの無料簡易診断の判定は下がりますか？", "acceptedAnswer": {"@type": "Answer", "text": "下がりません。無料簡易診断が見るのは、外から見える範囲の8項目だけです。データベースやwp-config.phpの中は見ないので、接頭辞は判定に入りません。WordPress本体やプラグインの古さなど、外から分かる守りの抜けを確かめるのに使ってください。中の設定まで詳しく相談したいときは、詳細診断（29,800円・税込）も選べます。"}}, {"@type": "Question", "name": "接頭辞を変えたら、管理画面に入れなくなりました。どうすればよいですか？", "acceptedAnswer": {"@type": "Answer", "text": "まず、変える前に取ったバックアップに戻すのが近道です。wp-config.phpの値だけを変えたなら、元の値に戻せば表の名前とそろいます。表の名前も変えた場合は、中の権限の名前がそろっていない疑いがあるでしょう。開発の記録にも、変えたあと権限がないような状態になった報告がありました。自分で直せないときは、作業の内容を伝えて制作会社かサーバー会社に相談してください。"}}, {"@type": "Question", "name": "制作会社から、接頭辞を変えましょうと提案されました。受けるべきですか？", "acceptedAnswer": {"@type": "Answer", "text": "まず、何を守るための作業か、費用と作業の時間を聞いてみましょう。運用中のサイトでは、表の名前と中の名前をそろえて変える手間があります。バックアップと試しの環境を用意してくれるかも、確かめたい点です。そのうえで、更新や使わないプラグインの整理が済んでいるかを見てください。先に済ませる守りが残っているなら、そちらを優先するよう相談するのが無難でしょう。"}}]}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "トップ", "item": "https://sukizero.com/"}, {"@type": "ListItem", "position": 2, "name": "ブログ", "item": "https://sukizero.com/blog/index.html"}, {"@type": "ListItem", "position": 3, "name": "WordPressのテーブル接頭辞は変えるべき？｜防げることと限界、後から変えるときの注意"}]}]</script>
 </head>
 <body>
@@ -53,10 +53,10 @@
 <h2 id="s1">WordPressのテーブル接頭辞とは？wp_の意味と決まるとき</h2>
 <figure class="fig"><img loading="lazy" decoding="async" src="img/wordpress-table-prefix-fig1.webp" alt="WordPressのテーブル接頭辞とは何かを、wp-config.phpで決まること、初期値のwp_、表の名前の頭に付くことの3枚のカードで横に並べた図" width="1200" height="800"><figcaption>接頭辞は、データベースの表の名前の頭に付く文字です</figcaption></figure>
 <p>WordPressのテーブル接頭辞は、データベースの表の名前の頭に付く文字です。<span class="mark-yellow">初期値のwp_なら、表はwp_postsのような名前</span>になります。</p>
-<p>接頭辞は、設定ファイルのwp-config.phpに書かれている値です。決まるのは主にインストールのときで、あとから変えるには手間がかかります。まず、仕組みと今の値の確かめ方を押さえましょう。</p>
+<p>接頭辞は、設定ファイルのwp-config.phpに書かれている値です。決まるのは主にインストールのときで、あとから変えるには手間がかかります。</p><p>まず、仕組みと今の値の確かめ方を押さえましょう。</p>
 
 <h3>wp-config.phpの$table_prefixで決まる</h3>
-<p>公式の説明は、$table_prefixを表の名前の前に付く値としています。書き方は「$table_prefix = 'wp_';」のような1行です。使える文字は、半角英数字とアンダースコアだけでした。1つのサイトなら、記事や設定など12個の表すべてに接頭辞が付く作りです。<span class="mark-yellow">プラグインが自分で作る表も、同じ接頭辞を使う</span>よう案内されています。wp-config.phpの扱い方は、<a href="disallow-file-edit.html">DISALLOW_FILE_EDITとは？WordPressの管理画面からのファイル編集を止める方法｜手順と確かめ方</a>でも触れました。</p>
+<p>公式の説明は、$table_prefixを表の名前の前に付く値としています。書き方は「$table_prefix = 'wp_';」のような1行です。</p><p>使える文字は、半角英数字とアンダースコアだけでした。1つのサイトなら、記事や設定など12個の表すべてに接頭辞が付く作りです。</p><p><span class="mark-yellow">プラグインが自分で作る表も、同じ接頭辞を使う</span>よう案内されています。wp-config.phpの扱い方は、<a href="disallow-file-edit.html">DISALLOW_FILE_EDITとは？WordPressの管理画面からのファイル編集を止める方法｜手順と確かめ方</a>でも触れました。</p>
 <ul class="ref">
 <li>参考：<a href="https://developer.wordpress.org/advanced-administration/wordpress/wp-config/" target="_blank" rel="noopener noreferrer nofollow">Editing wp-config.php｜WordPress Developer Resources</a></li>
 <li>参考：<a href="https://developer.wordpress.org/reference/classes/wpdb/" target="_blank" rel="noopener noreferrer nofollow">wpdb｜WordPress Developer Resources</a></li>
@@ -64,14 +64,14 @@
 </ul>
 
 <h3>初期値のwp_は、インストールの画面で変えられる</h3>
-<p>自分でWordPressを入れるときは、途中でデータベースの情報を入れる画面が出ます。その画面にある「テーブル接頭辞」の欄で、初期値はwp_です。欄の説明は、複数のWordPressを1つのデータベースに入れるなら変える、という内容でした。空のままや、英数字とアンダースコア以外を含む値では先に進めません。ロリポップのマニュアルは、手動で入れる手順でこの欄を「wp_」のままでかまわないとしています。<span class="mark-yellow">変えるなら、この画面がいちばん手間の少ない時点</span>でしょう。</p>
+<p>自分でWordPressを入れるときは、途中でデータベースの情報を入れる画面が出ます。その画面にある「テーブル接頭辞」の欄で、初期値はwp_です。</p><p>欄の説明は、複数のWordPressを1つのデータベースに入れるなら変える、という内容でした。空のままや、英数字とアンダースコア以外を含む値では先に進めません。</p><p>ロリポップのマニュアルは、手動で入れる手順でこの欄を「wp_」のままでかまわないとしています。<span class="mark-yellow">変えるなら、この画面がいちばん手間の少ない時点</span>でしょう。</p>
 <ul class="ref">
 <li>参考：<a href="https://core.trac.wordpress.org/export/HEAD/trunk/src/wp-admin/setup-config.php" target="_blank" rel="noopener noreferrer nofollow">setup-config.php（インストール時の設定画面のプログラム）｜WordPress Trac</a></li>
 <li>参考：<a href="https://lolipop.jp/manual/blog/wordpress/" target="_blank" rel="noopener noreferrer nofollow">WordPress（ワードプレス）の設置方法｜ロリポップ！レンタルサーバー マニュアル</a></li>
 </ul>
 
 <h3>簡単インストールのときは、入れたあとに確かめる</h3>
-<p>エックスサーバーとロリポップの簡単インストールのマニュアルを、2026年11月29日に確かめました。どちらも、入力する項目に接頭辞の欄は載っていません。その場合の接頭辞は、入れたあとに確かめる形です。ファイルマネージャでwp-config.phpを開き、$table_prefixの行を見てください。管理画面のサイトヘルスの情報の画面にも、データベースの項目として接頭辞が出る作りでした。<span class="mark-yellow">見るだけなら、ファイルを書き換える必要はありません</span>。</p>
+<p>エックスサーバーとロリポップの簡単インストールのマニュアルを、2026年11月29日に確かめました。どちらも、入力する項目に接頭辞の欄は載っていません。</p><p>その場合の接頭辞は、入れたあとに確かめる形です。ファイルマネージャでwp-config.phpを開き、$table_prefixの行を見てください。</p><p>管理画面のサイトヘルスの情報の画面にも、データベースの項目として接頭辞が出る作りでした。<span class="mark-yellow">見るだけなら、ファイルを書き換える必要はありません</span>。</p>
 <ul class="ref">
 <li>参考：<a href="https://www.xserver.ne.jp/manual/man_install_auto_word.php" target="_blank" rel="noopener noreferrer nofollow">WordPress 簡単インストール手順｜エックスサーバー マニュアル</a></li>
 <li>参考：<a href="https://lolipop.jp/manual/user/applications-wordpress/" target="_blank" rel="noopener noreferrer nofollow">WordPress簡単インストール｜ロリポップ！レンタルサーバー マニュアル</a></li>
@@ -81,23 +81,23 @@
 <h2 id="s2">WordPressのテーブル接頭辞を変えると防げること、防げないこと</h2>
 <figure class="fig"><img loading="lazy" decoding="async" src="img/wordpress-table-prefix-fig2.webp" alt="WordPressのテーブル接頭辞を変えて防げることと防げないことを、wp_決め打ちの自動の攻撃と、プラグインの穴や弱いパスワードに分けて左右に並べた比較の図" width="1200" height="800"><figcaption>防げるのは、wp_を決め打ちにした一部の攻撃です</figcaption></figure>
 <p>WordPressのテーブル接頭辞を変えて防げるのは、<span class="mark-yellow">wp_を決め打ちにした一部の攻撃</span>です。根本の対策ではなく、守りに少し足す程度と考えてください。</p>
-<p>公式の手引き「Hardening WordPress」は、接頭辞の変更を隠す守りの例に挙げます。同じ手引きは、隠すことを主な作戦にするのは不確かだとも書きました。攻撃の仕組みと合わせて、効く範囲を見ていきましょう。</p>
+<p>公式の手引き「Hardening WordPress」は、接頭辞の変更を隠す守りの例に挙げます。同じ手引きは、隠すことを主な作戦にするのは不確かだとも書きました。</p><p>攻撃の仕組みと合わせて、効く範囲を見ていきましょう。</p>
 
 <h3>公式は、一部のSQLインジェクションを止められると書く</h3>
-<p>SQLインジェクションは、データベースへの命令の組み立ての穴を突く攻撃です。IPAは、情報の漏えいや改ざん、不正なログインにつながると説明しています。公式の手引きでは、公開されたWordPress向けの攻撃の多くがwp_を前提にしているそうです。そのため、<span class="mark-red"><strong>接頭辞を変えると、少なくとも一部の攻撃は止められる</strong></span>と書かれていました。表の名前を当てられない自動の攻撃が、空振りする形になります。ただし、「一部」と限っている点を見落とさないでください。</p>
+<p>SQLインジェクションは、データベースへの命令の組み立ての穴を突く攻撃です。IPAは、情報の漏えいや改ざん、不正なログインにつながると説明しています。</p><p>公式の手引きでは、公開されたWordPress向けの攻撃の多くがwp_を前提にしているそうです。そのため、<span class="mark-red"><strong>接頭辞を変えると、少なくとも一部の攻撃は止められる</strong></span>と書かれていました。</p><p>表の名前を当てられない自動の攻撃が、空振りする形になります。ただし、「一部」と限っている点を見落とさないでください。</p>
 <ul class="ref">
 <li>参考：<a href="https://www.ipa.go.jp/security/vuln/websecurity/sql.html" target="_blank" rel="noopener noreferrer nofollow">安全なウェブサイトの作り方 - 1.1 SQLインジェクション｜IPA 独立行政法人 情報処理推進機構</a></li>
 <li>参考：<a href="https://developer.wordpress.org/advanced-administration/security/hardening/" target="_blank" rel="noopener noreferrer nofollow">Hardening WordPress｜WordPress Developer Resources</a></li>
 </ul>
 
 <h3>隠す守りは、主な作戦にしないのが公式の立場</h3>
-<p>Hardening WordPressには、隠すことで守る方法を扱う節があります。そこでは、隠すことは主な作戦として不確かだと書かれているのです。役立つ例に挙がるのは、管理者のユーザー名の変更と、接頭辞の変更の2つでした。手引きの冒頭は、安全対策を危険をなくすことではなく減らすことと説明しています。<span class="mark-yellow">接頭辞の変更は、危険を減らす手の小さな1つ</span>にすぎません。同じ考え方は、<a href="wordpress-login-url-change.html">WordPressのログインURLを変更すると安全になる？｜効果と限界、変えるときの注意点</a>でも紹介しました。</p>
+<p>Hardening WordPressには、隠すことで守る方法を扱う節があります。そこでは、隠すことは主な作戦として不確かだと書かれているのです。</p><p>役立つ例に挙がるのは、管理者のユーザー名の変更と、接頭辞の変更の2つでした。手引きの冒頭は、安全対策を危険をなくすことではなく減らすことと説明しています。</p><p><span class="mark-yellow">接頭辞の変更は、危険を減らす手の小さな1つ</span>にすぎません。同じ考え方は、<a href="wordpress-login-url-change.html">WordPressのログインURLを変更すると安全になる？｜効果と限界、変えるときの注意点</a>でも紹介しました。</p>
 <ul class="ref">
 <li>参考：<a href="https://developer.wordpress.org/advanced-administration/security/hardening/" target="_blank" rel="noopener noreferrer nofollow">Hardening WordPress｜WordPress Developer Resources</a></li>
 </ul>
 
 <h3>穴そのものは、作り方と更新で塞ぐ</h3>
-<p>IPAは、SQLインジェクションの根本の解決に、命令をプレースホルダで組み立てる方法を挙げています。これは本体やプラグインを作る側の仕事で、使う側は直った版に上げて守る形です。2026年7月17日には、本体の7.0.2で、SQLインジェクションを含む2つの弱点が直りました。公式の発表は、すぐの更新を勧めています。<span class="mark-yellow">接頭辞の話は、この発表に出てきません</span>。穴が見つかったときに効くのは、接頭辞ではなく更新だと考えましょう。</p>
+<p>IPAは、SQLインジェクションの根本の解決に、命令をプレースホルダで組み立てる方法を挙げています。これは本体やプラグインを作る側の仕事で、使う側は直った版に上げて守る形です。</p><p>2026年7月17日には、本体の7.0.2で、SQLインジェクションを含む2つの弱点が直りました。公式の発表は、すぐの更新を勧めています。</p><p><span class="mark-yellow">接頭辞の話は、この発表に出てきません</span>。穴が見つかったときに効くのは、接頭辞ではなく更新だと考えましょう。</p>
 <ul class="ref">
 <li>参考：<a href="https://www.ipa.go.jp/security/vuln/websecurity/sql.html" target="_blank" rel="noopener noreferrer nofollow">安全なウェブサイトの作り方 - 1.1 SQLインジェクション｜IPA 独立行政法人 情報処理推進機構</a></li>
 <li>参考：<a href="https://wordpress.org/news/2026/07/wordpress-7-0-2-release/" target="_blank" rel="noopener noreferrer nofollow">WordPress 7.0.2 Release｜WordPress.org News</a></li>
@@ -106,17 +106,17 @@
 <h2 id="s3">運用中のWordPressでテーブル接頭辞を後から変えるときの3つの注意</h2>
 <figure class="fig"><img loading="lazy" decoding="async" src="img/wordpress-table-prefix-fig3.webp" alt="運用中のWordPressでテーブル接頭辞が入っている場所を、表の名前、optionsの中の役割の一覧、usermetaの中のユーザーの権限の3段に分けて縦に並べた図" width="1200" height="800"><figcaption>接頭辞は、表の名前のほかにデータの中にも入っています</figcaption></figure>
 <p>テーブル接頭辞を後から変えるのは、<span class="mark-yellow">表の名前を変えるだけでは済まない作業</span>になります。接頭辞は、データベースの中身にも書き込まれているからです。</p>
-<p>手順を誤ると、ログインはできても管理画面に入れない、といった状態になりかねません。変えるかどうかは、注意を知ったうえで決めてください。作業は、戻せる準備をしてから試しの環境で始めます。</p>
+<p>手順を誤ると、ログインはできても管理画面に入れない、といった状態になりかねません。変えるかどうかは、注意を知ったうえで決めてください。</p><p>作業は、戻せる準備をしてから試しの環境で始めます。</p>
 
 <h3>① wp-config.phpだけ変えると、未インストールの扱いになる</h3>
-<p>wp-config.phpの値だけを書き換えると、WordPressは新しい名前の表を探します。表が見つからないため、<span class="mark-red"><strong>サイトはまだ入れていない状態だと受け取る</strong></span>のです。本体に入っている設定ファイルの見本にも、2024年にこの注意書きが加わりました。インストール後に値を変えると、入っていないとサイトが思う、という内容です。もとは、2015年に開発の記録へ出された提案でした。値と表の名前は、そろえて変える必要があります。</p>
+<p>wp-config.phpの値だけを書き換えると、WordPressは新しい名前の表を探します。表が見つからないため、<span class="mark-red"><strong>サイトはまだ入れていない状態だと受け取る</strong></span>のです。</p><p>本体に入っている設定ファイルの見本にも、2024年にこの注意書きが加わりました。インストール後に値を変えると、入っていないとサイトが思う、という内容です。</p><p>もとは、2015年に開発の記録へ出された提案でした。値と表の名前は、そろえて変える必要があります。</p>
 <ul class="ref">
 <li>参考：<a href="https://core.trac.wordpress.org/changeset/59044" target="_blank" rel="noopener noreferrer nofollow">Changeset 59044｜WordPress Trac</a></li>
 <li>参考：<a href="https://core.trac.wordpress.org/ticket/34189" target="_blank" rel="noopener noreferrer nofollow">#34189 (Add warning about changing $table_prefix for existing database)｜WordPress Trac</a></li>
 </ul>
 
 <h3>② 設定とユーザーの情報の中にも、接頭辞が入っている</h3>
-<p>接頭辞は、表の名前のほかに、データの中の名前にも使われています。役割と権限の一覧は、optionsの表にwp_user_rolesという名前で入る作りです。ユーザーごとの権限は、usermetaの表に入る仕組みでした。名前は、wp_capabilitiesとwp_user_levelです。どれも、本体のプログラムが接頭辞をつなげて名前を作っています。<span class="mark-yellow">表だけ変えると、権限が正しく読めなくなる</span>わけです。開発の記録にも、変えたあと管理画面に入れなくなった報告が残っていました。</p>
+<p>接頭辞は、表の名前のほかに、データの中の名前にも使われています。役割と権限の一覧は、optionsの表にwp_user_rolesという名前で入る作りです。</p><p>ユーザーごとの権限は、usermetaの表に入る仕組みでした。名前は、wp_capabilitiesとwp_user_levelです。</p><p>どれも、本体のプログラムが接頭辞をつなげて名前を作っています。<span class="mark-yellow">表だけ変えると、権限が正しく読めなくなる</span>わけです。</p><p>開発の記録にも、変えたあと管理画面に入れなくなった報告が残っていました。</p>
 <ul class="ref">
 <li>参考：<a href="https://developer.wordpress.org/reference/classes/wp_roles/for_site/" target="_blank" rel="noopener noreferrer nofollow">WP_Roles::for_site()｜WordPress Developer Resources</a></li>
 <li>参考：<a href="https://developer.wordpress.org/reference/classes/wp_user/for_site/" target="_blank" rel="noopener noreferrer nofollow">WP_User::for_site()｜WordPress Developer Resources</a></li>
@@ -124,7 +124,7 @@
 </ul>
 
 <h3>③ バックアップを取り、試しの環境で先に試す</h3>
-<p>作業の前に、ファイルとデータベースの両方のバックアップを取ります。公式の手引きは、定期的に、また更新の前にデータベースを控えるよう強く勧めていました。本番では試さず、サイトの写しを作った試しの環境で先に変えましょう。<span class="mark-yellow">公開中のサイトで試すと、閲覧者に影響が出る</span>と公式の手引きも書いています。戻し方まで確かめてから、本番に移ってください。取り方と戻す練習は、次の記事にまとめました。<a href="wordpress-backup.html">WordPressのバックアップの取り方と、戻す練習のしかた｜ファイルとデータベースの両方を守る</a>。</p>
+<p>作業の前に、ファイルとデータベースの両方のバックアップを取ります。公式の手引きは、定期的に、また更新の前にデータベースを控えるよう強く勧めていました。</p><p>本番では試さず、サイトの写しを作った試しの環境で先に変えましょう。<span class="mark-yellow">公開中のサイトで試すと、閲覧者に影響が出る</span>と公式の手引きも書いています。</p><p>戻し方まで確かめてから、本番に移ってください。取り方と戻す練習は、次の記事にまとめました。</p><p><a href="wordpress-backup.html">WordPressのバックアップの取り方と、戻す練習のしかた｜ファイルとデータベースの両方を守る</a>。</p>
 <ul class="ref">
 <li>参考：<a href="https://developer.wordpress.org/advanced-administration/security/backup/database/" target="_blank" rel="noopener noreferrer nofollow">Backing Up Your Database｜WordPress Developer Resources</a></li>
 <li>参考：<a href="https://developer.wordpress.org/advanced-administration/debug/test-driving/" target="_blank" rel="noopener noreferrer nofollow">Test Driving WordPress｜WordPress Developer Resources</a></li>
@@ -133,17 +133,17 @@
 <h2 id="s4">複数のWordPressを同じデータベースに入れるときのテーブル接頭辞</h2>
 <figure class="fig"><img loading="lazy" decoding="async" src="img/wordpress-table-prefix-fig4.webp" alt="複数のWordPressを入れるときに、データベースを分けられるかで分かれ、データベースごと分けるか、同じデータベースで接頭辞をサイトごとに変えるかを選ぶフローチャート" width="1200" height="800"><figcaption>分けられるなら、データベースごと分けるほうが守りやすくなります</figcaption></figure>
 <p>同じデータベースに複数のWordPressを入れるときは、テーブル接頭辞をサイトごとに分けます。<span class="mark-yellow">接頭辞が本来の役目を果たすのは、この場面</span>です。</p>
-<p>公式の手引きにも、この使い方が載っています。一方で、守りの面からは、データベースそのものを分ける方法も勧められていました。2つの方法の違いを見ておきましょう。</p>
+<p>公式の手引きにも、この使い方が載っています。</p><p>一方で、守りの面からは、データベースそのものを分ける方法も勧められていました。2つの方法の違いを見ておきましょう。</p>
 
 <h3>接頭辞を分ければ、1つのデータベースに同居できる</h3>
-<p>WordPress.orgの手引きは、1つのデータベースに複数を入れる方法を紹介しています。違うのは、wp-config.phpの$table_prefixの1行だけだそうです。例では、main_、projects_、test_のようにサイトごとに分けていました。開発者向けの説明も、固有の接頭辞を付ければ同居できるとしています。インストールの手引きは、既存の表を上書きしないよう別の接頭辞を付けるよう書いていました。<span class="mark-yellow">接頭辞が重なると、別のサイトの表とぶつかる</span>からです。</p>
+<p>WordPress.orgの手引きは、1つのデータベースに複数を入れる方法を紹介しています。違うのは、wp-config.phpの$table_prefixの1行だけだそうです。</p><p>例では、main_、projects_、test_のようにサイトごとに分けていました。開発者向けの説明も、固有の接頭辞を付ければ同居できるとしています。</p><p>インストールの手引きは、既存の表を上書きしないよう別の接頭辞を付けるよう書いていました。<span class="mark-yellow">接頭辞が重なると、別のサイトの表とぶつかる</span>からです。</p>
 <ul class="ref">
 <li>参考：<a href="https://ja.wordpress.org/support/article/installing-multiple-blogs/" target="_blank" rel="noopener noreferrer nofollow">複数 WordPress サイトのインストール｜WordPress.org 日本語</a></li>
 <li>参考：<a href="https://developer.wordpress.org/advanced-administration/before-install/howto-install/" target="_blank" rel="noopener noreferrer nofollow">How to install WordPress｜WordPress Developer Resources</a></li>
 </ul>
 
 <h3>守りの面では、データベースとユーザーごと分けるほうがよい</h3>
-<p>Hardening WordPressは、サイトごとにデータベースを分ける方法を勧めています。それぞれを別のユーザーで管理すれば、1つが破られてもほかを書き換えにくくなるからです。wp-config.phpの公式の説明も、同居させるなら安全に気を配るよう添えていました。エックスサーバーでは、MySQLのユーザーを作り、データベースごとにアクセス権を付ける形です。<span class="mark-yellow">サイトごとにデータベースとユーザーを作れる</span>なら、同居より分けるほうを選びましょう。</p>
+<p>Hardening WordPressは、サイトごとにデータベースを分ける方法を勧めています。それぞれを別のユーザーで管理すれば、1つが破られてもほかを書き換えにくくなるからです。</p><p>wp-config.phpの公式の説明も、同居させるなら安全に気を配るよう添えていました。エックスサーバーでは、MySQLのユーザーを作り、データベースごとにアクセス権を付ける形です。</p><p><span class="mark-yellow">サイトごとにデータベースとユーザーを作れる</span>なら、同居より分けるほうを選びましょう。</p>
 <ul class="ref">
 <li>参考：<a href="https://developer.wordpress.org/advanced-administration/security/hardening/" target="_blank" rel="noopener noreferrer nofollow">Hardening WordPress｜WordPress Developer Resources</a></li>
 <li>参考：<a href="https://developer.wordpress.org/advanced-administration/wordpress/wp-config/" target="_blank" rel="noopener noreferrer nofollow">Editing wp-config.php｜WordPress Developer Resources</a></li>
@@ -153,23 +153,23 @@
 <h2 id="s5">WordPressのテーブル接頭辞より先にやりたい3つの守り</h2>
 <figure class="fig"><img loading="lazy" decoding="async" src="img/wordpress-table-prefix-fig5.webp" alt="WordPressのテーブル接頭辞より先にやりたい守りを、本体の更新、プラグインの更新、使わないプラグインの削除、長いパスワード、データベースの権限、バックアップのチェック欄つきで縦に並べた図" width="1200" height="800"><figcaption>接頭辞を変える前に、基本の守りを固めます</figcaption></figure>
 <p>WordPressのテーブル接頭辞を変える前に、<span class="mark-yellow">入られにくくする基本の守り</span>を固めます。接頭辞の変更より手間が少なく、効く範囲も広いからです。</p>
-<p>公式の手引きが挙げる守りから、担当者が進めやすい3つを選びました。更新、プラグインとパスワードの整理、データベースのユーザーの権限です。上から順に進めてください。</p>
+<p>公式の手引きが挙げる守りから、担当者が進めやすい3つを選びました。更新、プラグインとパスワードの整理、データベースのユーザーの権限です。</p><p>上から順に進めてください。</p>
 
 <h3>① 本体・プラグイン・テーマを最新の版に保つ</h3>
-<p>Hardening WordPressは、常に最新の版を使うよう求めています。古い版には、安全のための修正が届かないからです。本体のSQLインジェクションも、7.0.2のように更新で直されてきました。7.0.2では、対象の版のサイトに自動更新の仕組みで強制的に配る措置も取られています。<span class="mark-yellow">自動更新が届いているかを、ときどき確かめる</span>習慣をつけましょう。プラグインとテーマも同じで、更新が止まったものは入れ替えを考えてください。</p>
+<p>Hardening WordPressは、常に最新の版を使うよう求めています。古い版には、安全のための修正が届かないからです。</p><p>本体のSQLインジェクションも、7.0.2のように更新で直されてきました。7.0.2では、対象の版のサイトに自動更新の仕組みで強制的に配る措置も取られています。</p><p><span class="mark-yellow">自動更新が届いているかを、ときどき確かめる</span>習慣をつけましょう。プラグインとテーマも同じで、更新が止まったものは入れ替えを考えてください。</p>
 <ul class="ref">
 <li>参考：<a href="https://developer.wordpress.org/advanced-administration/security/hardening/" target="_blank" rel="noopener noreferrer nofollow">Hardening WordPress｜WordPress Developer Resources</a></li>
 <li>参考：<a href="https://wordpress.org/news/2026/07/wordpress-7-0-2-release/" target="_blank" rel="noopener noreferrer nofollow">WordPress 7.0.2 Release｜WordPress.org News</a></li>
 </ul>
 
 <h3>② 使わないプラグインを消し、パスワードを強くする</h3>
-<p>公式の手引きは、プラグインを更新し続け、使わないものは消すよう書いています。止めているだけのプラグインも、ファイルはサーバーに残ったままです。パスワードについては、良い習慣で多くの弱点を避けられると説明していました。数字だけ、英字だけのパスワードは避け、混ぜるのがよいそうです。<span class="mark-red"><strong>接頭辞を変えても、管理者のパスワードが弱ければ意味は薄れます</strong></span>。消し方は、<a href="wordpress-plugin-delete.html">WordPressの使っていないプラグインは削除すべき？判断の基準と安全な消し方</a>で紹介しました。</p>
+<p>公式の手引きは、プラグインを更新し続け、使わないものは消すよう書いています。止めているだけのプラグインも、ファイルはサーバーに残ったままです。</p><p>パスワードについては、良い習慣で多くの弱点を避けられると説明していました。数字だけ、英字だけのパスワードは避け、混ぜるのがよいそうです。</p><p><span class="mark-red"><strong>接頭辞を変えても、管理者のパスワードが弱ければ意味は薄れます</strong></span>。消し方は、<a href="wordpress-plugin-delete.html">WordPressの使っていないプラグインは削除すべき？判断の基準と安全な消し方</a>で紹介しました。</p>
 <ul class="ref">
 <li>参考：<a href="https://developer.wordpress.org/advanced-administration/security/hardening/" target="_blank" rel="noopener noreferrer nofollow">Hardening WordPress｜WordPress Developer Resources</a></li>
 </ul>
 
 <h3>③ データベースのユーザーの権限を絞る</h3>
-<p>公式の手引きによると、ふだんの動きに要るのはデータの読み書きの権限だけです。SELECT、INSERT、UPDATE、DELETEの4つで、DROPなどは外せるとしています。ただし、大きな更新や一部のプラグインは表の作りを変えるため、そのときは権限を戻す必要があるそうです。IPAも、データベースのアカウントに必要最小限の権限を与えるよう求めています。<span class="mark-yellow">細かい権限の選び方は、エックスサーバーのマニュアルに</span>載っていません。絞れるかどうかは、サーバー会社か制作会社に確かめてください。</p>
+<p>公式の手引きによると、ふだんの動きに要るのはデータの読み書きの権限だけです。SELECT、INSERT、UPDATE、DELETEの4つで、DROPなどは外せるとしています。</p><p>ただし、大きな更新や一部のプラグインは表の作りを変えるため、そのときは権限を戻す必要があるそうです。IPAも、データベースのアカウントに必要最小限の権限を与えるよう求めています。</p><p><span class="mark-yellow">細かい権限の選び方は、エックスサーバーのマニュアルに</span>載っていません。絞れるかどうかは、サーバー会社か制作会社に確かめてください。</p>
 <ul class="ref">
 <li>参考：<a href="https://developer.wordpress.org/advanced-administration/security/hardening/" target="_blank" rel="noopener noreferrer nofollow">Hardening WordPress｜WordPress Developer Resources</a></li>
 <li>参考：<a href="https://www.ipa.go.jp/security/vuln/websecurity/sql.html" target="_blank" rel="noopener noreferrer nofollow">安全なウェブサイトの作り方 - 1.1 SQLインジェクション｜IPA 独立行政法人 情報処理推進機構</a></li>
@@ -181,23 +181,23 @@
 <h2 id="s6">WordPressのテーブル接頭辞に関するよくある質問</h2>
 
 <h3>接頭辞には、どんな文字を使えますか？</h3>
-<p>半角の英数字とアンダースコアだけです。wp-config.phpの見本にも、そのように書かれています。インストールの画面では、空のままや、ほかの文字を含む値はエラーになる作りでした。開発者向けの説明の例は「r235_」で、最後をアンダースコアにしています。表の名前との区切りが分かりやすくなるので、同じ形にそろえるとよいでしょう。</p>
+<p>半角の英数字とアンダースコアだけです。wp-config.phpの見本にも、そのように書かれています。</p><p>インストールの画面では、空のままや、ほかの文字を含む値はエラーになる作りでした。開発者向けの説明の例は「r235_」で、最後をアンダースコアにしています。</p><p>表の名前との区切りが分かりやすくなるので、同じ形にそろえるとよいでしょう。</p>
 
 <h3>これから新しくサイトを作るなら、接頭辞は変えておくべきですか？</h3>
-<p>インストールの画面で変えるだけなので、手間はほとんどかかりません。公式の手引きが挙げるとおり、一部の自動の攻撃を外せる利点はあります。一方で、ロリポップのマニュアルのように、wp_のままでかまわないとする案内もあるのです。変えるなら、決めた値を記録に残し、引き継ぎの資料にも書いてください。どちらを選んでも、更新やパスワードの守りのほうが先になります。</p>
+<p>インストールの画面で変えるだけなので、手間はほとんどかかりません。公式の手引きが挙げるとおり、一部の自動の攻撃を外せる利点はあります。</p><p>一方で、ロリポップのマニュアルのように、wp_のままでかまわないとする案内もあるのです。変えるなら、決めた値を記録に残し、引き継ぎの資料にも書いてください。</p><p>どちらを選んでも、更新やパスワードの守りのほうが先になります。</p>
 
 <h3>接頭辞がwp_のままだと、スキゼロの無料簡易診断の判定は下がりますか？</h3>
-<p>下がりません。無料簡易診断が見るのは、外から見える範囲の8項目だけです。データベースやwp-config.phpの中は見ないので、接頭辞は判定に入りません。WordPress本体やプラグインの古さなど、外から分かる守りの抜けを確かめるのに使ってください。中の設定まで詳しく相談したいときは、詳細診断（29,800円・税込）も選べます。</p>
+<p>下がりません。無料簡易診断が見るのは、外から見える範囲の8項目だけです。</p><p>データベースやwp-config.phpの中は見ないので、接頭辞は判定に入りません。WordPress本体やプラグインの古さなど、外から分かる守りの抜けを確かめるのに使ってください。</p><p>中の設定まで詳しく相談したいときは、詳細診断（29,800円・税込）も選べます。</p>
 
 <h3>接頭辞を変えたら、管理画面に入れなくなりました。どうすればよいですか？</h3>
-<p>まず、変える前に取ったバックアップに戻すのが近道です。wp-config.phpの値だけを変えたなら、元の値に戻せば表の名前とそろいます。表の名前も変えた場合は、中の権限の名前がそろっていない疑いがあるでしょう。開発の記録にも、変えたあと権限がないような状態になった報告がありました。自分で直せないときは、作業の内容を伝えて制作会社かサーバー会社に相談してください。</p>
+<p>まず、変える前に取ったバックアップに戻すのが近道です。wp-config.phpの値だけを変えたなら、元の値に戻せば表の名前とそろいます。</p><p>表の名前も変えた場合は、中の権限の名前がそろっていない疑いがあるでしょう。開発の記録にも、変えたあと権限がないような状態になった報告がありました。</p><p>自分で直せないときは、作業の内容を伝えて制作会社かサーバー会社に相談してください。</p>
 
 <h3>制作会社から、接頭辞を変えましょうと提案されました。受けるべきですか？</h3>
-<p>まず、何を守るための作業か、費用と作業の時間を聞いてみましょう。運用中のサイトでは、表の名前と中の名前をそろえて変える手間があります。バックアップと試しの環境を用意してくれるかも、確かめたい点です。そのうえで、更新や使わないプラグインの整理が済んでいるかを見てください。先に済ませる守りが残っているなら、そちらを優先するよう相談するのが無難でしょう。</p>
+<p>まず、何を守るための作業か、費用と作業の時間を聞いてみましょう。運用中のサイトでは、表の名前と中の名前をそろえて変える手間があります。</p><p>バックアップと試しの環境を用意してくれるかも、確かめたい点です。そのうえで、更新や使わないプラグインの整理が済んでいるかを見てください。</p><p>先に済ませる守りが残っているなら、そちらを優先するよう相談するのが無難でしょう。</p>
 
 <h2 id="s7">まとめ</h2>
-<p>WordPressのテーブル接頭辞は、wp-config.phpで決まる、表の名前の頭の文字です。変えると、wp_を決め打ちにした一部の攻撃を外せます。ただし、公式の手引きも、隠す守りを主な作戦にしない立場です。</p>
-<p>運用中のサイトで変えるなら、<span class="mark-yellow">表の名前と中の名前をそろえて変える</span>必要があります。バックアップと試しの環境を用意し、戻せる形で進めましょう。その前に、更新、プラグインとパスワードの整理、権限の見直しを済ませてください。</p>
+<p>WordPressのテーブル接頭辞は、wp-config.phpで決まる、表の名前の頭の文字です。変えると、wp_を決め打ちにした一部の攻撃を外せます。</p><p>ただし、公式の手引きも、隠す守りを主な作戦にしない立場です。</p>
+<p>運用中のサイトで変えるなら、<span class="mark-yellow">表の名前と中の名前をそろえて変える</span>必要があります。バックアップと試しの環境を用意し、戻せる形で進めましょう。</p><p>その前に、更新、プラグインとパスワードの整理、権限の見直しを済ませてください。</p>
 
     <div class="author"><div><b>この記事を書いた人</b><br>スキゼロ（運営：インフォサクセス）　WordPress制作12年以上、SEO 15年以上。SEO検定1級。<a href="../about.html">運営者情報</a></div></div>
   </div>
@@ -218,6 +218,6 @@
     </nav>
   </div>
 </footer>
-<script src="../assets/site.js?v=20261106a"></script>
+<script src="../assets/site.js?v=20261204a"></script>
 </body>
 </html>

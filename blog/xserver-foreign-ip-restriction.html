@@ -25,7 +25,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Zen+Kaku+Gothic+New:wght@700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/style.css?v=20261106a">
+<link rel="stylesheet" href="../assets/style.css?v=20261204a">
 <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "エックスサーバーの国外IPアクセス制限の設定方法｜止まる機能と、海外から使うときの戻し方", "description": "エックスサーバーの国外IPアクセス制限（今の名前は国外アクセス制限設定）で止まる機能と設定の手順を解説します。海外の拠点や外部サービスから使うときに困る場面と、ホワイトリストでの戻し方、外からの確かめ方も紹介します。", "image": "https://sukizero.com/blog/img/eyecatch-054-v3.webp", "datePublished": "2026-12-25", "dateModified": "2026-12-25", "author": {"@type": "Organization", "name": "スキゼロ（インフォサクセス）", "url": "https://sukizero.com/about.html"}, "publisher": {"@type": "Organization", "@id": "https://sukizero.com/#org", "name": "スキゼロ", "url": "https://sukizero.com/", "logo": {"@type": "ImageObject", "url": "https://sukizero.com/assets/logo.svg"}}, "mainEntityOfPage": "https://sukizero.com/blog/xserver-foreign-ip-restriction.html", "inLanguage": "ja", "articleSection": "設定・バックアップ", "isPartOf": {"@id": "https://sukizero.com/#website"}}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "国外IPアクセス制限をONにすると、海外の人はサイトを見られなくなりますか？", "acceptedAnswer": {"@type": "Answer", "text": "見られなくなることはありません。マニュアルにある対象は、管理画面やログイン画面などの決まった入口だけだからです。運営者の自社サイトを国外の回線から開いたときも、トップページは200で表示されました。ただし、ページの中でREST APIを使う機能は、止まる場合があります。お問い合わせフォームなど、海外の人が使う機能があるなら、国外から試してください。"}}, {"@type": "Question", "name": "国外IPアクセス制限をONにしておけば、ほかの対策は要りませんか？", "acceptedAnswer": {"@type": "Answer", "text": "それだけでは足りません。国内のIPアドレスから届く攻撃は、一部のクラウドを除いて止まらないからです。マニュアルの対象も、管理用の入口に限られています。パスワードを長くすることや、ログイン試行回数制限をONにしておくことも大切でしょう。WordPress本体とプラグインの更新を続け、守りを重ねてください。1つの設定に頼らないことが、被害を小さくする近道になります。"}}, {"@type": "Question", "name": "設定を変えたら、すぐに反映されますか？", "acceptedAnswer": {"@type": "Answer", "text": "反映までの時間は、2026年11月28日に読んだマニュアルには書かれていませんでした。そのため、変えたあとは自分で開いて確かめるのが確実です。管理画面に入れるか、「/wp-json/」がどう表示されるかを見てください。思ったとおりにならないときは、少し時間をおいてから試し直しましょう。それでも直らなければ、エックスサーバーのサポートに問い合わせるとよいです。"}}, {"@type": "Question", "name": "サーバーの契約者ではないので、サーバーパネルに入れません。どうすればよいですか？", "acceptedAnswer": {"@type": "Answer", "text": "この設定は、サーバーパネルでしか変えられません。FAQも、契約者でない場合は契約者に設定を頼むよう案内しています。制作会社が契約者になっているなら、どの項目をどう変えたいかを伝えましょう。海外から使う予定の期間と、拠点の回線のIPアドレスも添えると話が早く進みます。変えたあとに元へ戻す日も、先に決めておいてください。"}}, {"@type": "Question", "name": "スキゼロの無料簡易診断で、国外IPアクセス制限がONかどうか分かりますか？", "acceptedAnswer": {"@type": "Answer", "text": "設定そのものは分かりません。無料簡易診断は、外から見える公開情報だけを読み、8項目を判定する仕組みです。サーバーパネルや管理画面の中は見ないため、ONかOFFかはパネルで確かめてください。診断では、ログイン名の見え方や、守りの設定の抜けなどを外から判定します。設定を見直したあとに、外からの見え方の確かめとして使うとよいでしょう。"}}]}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "トップ", "item": "https://sukizero.com/"}, {"@type": "ListItem", "position": 2, "name": "ブログ", "item": "https://sukizero.com/blog/index.html"}, {"@type": "ListItem", "position": 3, "name": "エックスサーバーの国外IPアクセス制限の設定方法｜止まる機能と、海外から使うときの戻し方"}]}]</script>
 </head>
 <body>
@@ -52,24 +52,24 @@
 
 <h2 id="s1">エックスサーバーの国外IPアクセス制限とは？今の名前と止める範囲</h2>
 <figure class="fig"><img loading="lazy" decoding="async" src="img/xserver-foreign-ip-restriction-fig1.webp" alt="エックスサーバーの国外IPアクセス制限を、今の名前は国外アクセス制限設定、止めるのは管理用の入口、国内の一部のクラウドも対象、の3枚のカードで横に並べた図" width="1200" height="800"><figcaption>名前と、止める入口と、対象の範囲を先に押さえます</figcaption></figure>
-<p>エックスサーバーの国外IPアクセス制限は、WordPressを守る機能の1つです。管理画面などの入口に、国外から届く接続を止めます。<span class="mark-yellow">初期状態でONになっていて、何もしなくても働いている</span>のです。</p>
-<p>ページそのものの閲覧は止めないため、海外の人もサイトを見られます。ただし、名前が途中で変わったことは知っておきたい点でしょう。国内からの接続も対象になる場合があるので、その範囲も先に押さえましょう。</p>
+<p>エックスサーバーの国外IPアクセス制限は、WordPressを守る機能の1つです。管理画面などの入口に、国外から届く接続を止めます。</p><p><span class="mark-yellow">初期状態でONになっていて、何もしなくても働いている</span>のです。</p>
+<p>ページそのものの閲覧は止めないため、海外の人もサイトを見られます。</p><p>ただし、名前が途中で変わったことは知っておきたい点でしょう。国内からの接続も対象になる場合があるので、その範囲も先に押さえましょう。</p>
 
 <h3>「国外IPアクセス制限」は、今は「国外アクセス制限設定」という名前</h3>
-<p>エックスサーバーは2013年に、管理画面への国外からの接続を制限し始めました。国外のIPアドレスから、大量のブルートフォース攻撃が来ていたことが理由です。当時の機能名は「WordPress国外IPアクセス制限」でした。2025年1月には、「国外IPアクセス制限設定」から「国外アクセス制限設定」へ名前が変わっています。<span class="mark-yellow">制限の範囲を広げたのに合わせた変更</span>です。古い名前で探して見つからないときは、新しい名前で探してください。</p>
+<p>エックスサーバーは2013年に、管理画面への国外からの接続を制限し始めました。国外のIPアドレスから、大量のブルートフォース攻撃が来ていたことが理由です。</p><p>当時の機能名は「WordPress国外IPアクセス制限」でした。2025年1月には、「国外IPアクセス制限設定」から「国外アクセス制限設定」へ名前が変わっています。</p><p><span class="mark-yellow">制限の範囲を広げたのに合わせた変更</span>です。古い名前で探して見つからないときは、新しい名前で探してください。</p>
 <ul class="ref">
 <li>参考：<a href="https://www.xserver.ne.jp/news_detail.php?view_id=1633" target="_blank" rel="noopener noreferrer nofollow">「WordPressの管理ツール」に対するセキュリティ向上を目的とした国外IPアドレスからのアクセス制限の実施および「WordPress国外IPアクセス制限」機能の追加について｜エックスサーバー</a></li>
 <li>参考：<a href="https://www.xserver.ne.jp/news_detail.php?view_id=14591" target="_blank" rel="noopener noreferrer nofollow">「WordPressセキュリティ設定」における国外アクセス制限強化のお知らせ｜エックスサーバー</a></li>
 </ul>
 
 <h3>止めるのは管理用の入口で、ページの閲覧は止めない</h3>
-<p>マニュアルによると、制限の対象は5つのパスです。管理画面の「/wp-admin」と、ログイン画面の「/wp-login.php」が中心になります。ほかは「/xmlrpc.php」と「/wp-json」です。「/wlwmanifest.xml」も入っていました。トップページや記事は、この一覧に入っていません。運営者の自社サイトも、エックスサーバーで動かしています。国外の回線から開くと、<span class="mark-yellow">xmlrpc.phpと/wp-json/は403、トップは200</span>でした。入口だけが閉じ、ページは見える状態です。</p>
+<p>マニュアルによると、制限の対象は5つのパスです。管理画面の「/wp-admin」と、ログイン画面の「/wp-login.php」が中心になります。</p><p>ほかは「/xmlrpc.php」と「/wp-json」です。「/wlwmanifest.xml」も入っていました。</p><p>トップページや記事は、この一覧に入っていません。運営者の自社サイトも、エックスサーバーで動かしています。</p><p>国外の回線から開くと、<span class="mark-yellow">xmlrpc.phpと/wp-json/は403、トップは200</span>でした。入口だけが閉じ、ページは見える状態です。</p>
 <ul class="ref">
 <li>参考：<a href="https://www.xserver.ne.jp/manual/man_server_wpsecurity.php" target="_blank" rel="noopener noreferrer nofollow">WordPressセキュリティ設定｜エックスサーバー マニュアル</a></li>
 </ul>
 
 <h3>国外のIPアドレスのほかに、国内の一部のクラウドも対象になる</h3>
-<p>制限の対象は、国外のIPアドレスだけではありません。マニュアルには、「海外の主要クラウドサービスが所有する日本国内IPアドレス」も挙がっています。2025年1月の強化では、不正アクセスが確かめられた海外のクラウドなどが加わりました。範囲は、不正アクセスの状況に応じて随時決めるとのことです。さらに、<span class="mark-yellow">国内からの接続が国外と誤って判定される</span>場合もあるとされています。国内にいるのに入れないときも、この設定を疑いましょう。</p>
+<p>制限の対象は、国外のIPアドレスだけではありません。マニュアルには、「海外の主要クラウドサービスが所有する日本国内IPアドレス」も挙がっています。</p><p>2025年1月の強化では、不正アクセスが確かめられた海外のクラウドなどが加わりました。範囲は、不正アクセスの状況に応じて随時決めるとのことです。</p><p>さらに、<span class="mark-yellow">国内からの接続が国外と誤って判定される</span>場合もあるとされています。国内にいるのに入れないときも、この設定を疑いましょう。</p>
 <ul class="ref">
 <li>参考：<a href="https://www.xserver.ne.jp/manual/man_server_wpsecurity.php" target="_blank" rel="noopener noreferrer nofollow">WordPressセキュリティ設定｜エックスサーバー マニュアル</a></li>
 <li>参考：<a href="https://www.xserver.ne.jp/news_detail.php?view_id=14591" target="_blank" rel="noopener noreferrer nofollow">「WordPressセキュリティ設定」における国外アクセス制限強化のお知らせ｜エックスサーバー</a></li>
@@ -77,24 +77,24 @@
 
 <h2 id="s2">エックスサーバーの国外IPアクセス制限の中にある項目と、止まる機能</h2>
 <figure class="fig"><img loading="lazy" decoding="async" src="img/xserver-foreign-ip-restriction-fig2.webp" alt="エックスサーバーの国外IPアクセス制限の中にある、ダッシュボード、XML-RPC API、REST API、wlwmanifest.xmlの4つの項目と、それぞれが止める入口を縦に並べたチェックリストの図" width="1200" height="800"><figcaption>4つの項目が、それぞれ別の入口を止めています</figcaption></figure>
-<p>国外アクセス制限設定の中には、ONとOFFを切り替えられる項目が4つあります。ダッシュボード、XML-RPC API、REST API、wlwmanifest.xmlの4つです。<span class="mark-yellow">どの項目も、止めるのはWordPressの決まった入口</span>になります。</p>
-<p>項目ごとに、止まる機能と、OFFにする場面が違うのです。マニュアルの説明を、項目ごとに読み解いていきましょう。どの項目が自社の使い方に関わるかが分かれば、困ったときに外す範囲を小さくできます。</p>
+<p>国外アクセス制限設定の中には、ONとOFFを切り替えられる項目が4つあります。ダッシュボード、XML-RPC API、REST API、wlwmanifest.xmlの4つです。</p><p><span class="mark-yellow">どの項目も、止めるのはWordPressの決まった入口</span>になります。</p>
+<p>項目ごとに、止まる機能と、OFFにする場面が違うのです。マニュアルの説明を、項目ごとに読み解いていきましょう。</p><p>どの項目が自社の使い方に関わるかが分かれば、困ったときに外す範囲を小さくできます。</p>
 
 <h3>ダッシュボード アクセス制限は、管理画面とログイン画面を止める</h3>
-<p>この項目の対象は、「/wp-admin」と「/wp-login.php」です。どちらも、WordPressの管理画面に入るための入口にあたります。ログイン画面を総当たりで試す攻撃を、手前で減らす働きがあるのです。「WordPressセキュリティ設定」には、失敗が続くと止めるログイン試行回数制限もあります。注意したいのは、<span class="mark-yellow">OFFにするとREST APIの制限も同時にOFFになる</span>点でしょう。国外からWordPress 5.0以降を使うなら、両方を切るようマニュアルは案内しています。</p>
+<p>この項目の対象は、「/wp-admin」と「/wp-login.php」です。どちらも、WordPressの管理画面に入るための入口にあたります。</p><p>ログイン画面を総当たりで試す攻撃を、手前で減らす働きがあるのです。「WordPressセキュリティ設定」には、失敗が続くと止めるログイン試行回数制限もあります。</p><p>注意したいのは、<span class="mark-yellow">OFFにするとREST APIの制限も同時にOFFになる</span>点でしょう。国外からWordPress 5.0以降を使うなら、両方を切るようマニュアルは案内しています。</p>
 <ul class="ref">
 <li>参考：<a href="https://www.xserver.ne.jp/manual/man_server_wpsecurity.php" target="_blank" rel="noopener noreferrer nofollow">WordPressセキュリティ設定｜エックスサーバー マニュアル</a></li>
 </ul>
 
 <h3>XML-RPC APIとREST APIの制限は、外部との連携の入口を止める</h3>
-<p>XML-RPCの項目は、「/xmlrpc.php」が対象です。国外と、一部の国内のホスティングサービスからの接続を止めます。REST APIの項目は「/wp-json」が対象で、国外からの接続を止めるものです。どちらも、Jetpackによる接続は対象外とされています。REST APIは、ブロックエディターの土台になっている仕組みです。<span class="mark-red"><strong>国外から記事を書くと、編集や保存ができない場合があります</strong></span>。xmlrpc.php自体の扱いは、<a href="wordpress-xmlrpc.html">WordPressのxmlrpc.phpとは？止めるべきかの判断と安全な止め方</a>で紹介しました。</p>
+<p>XML-RPCの項目は、「/xmlrpc.php」が対象です。国外と、一部の国内のホスティングサービスからの接続を止めます。</p><p>REST APIの項目は「/wp-json」が対象で、国外からの接続を止めるものです。どちらも、Jetpackによる接続は対象外とされています。</p><p>REST APIは、ブロックエディターの土台になっている仕組みです。<span class="mark-red"><strong>国外から記事を書くと、編集や保存ができない場合があります</strong></span>。</p><p>xmlrpc.php自体の扱いは、<a href="wordpress-xmlrpc.html">WordPressのxmlrpc.phpとは？止めるべきかの判断と安全な止め方</a>で紹介しました。</p>
 <ul class="ref">
 <li>参考：<a href="https://www.xserver.ne.jp/manual/man_server_wpsecurity.php" target="_blank" rel="noopener noreferrer nofollow">WordPressセキュリティ設定｜エックスサーバー マニュアル</a></li>
 <li>参考：<a href="https://developer.wordpress.org/rest-api/" target="_blank" rel="noopener noreferrer nofollow">REST API Handbook｜WordPress Developer Resources</a></li>
 </ul>
 
 <h3>wlwmanifest.xmlの制限は、古い投稿ソフト向けの項目</h3>
-<p>「wlwmanifest.xml アクセス制限」は、古い投稿ソフト向けの項目です。対象のファイルは、Windows Live Writerというソフト用でした。WordPressの開発の記録によると、このソフトは2017年1月に提供を終えています。WordPress 6.3では、<span class="mark-yellow">本体からこのファイルと関連の記述が外されました</span>。このソフトで投稿していないなら、ONのままで困ることはまずないでしょう。国外からこのソフトで投稿する場合に、OFFにするとマニュアルにあります。</p>
+<p>「wlwmanifest.xml アクセス制限」は、古い投稿ソフト向けの項目です。対象のファイルは、Windows Live Writerというソフト用でした。</p><p>WordPressの開発の記録によると、このソフトは2017年1月に提供を終えています。WordPress 6.3では、<span class="mark-yellow">本体からこのファイルと関連の記述が外されました</span>。</p><p>このソフトで投稿していないなら、ONのままで困ることはまずないでしょう。国外からこのソフトで投稿する場合に、OFFにするとマニュアルにあります。</p>
 <ul class="ref">
 <li>参考：<a href="https://www.xserver.ne.jp/manual/man_server_wpsecurity.php" target="_blank" rel="noopener noreferrer nofollow">WordPressセキュリティ設定｜エックスサーバー マニュアル</a></li>
 <li>参考：<a href="https://core.trac.wordpress.org/ticket/41404" target="_blank" rel="noopener noreferrer nofollow">#41404 (Sunset Windows Live Writer Manifest File)｜WordPress Trac</a></li>
@@ -103,22 +103,22 @@
 <h2 id="s3">エックスサーバーの国外IPアクセス制限の設定手順</h2>
 <figure class="fig"><img loading="lazy" decoding="async" src="img/xserver-foreign-ip-restriction-fig3.webp" alt="エックスサーバーの国外IPアクセス制限の設定手順を、今の設定を確かめる、ONとOFFを切り替える、ホワイトリストに登録する、の3つの番号つきステップで示した図" width="1200" height="800"><figcaption>確かめる、切り替える、許可を登録する、の順に進めます</figcaption></figure>
 <p>エックスサーバーの国外IPアクセス制限は、サーバーパネルから変える設定です。<span class="mark-yellow">設定はドメインごとで、項目ごとにONとOFFを選べ</span>ます。</p>
-<p>手順は大きく3つです。「WordPressセキュリティ設定」で状態を確かめ、切り替え、許可するIPアドレスを登録します。どれも数回のクリックで終わる作業でしょう。変える前に、対象のドメインを取り違えていないかを確かめてください。</p>
+<p>手順は大きく3つです。「WordPressセキュリティ設定」で状態を確かめ、切り替え、許可するIPアドレスを登録します。</p><p>どれも数回のクリックで終わる作業でしょう。変える前に、対象のドメインを取り違えていないかを確かめてください。</p>
 
 <h3>サーバーパネルで、今の設定を確かめる</h3>
-<p>サーバーパネルにログインし、「WordPressセキュリティ設定」を開きます。対象のドメインを確かめてから、「国外アクセス制限設定」の各項目を見てください。旧サーバーパネルでは、ドメインを選んで「国外アクセス制限」を押す形です。初期状態はONで、マニュアルは<span class="mark-yellow">通常はONのまま運用するよう強く勧めて</span>います。この制限は、ドメインごとの設定しかありません。ドメインを複数持っているなら、1つずつ確かめましょう。OFFの項目があれば、切った理由を担当者に聞いておくと安心です。</p>
+<p>サーバーパネルにログインし、「WordPressセキュリティ設定」を開きます。対象のドメインを確かめてから、「国外アクセス制限設定」の各項目を見てください。</p><p>旧サーバーパネルでは、ドメインを選んで「国外アクセス制限」を押す形です。初期状態はONで、マニュアルは<span class="mark-yellow">通常はONのまま運用するよう強く勧めて</span>います。</p><p>この制限は、ドメインごとの設定しかありません。ドメインを複数持っているなら、1つずつ確かめましょう。</p><p>OFFの項目があれば、切った理由を担当者に聞いておくと安心です。</p>
 <ul class="ref">
 <li>参考：<a href="https://www.xserver.ne.jp/manual/man_server_wpsecurity.php" target="_blank" rel="noopener noreferrer nofollow">WordPressセキュリティ設定｜エックスサーバー マニュアル</a></li>
 </ul>
 
 <h3>変更のボタンで、ONとOFFを切り替える</h3>
-<p>切り替えは、項目ごとの変更のボタンで「ON」か「OFF」を選ぶ形です。旧サーバーパネルでは「ONにする」か「OFFにする」を選び、「設定する」を押します。マニュアルは、<span class="mark-red"><strong>制限を解除するなら、IPアドレス制限やBasic認証を個別に</strong></span>行うよう求めているのです。外すのは、困っている項目だけにとどめましょう。ダッシュボードの項目を切ると、REST APIの項目も一緒に切れる点も思い出してください。切り替えた日と理由は、メモに残しておくと戻すときに迷いません。</p>
+<p>切り替えは、項目ごとの変更のボタンで「ON」か「OFF」を選ぶ形です。旧サーバーパネルでは「ONにする」か「OFFにする」を選び、「設定する」を押します。</p><p>マニュアルは、<span class="mark-red"><strong>制限を解除するなら、IPアドレス制限やBasic認証を個別に</strong></span>行うよう求めているのです。外すのは、困っている項目だけにとどめましょう。</p><p>ダッシュボードの項目を切ると、REST APIの項目も一緒に切れる点も思い出してください。切り替えた日と理由は、メモに残しておくと戻すときに迷いません。</p>
 <ul class="ref">
 <li>参考：<a href="https://www.xserver.ne.jp/manual/man_server_wpsecurity.php" target="_blank" rel="noopener noreferrer nofollow">WordPressセキュリティ設定｜エックスサーバー マニュアル</a></li>
 </ul>
 
 <h3>ホワイトリストに、許可するIPアドレスを登録する</h3>
-<p>2025年6月から、国外アクセス制限設定に「ホワイトリスト」が加わりました。登録したIPアドレスからは、制限を受けずに接続できる仕組みです。新しいサーバーパネルでは、「ホワイトリスト」のペンアイコンから設定の画面を開きます。<span class="mark-yellow">IPアドレスは、1行に1つずつ書いて</span>ください。「111.111.111.*」のように、ワイルドカードで範囲をまとめる書き方も使えます。お知らせは、海外出張中の更新や、国外の拠点からのリモートワークを使いみちに挙げていました。</p>
+<p>2025年6月から、国外アクセス制限設定に「ホワイトリスト」が加わりました。登録したIPアドレスからは、制限を受けずに接続できる仕組みです。</p><p>新しいサーバーパネルでは、「ホワイトリスト」のペンアイコンから設定の画面を開きます。<span class="mark-yellow">IPアドレスは、1行に1つずつ書いて</span>ください。</p><p>「111.111.111.*」のように、ワイルドカードで範囲をまとめる書き方も使えます。お知らせは、海外出張中の更新や、国外の拠点からのリモートワークを使いみちに挙げていました。</p>
 <ul class="ref">
 <li>参考：<a href="https://www.xserver.ne.jp/news_detail.php?view_id=15765" target="_blank" rel="noopener noreferrer nofollow">特定IPアドレスからのアクセス許可が可能に！WordPressの国外アクセス制限機能を強化｜エックスサーバー</a></li>
 <li>参考：<a href="https://www.xserver.ne.jp/manual/man_server_wpsecurity.php" target="_blank" rel="noopener noreferrer nofollow">WordPressセキュリティ設定｜エックスサーバー マニュアル</a></li>
@@ -127,16 +127,16 @@
 <h2 id="s4">エックスサーバーの国外IPアクセス制限で困りやすい場面</h2>
 <figure class="fig"><img loading="lazy" decoding="async" src="img/xserver-foreign-ip-restriction-fig4.webp" alt="エックスサーバーの国外IPアクセス制限で困りやすい場面を、海外から管理画面、外部のサービスやCDN、海外からのフォーム送信、の3つに分け、真ん中から放射状に並べた図" width="1200" height="800"><figcaption>正しい相手まで止まる場面を、3つに分けて見ます</figcaption></figure>
 <p>エックスサーバーの国外IPアクセス制限で困るのは、正しい相手まで止まる場面です。<span class="mark-yellow">海外から使う人と、海外のサーバーを通る接続</span>が当たりやすくなります。</p>
-<p>マニュアルとFAQには、海外からの管理画面の利用や、海外のサーバーからの接続が挙がっていました。自社のサイトの使い方に当てはまるものがないか、1つずつ照らし合わせてください。当てはまらなければ、ONのままで困ることは少ないでしょう。</p>
+<p>マニュアルとFAQには、海外からの管理画面の利用や、海外のサーバーからの接続が挙がっていました。自社のサイトの使い方に当てはまるものがないか、1つずつ照らし合わせてください。</p><p>当てはまらなければ、ONのままで困ることは少ないでしょう。</p>
 
 <h3>海外の拠点や出張先から、管理画面に入れない</h3>
-<p>日本国外からのログインは、初期状態で制限されています。海外の拠点や出張先で開くと、管理画面へのアクセスが拒否されたと出ることがあるのです。FAQは、ダッシュボードの項目でホワイトリストを設定する方法を挙げています。<span class="mark-yellow">拠点の回線のIPアドレスが分かるなら、登録で済む</span>でしょう。分からないときは、ダッシュボードとREST APIの両方をOFFにする方法もあります。サーバーの契約者でなければ、契約者に設定を頼んでください。</p>
+<p>日本国外からのログインは、初期状態で制限されています。海外の拠点や出張先で開くと、管理画面へのアクセスが拒否されたと出ることがあるのです。</p><p>FAQは、ダッシュボードの項目でホワイトリストを設定する方法を挙げています。<span class="mark-yellow">拠点の回線のIPアドレスが分かるなら、登録で済む</span>でしょう。</p><p>分からないときは、ダッシュボードとREST APIの両方をOFFにする方法もあります。サーバーの契約者でなければ、契約者に設定を頼んでください。</p>
 <ul class="ref">
 <li>参考：<a href="https://www.xserver.ne.jp/support/faq/service_hp_wp_access_denied.php" target="_blank" rel="noopener noreferrer nofollow">「WordPress管理画面へのアクセスが拒否されました」と表示されました。｜エックスサーバー よくある質問</a></li>
 </ul>
 
 <h3>外部のサービスやアプリ、CDNを通した接続が止まる</h3>
-<p>REST APIは、サイトの内容を別のアプリに取り込むときにも使われます。海外のサーバーで動くサービスとつなぐと、接続は国外から届く形です。マニュアルも、AWSやAzureの海外拠点から接続するならOFFにするよう求めています。Cloudflareのように、間にサーバーをはさむサービスも同じです。<span class="mark-red"><strong>経由するサーバーが、制限に当たる可能性があるとされて</strong></span>います。Cloudflareの資料でも、サーバーには同社のIPアドレスが届くと説明していました。</p>
+<p>REST APIは、サイトの内容を別のアプリに取り込むときにも使われます。海外のサーバーで動くサービスとつなぐと、接続は国外から届く形です。</p><p>マニュアルも、AWSやAzureの海外拠点から接続するならOFFにするよう求めています。Cloudflareのように、間にサーバーをはさむサービスも同じです。</p><p><span class="mark-red"><strong>経由するサーバーが、制限に当たる可能性があるとされて</strong></span>います。Cloudflareの資料でも、サーバーには同社のIPアドレスが届くと説明していました。</p>
 <ul class="ref">
 <li>参考：<a href="https://developer.wordpress.org/rest-api/" target="_blank" rel="noopener noreferrer nofollow">REST API Handbook｜WordPress Developer Resources</a></li>
 <li>参考：<a href="https://www.xserver.ne.jp/manual/man_server_wpsecurity.php" target="_blank" rel="noopener noreferrer nofollow">WordPressセキュリティ設定｜エックスサーバー マニュアル</a></li>
@@ -144,7 +144,7 @@
 </ul>
 
 <h3>海外の人が、お問い合わせフォームから送れない</h3>
-<p>国外アクセス制限は、ページの閲覧は止めません。ただし、ページの中の機能が「/wp-json」を使う場合は話が別です。たとえばContact Form 7は、4.8以降の版で送信にREST APIを使っています。<span class="mark-yellow">海外の人がフォームから送ると、制限に当たるおそれ</span>があるのです。海外の取引先から問い合わせを受けるなら、国外から送って確かめましょう。相手のIPアドレスは決まっていないので、ホワイトリストでは対応できません。扱いは、制作会社と相談して決めてください。</p>
+<p>国外アクセス制限は、ページの閲覧は止めません。ただし、ページの中の機能が「/wp-json」を使う場合は話が別です。</p><p>たとえばContact Form 7は、4.8以降の版で送信にREST APIを使っています。<span class="mark-yellow">海外の人がフォームから送ると、制限に当たるおそれ</span>があるのです。</p><p>海外の取引先から問い合わせを受けるなら、国外から送って確かめましょう。相手のIPアドレスは決まっていないので、ホワイトリストでは対応できません。</p><p>扱いは、制作会社と相談して決めてください。</p>
 <ul class="ref">
 <li>参考：<a href="https://contactform7.com/faq/rest-api-is-deactivated-on-my-site-can-i-use-contact-form-7/" target="_blank" rel="noopener noreferrer nofollow">REST API is deactivated on my site. Can I use Contact Form 7?｜Contact Form 7</a></li>
 </ul>
@@ -152,24 +152,24 @@
 <h2 id="s5">エックスサーバーの国外IPアクセス制限で困ったときの戻し方と確かめ方</h2>
 <figure class="fig"><img loading="lazy" decoding="async" src="img/xserver-foreign-ip-restriction-fig5.webp" alt="エックスサーバーの国外IPアクセス制限で困ったときに、相手のIPアドレスが決まっているかで分け、ホワイトリストに登録するか、困る項目だけOFFにして別の守りを足すかへ進むフローチャート" width="1200" height="800"><figcaption>止める範囲をなるべく小さく保ったまま、困りごとを解きます</figcaption></figure>
 <p>エックスサーバーの国外IPアクセス制限で困ったら、まずホワイトリストで解けないかを考えます。<span class="mark-yellow">全部をOFFにするのは、最後の手段</span>です。</p>
-<p>OFFにした場合は、別の守りを足して、用が済んだらONに戻しましょう。どの方法を選んでも、最後は外から開いて確かめてください。戻したつもりで切れたままになっていないかも、同じ手順で分かります。</p>
+<p>OFFにした場合は、別の守りを足して、用が済んだらONに戻しましょう。どの方法を選んでも、最後は外から開いて確かめてください。</p><p>戻したつもりで切れたままになっていないかも、同じ手順で分かります。</p>
 
 <h3>相手のIPアドレスが決まっていれば、ホワイトリストで済ませる</h3>
-<p>国内のクラウドから管理画面に入れない場合、FAQはホワイトリストへの登録を推奨としています。<span class="mark-yellow">登録したドメインだけで、制限を回避できる</span>からです。海外の拠点のように、回線のIPアドレスが決まっている場合も同じでしょう。管理画面を使う場所が決まっているなら、2026年6月に加わった「IPアドレス制限」もあります。初期状態はOFFで、ONにするにはホワイトリストの登録が要る仕組みです。ONにすると国外アクセス制限より優先され、登録外は国内外を問わず止まります。</p>
+<p>国内のクラウドから管理画面に入れない場合、FAQはホワイトリストへの登録を推奨としています。<span class="mark-yellow">登録したドメインだけで、制限を回避できる</span>からです。</p><p>海外の拠点のように、回線のIPアドレスが決まっている場合も同じでしょう。管理画面を使う場所が決まっているなら、2026年6月に加わった「IPアドレス制限」もあります。</p><p>初期状態はOFFで、ONにするにはホワイトリストの登録が要る仕組みです。ONにすると国外アクセス制限より優先され、登録外は国内外を問わず止まります。</p>
 <ul class="ref">
 <li>参考：<a href="https://www.xserver.ne.jp/support/faq/service_hp_wp_access_domestic_ip.php" target="_blank" rel="noopener noreferrer nofollow">「国内IPアドレスからのWordPress管理画面へのアクセスが拒否されました」と表示されました。｜エックスサーバー よくある質問</a></li>
 <li>参考：<a href="https://www.xserver.ne.jp/news_detail.php?view_id=18691" target="_blank" rel="noopener noreferrer nofollow">WordPress管理画面へのアクセス元を限定できる「IPアドレス制限」機能追加のお知らせ｜エックスサーバー</a></li>
 </ul>
 
 <h3>OFFにしたら別の守りを足し、用が済んだらONに戻す</h3>
-<p>OFFにするときは、マニュアルのとおり別の守りを用意します。XML-RPCの項目を切るなら、XML-RPCの対策のプラグインを入れる案内です。国内のクラウドの例では、FAQは3つの項目をすべてOFFにする方法も挙げています。1つでもONが残ると、解除されないとのことでした。出張が終わるなど用が済んだら、<span class="mark-yellow">メモを見ながら元のONに戻して</span>ください。WAFは、<a href="xserver-waf-settings.html">エックスサーバーのWAF設定のやり方と注意点｜6つの項目と誤検知の直し方</a>で扱いました。</p>
+<p>OFFにするときは、マニュアルのとおり別の守りを用意します。XML-RPCの項目を切るなら、XML-RPCの対策のプラグインを入れる案内です。</p><p>国内のクラウドの例では、FAQは3つの項目をすべてOFFにする方法も挙げています。1つでもONが残ると、解除されないとのことでした。</p><p>出張が終わるなど用が済んだら、<span class="mark-yellow">メモを見ながら元のONに戻して</span>ください。WAFは、<a href="xserver-waf-settings.html">エックスサーバーのWAF設定のやり方と注意点｜6つの項目と誤検知の直し方</a>で扱いました。</p>
 <ul class="ref">
 <li>参考：<a href="https://www.xserver.ne.jp/manual/man_server_wpsecurity.php" target="_blank" rel="noopener noreferrer nofollow">WordPressセキュリティ設定｜エックスサーバー マニュアル</a></li>
 <li>参考：<a href="https://www.xserver.ne.jp/support/faq/service_hp_wp_access_domestic_ip.php" target="_blank" rel="noopener noreferrer nofollow">「国内IPアドレスからのWordPress管理画面へのアクセスが拒否されました」と表示されました。｜エックスサーバー よくある質問</a></li>
 </ul>
 
 <h3>外から開いて、止まっているかを確かめる</h3>
-<p>設定を変えたら、ブラウザーでサイトのアドレスの後ろに「/wp-json/」を付けて開きます。国内からは、英数字の並んだ文字の画面が出ることが多いでしょう。同じアドレスを、海外の拠点の人などに国外から開いてもらってください。<span class="mark-yellow">403と出れば、国外からの接続は拒否されて</span>います。403は、サーバーが要求を理解したうえで断ったことを示す番号です。トップページが200で表示されることも、あわせて確かめましょう。</p>
+<p>設定を変えたら、ブラウザーでサイトのアドレスの後ろに「/wp-json/」を付けて開きます。国内からは、英数字の並んだ文字の画面が出ることが多いでしょう。</p><p>同じアドレスを、海外の拠点の人などに国外から開いてもらってください。<span class="mark-yellow">403と出れば、国外からの接続は拒否されて</span>います。</p><p>403は、サーバーが要求を理解したうえで断ったことを示す番号です。トップページが200で表示されることも、あわせて確かめましょう。</p>
 <ul class="ref">
 <li>参考：<a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/403" target="_blank" rel="noopener noreferrer nofollow">403 Forbidden｜MDN Web Docs</a></li>
 </ul>
@@ -179,23 +179,23 @@
 <h2 id="s6">エックスサーバーの国外IPアクセス制限に関するよくある質問</h2>
 
 <h3>国外IPアクセス制限をONにすると、海外の人はサイトを見られなくなりますか？</h3>
-<p>見られなくなることはありません。マニュアルにある対象は、管理画面やログイン画面などの決まった入口だけだからです。運営者の自社サイトを国外の回線から開いたときも、トップページは200で表示されました。ただし、ページの中でREST APIを使う機能は、止まる場合があります。お問い合わせフォームなど、海外の人が使う機能があるなら、国外から試してください。</p>
+<p>見られなくなることはありません。マニュアルにある対象は、管理画面やログイン画面などの決まった入口だけだからです。</p><p>運営者の自社サイトを国外の回線から開いたときも、トップページは200で表示されました。ただし、ページの中でREST APIを使う機能は、止まる場合があります。</p><p>お問い合わせフォームなど、海外の人が使う機能があるなら、国外から試してください。</p>
 
 <h3>国外IPアクセス制限をONにしておけば、ほかの対策は要りませんか？</h3>
-<p>それだけでは足りません。国内のIPアドレスから届く攻撃は、一部のクラウドを除いて止まらないからです。マニュアルの対象も、管理用の入口に限られています。パスワードを長くすることや、ログイン試行回数制限をONにしておくことも大切でしょう。WordPress本体とプラグインの更新を続け、守りを重ねてください。1つの設定に頼らないことが、被害を小さくする近道になります。</p>
+<p>それだけでは足りません。国内のIPアドレスから届く攻撃は、一部のクラウドを除いて止まらないからです。</p><p>マニュアルの対象も、管理用の入口に限られています。パスワードを長くすることや、ログイン試行回数制限をONにしておくことも大切でしょう。</p><p>WordPress本体とプラグインの更新を続け、守りを重ねてください。1つの設定に頼らないことが、被害を小さくする近道になります。</p>
 
 <h3>設定を変えたら、すぐに反映されますか？</h3>
-<p>反映までの時間は、2026年11月28日に読んだマニュアルには書かれていませんでした。そのため、変えたあとは自分で開いて確かめるのが確実です。管理画面に入れるか、「/wp-json/」がどう表示されるかを見てください。思ったとおりにならないときは、少し時間をおいてから試し直しましょう。それでも直らなければ、エックスサーバーのサポートに問い合わせるとよいです。</p>
+<p>反映までの時間は、2026年11月28日に読んだマニュアルには書かれていませんでした。そのため、変えたあとは自分で開いて確かめるのが確実です。</p><p>管理画面に入れるか、「/wp-json/」がどう表示されるかを見てください。思ったとおりにならないときは、少し時間をおいてから試し直しましょう。</p><p>それでも直らなければ、エックスサーバーのサポートに問い合わせるとよいです。</p>
 
 <h3>サーバーの契約者ではないので、サーバーパネルに入れません。どうすればよいですか？</h3>
-<p>この設定は、サーバーパネルでしか変えられません。FAQも、契約者でない場合は契約者に設定を頼むよう案内しています。制作会社が契約者になっているなら、どの項目をどう変えたいかを伝えましょう。海外から使う予定の期間と、拠点の回線のIPアドレスも添えると話が早く進みます。変えたあとに元へ戻す日も、先に決めておいてください。</p>
+<p>この設定は、サーバーパネルでしか変えられません。FAQも、契約者でない場合は契約者に設定を頼むよう案内しています。</p><p>制作会社が契約者になっているなら、どの項目をどう変えたいかを伝えましょう。海外から使う予定の期間と、拠点の回線のIPアドレスも添えると話が早く進みます。</p><p>変えたあとに元へ戻す日も、先に決めておいてください。</p>
 
 <h3>スキゼロの無料簡易診断で、国外IPアクセス制限がONかどうか分かりますか？</h3>
-<p>設定そのものは分かりません。無料簡易診断は、外から見える公開情報だけを読み、8項目を判定する仕組みです。サーバーパネルや管理画面の中は見ないため、ONかOFFかはパネルで確かめてください。診断では、ログイン名の見え方や、守りの設定の抜けなどを外から判定します。設定を見直したあとに、外からの見え方の確かめとして使うとよいでしょう。</p>
+<p>設定そのものは分かりません。無料簡易診断は、外から見える公開情報だけを読み、8項目を判定する仕組みです。</p><p>サーバーパネルや管理画面の中は見ないため、ONかOFFかはパネルで確かめてください。診断では、ログイン名の見え方や、守りの設定の抜けなどを外から判定します。</p><p>設定を見直したあとに、外からの見え方の確かめとして使うとよいでしょう。</p>
 
 <h2 id="s7">まとめ</h2>
 <p>エックスサーバーの国外IPアクセス制限は、今は「国外アクセス制限設定」という名前です。管理画面やREST APIなどの入口を止め、ページの閲覧は止めません。</p>
-<p>初期状態はONで、<span class="mark-yellow">通常はONのまま使うのが公式の勧め</span>です。困ったときはホワイトリストを先に考え、切ったら別の守りを足し、用が済んだら戻しましょう。変えたあとは、外から開いて確かめてください。</p>
+<p>初期状態はONで、<span class="mark-yellow">通常はONのまま使うのが公式の勧め</span>です。困ったときはホワイトリストを先に考え、切ったら別の守りを足し、用が済んだら戻しましょう。</p><p>変えたあとは、外から開いて確かめてください。</p>
 
     <div class="author"><div><b>この記事を書いた人</b><br>スキゼロ（運営：インフォサクセス）　WordPress制作12年以上、SEO 15年以上。SEO検定1級。<a href="../about.html">運営者情報</a></div></div>
   </div>
@@ -216,6 +216,6 @@
     </nav>
   </div>
 </footer>
-<script src="../assets/site.js?v=20261106a"></script>
+<script src="../assets/site.js?v=20261204a"></script>
 </body>
 </html>
