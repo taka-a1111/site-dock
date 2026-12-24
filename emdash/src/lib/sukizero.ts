@@ -17,7 +17,7 @@ export const PAGES: Record<string, string> = Object.fromEntries(
 );
 
 /** 固定ページ（URL は /<名前>.html）。index と blog-index と 404 は別に扱う */
-export const FIXED = ["service", "price", "partner", "faq", "about", "contact", "tokushoho", "terms", "privacy"];
+export const FIXED = ["service", "price", "php-update", "recovery", "partner", "faq", "about", "contact", "tokushoho", "terms", "privacy"];
 
 export const BASE = "https://sukizero.com";
 /** CSS の版。トップページの style.css?v= に合わせる（build.py と同じ） */
@@ -167,6 +167,12 @@ function h1html(title: string): string {
 
 const rep = (s: string, a: string, b: string) => s.split(a).join(b);
 
+/** 依頼フォーム行きの案内（本文の art-cta）が入っている記事は、ページの下の帯も同じ行き先にする（build.py の BAND と同じ） */
+const BAND: [string, string, string, string, string][] = [
+	["../contact.html?plan=urgent", "触る前に、まず状況を送ってください。", "相談と見積もりは無料です。急ぎのものから先にお返事します。", "btn btn-cta btn-urgent", "急ぎで相談する"],
+	["../contact.html?plan=php", "URLを送るだけで、見積もりが届きます。", "PHPの版が分からなくても、ご相談いただけます。", "btn btn-cta", "切り替えの見積もりを頼む"],
+];
+
 /** 記事ページの HTML（build.py と同じ結果） */
 export function renderArticle(p: Post): string {
 	const toc: [string, string][] = [];
@@ -213,6 +219,12 @@ export function renderArticle(p: Post): string {
 		],
 	});
 	let out = articleTpl;
+	const band = BAND.find((b) => p.body_html.includes(`href="${b[0]}"`));
+	if (band) {
+		out = rep(out, "まずは、今の状態を知るところから。", band[1]);
+		out = rep(out, "URLを入れるだけで、数十秒で判定が出ます。登録はいりません。", band[2]);
+		out = rep(out, '<a href="../#top" class="btn btn-cta">無料で診断する</a>', `<a href="${band[0]}" class="${band[3]}">${band[4]}</a>`);
+	}
 	out = rep(out, "{{TITLE}}", esc(p.title));
 	out = rep(out, "{{DESC}}", esc(p.description));
 	out = rep(out, "{{URL}}", url);
