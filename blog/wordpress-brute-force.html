@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-<!-- BUILD_TAG: 20261204a -->
+<!-- BUILD_TAG: 20261224a -->
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>WordPressのブルートフォース対策｜総当たり攻撃からログイン画面を守る3つの手順と確かめ方｜スキゼロ</title>
@@ -25,7 +25,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Zen+Kaku+Gothic+New:wght@700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/style.css?v=20261204a">
+<link rel="stylesheet" href="../assets/style.css?v=20261224a">
 <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "WordPressのブルートフォース対策｜総当たり攻撃からログイン画面を守る3つの手順と確かめ方", "description": "WordPressのブルートフォース対策を、パスワードとアカウントの整理、ログイン試行回数の制限、ログイン画面に届く通信を減らす設定の3つの手順で解説します。エックスサーバーなどの設定と、効いているかの確かめ方も紹介します。", "image": "https://sukizero.com/blog/img/eyecatch-035-v3.webp", "datePublished": "2026-12-06", "dateModified": "2026-12-06", "author": {"@type": "Organization", "name": "スキゼロ（インフォサクセス）", "url": "https://sukizero.com/about.html"}, "publisher": {"@type": "Organization", "@id": "https://sukizero.com/#org", "name": "スキゼロ", "url": "https://sukizero.com/", "logo": {"@type": "ImageObject", "url": "https://sukizero.com/assets/logo.svg"}}, "mainEntityOfPage": "https://sukizero.com/blog/wordpress-brute-force.html", "inLanguage": "ja", "articleSection": "ログイン・アカウント", "isPartOf": {"@id": "https://sukizero.com/#website"}}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "ログイン失敗の通知が大量に届きます。乗っ取られたのでしょうか？", "acceptedAnswer": {"@type": "Answer", "text": "失敗の通知だけなら、乗っ取られたとは限りません。失敗は、その試行では入れなかったという記録だからです。まず、成功したログインに心当たりがあるかを確かめましょう。知らないユーザーや、覚えのない投稿がないかも見てください。どれもなければ、この記事の3つの手順を順に進めます。心当たりのない成功があれば、すぐにパスワードを替えて専門家に相談しましょう。"}}, {"@type": "Question", "name": "国外からのアクセスを止めれば、ほかの対策は要りませんか？", "acceptedAnswer": {"@type": "Answer", "text": "それだけでは足りません。国外からの制限は、国内を経由した試行までは止められないからです。WordPressの公式ドキュメントも、国ごとの遮断を自分で持ち続けることには注意を促しています。正しい利用者まで止めてしまい、手入れも難しいという理由でした。サーバー会社の機能は有効のまま使い、パスワードと回数制限を重ねてください。守りを1枚に頼らないことが大切です。"}}, {"@type": "Question", "name": "ログインURLを変えれば、総当たり攻撃は止まりますか？", "acceptedAnswer": {"@type": "Answer", "text": "試行の数は減ることがありますが、それだけでは止まりません。WordPressの公式ドキュメントは、雑音を減らせる手段として紹介しています。同時に、唯一の守りにしてはいけないとも書かれているのです。変えたURLが知られれば、同じように試されるからでしょう。変える場合も、強いパスワードと回数制限を先に整えてください。新しいURLを忘れて入れなくなる失敗にも気をつけましょう。"}}, {"@type": "Question", "name": "自分がログイン制限にかかって入れません。どうすればよいですか？", "acceptedAnswer": {"@type": "Answer", "text": "サーバーの機能で制限された場合は、サーバーの管理画面から対処します。エックスサーバーでは、制限から24時間後に自動で解除される決まりです。急ぐときは、サーバーパネルでログイン試行回数制限設定を一時的に切ってください。ログインできたら、設定を有効に戻すのを忘れないようにしましょう。プラグインで制限された場合の解除のしかたは、プラグインごとに違います。入れる前に、配布元の説明で解除の方法を確かめておくと安心です。"}}, {"@type": "Question", "name": "ログイン画面に画像認証を入れる意味はありますか？", "acceptedAnswer": {"@type": "Answer", "text": "入れる意味はあるでしょう。WordPressの公式ドキュメントは、自動の試行を遅らせる手段として挙げています。機械には手間のかかる確認を、ログインの前に1つ足す考え方です。SiteGuard WP PluginとXO Securityは、この機能を備えています。ただし、人が入力する手間も少し増える点には注意してください。パスワードと回数制限を整えたうえで、足すかどうかを決めましょう。"}}]}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "トップ", "item": "https://sukizero.com/"}, {"@type": "ListItem", "position": 2, "name": "ブログ", "item": "https://sukizero.com/blog/index.html"}, {"@type": "ListItem", "position": 3, "name": "WordPressのブルートフォース対策｜総当たり攻撃からログイン画面を守る3つの手順と確かめ方"}]}]</script>
 </head>
 <body>
@@ -189,10 +189,10 @@
   <div class="wrap">
     <a href="../" class="logo"><img class="logo-img" src="../assets/logo.svg?v=20261102a" alt="スキゼロ" width="322" height="100"></a>
     <nav class="foot-links" aria-label="サイト情報">
-      <a href="../service.html">診断について</a><a href="../price.html">料金</a><a href="../partner.html">制作会社さまへ</a><a href="../blog/index.html">ブログ</a><a href="../faq.html">よくある質問</a><a href="../about.html">運営者情報</a><a href="../contact.html">お問い合わせ</a><a href="../tokushoho.html">特定商取引法に基づく表記</a><a href="../terms.html">利用規約</a><a href="../privacy.html">プライバシーポリシー</a>
+      <a href="../service.html">診断について</a><a href="../price.html">料金</a><a href="../php-update.html">PHPの切り替え</a><a href="../recovery.html">改ざんの復旧</a><a href="../partner.html">制作会社さまへ</a><a href="../blog/index.html">ブログ</a><a href="../faq.html">よくある質問</a><a href="../about.html">運営者情報</a><a href="../contact.html">お問い合わせ</a><a href="../tokushoho.html">特定商取引法に基づく表記</a><a href="../terms.html">利用規約</a><a href="../privacy.html">プライバシーポリシー</a>
     </nav>
   </div>
 </footer>
-<script src="../assets/site.js?v=20261204a"></script>
+<script src="../assets/site.js?v=20261224a"></script>
 </body>
 </html>

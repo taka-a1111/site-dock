@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-<!-- BUILD_TAG: 20261204a -->
+<!-- BUILD_TAG: 20261224a -->
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>お問い合わせフォームがスパムに使われるのを防ぐ方法｜自動返信の悪用と5つの対策｜スキゼロ</title>
@@ -25,7 +25,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Zen+Kaku+Gothic+New:wght@700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/style.css?v=20261204a">
+<link rel="stylesheet" href="../assets/style.css?v=20261224a">
 <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "お問い合わせフォームがスパムに使われるのを防ぐ方法｜自動返信の悪用と5つの対策", "description": "お問い合わせフォームがスパムに使われるのを防ぐ方法を、自動返信が悪用される仕組み、5つの対策、Contact Form 7での設定の手順、入れたあとの確かめ方の順に分かりやすく解説します。", "image": "https://sukizero.com/blog/img/eyecatch-030-v3.webp", "datePublished": "2026-12-01", "dateModified": "2026-12-01", "author": {"@type": "Organization", "name": "スキゼロ（インフォサクセス）", "url": "https://sukizero.com/about.html"}, "publisher": {"@type": "Organization", "@id": "https://sukizero.com/#org", "name": "スキゼロ", "url": "https://sukizero.com/", "logo": {"@type": "ImageObject", "url": "https://sukizero.com/assets/logo.svg"}}, "mainEntityOfPage": "https://sukizero.com/blog/contact-form-spam.html", "inLanguage": "ja", "articleSection": "設定・バックアップ", "isPartOf": {"@id": "https://sukizero.com/#website"}}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "スパムが1日に数件届くだけでも、対策は必要ですか？", "acceptedAnswer": {"@type": "Answer", "text": "届く件数よりも、自動返信が付いているかどうかで判断してください。自動返信があるフォームは、今は数件でも、ある日まとめて悪用されるおそれがあります。IPAの事例では、10万件以上の不正なメールが送られました。自動返信がないフォームなら、急ぐ必要は下がります。それでも、ボットを見分ける仕組みは入れておくと安心です。"}}, {"@type": "Question", "name": "reCAPTCHAとTurnstileは、どちらを選べばよいですか？", "acceptedAnswer": {"@type": "Answer", "text": "どちらも、プログラムによる送信を見分ける点は同じです。Contact Form 7の公式サイトは、特に理由がなければTurnstileを勧めています。reCAPTCHAの無料の範囲は、組織ごとに月1万回の判定までです。小さな会社のフォームなら、どちらの無料の範囲にも収まることが多いでしょう。すでに片方を使っていて問題がなければ、無理に替える必要はありません。"}}, {"@type": "Question", "name": "自動返信を止めると、お客さまが不安になりませんか？", "acceptedAnswer": {"@type": "Answer", "text": "送信後の画面をていねいに作れば、不安は減らせます。受け付けたこと、返信までの目安、急ぎのときの電話番号を画面に出してください。エックスサーバーも、止めると受付完了のメールが届かなくなる点を注意書きにしています。どうしても残したい場合は、入力内容を載せない短い定型文にしましょう。ボットを見分ける仕組みと組み合わせるのが前提です。"}}, {"@type": "Question", "name": "営業の売り込みの投稿も、同じ対策で止まりますか？", "acceptedAnswer": {"@type": "Answer", "text": "人が手で入力している営業の投稿は、ボットの判定では止まりません。フォームの上に、営業目的の送信はお断りと書いておく方法があります。件数が多い相手は、禁止する言葉の一覧に会社名やアドレスを入れてください。それでも続く場合は、問い合わせの種類を選ぶ欄を作り、営業用の窓口を分けるとよいでしょう。本物の問い合わせを落とさないことを優先します。"}}, {"@type": "Question", "name": "フォームを自分で確かめる時間がありません。どうすればよいですか？", "acceptedAnswer": {"@type": "Answer", "text": "まず、サーバー会社や制作会社に、自動返信の有無とスパム対策の状況を聞いてみてください。保守契約がある場合は、フォームの点検が含まれているかも確かめましょう。サイト全体の弱点は、スキゼロの無料簡易診断で外から確かめられます。WordPress本体やプラグインの版など、8項目を判定する仕組みです。古い版が見つかったら、フォームの対策とあわせて更新を進めます。"}}]}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "トップ", "item": "https://sukizero.com/"}, {"@type": "ListItem", "position": 2, "name": "ブログ", "item": "https://sukizero.com/blog/index.html"}, {"@type": "ListItem", "position": 3, "name": "お問い合わせフォームがスパムに使われるのを防ぐ方法｜自動返信の悪用と5つの対策"}]}]</script>
 </head>
 <body>
@@ -198,10 +198,10 @@
   <div class="wrap">
     <a href="../" class="logo"><img class="logo-img" src="../assets/logo.svg?v=20261102a" alt="スキゼロ" width="322" height="100"></a>
     <nav class="foot-links" aria-label="サイト情報">
-      <a href="../service.html">診断について</a><a href="../price.html">料金</a><a href="../partner.html">制作会社さまへ</a><a href="../blog/index.html">ブログ</a><a href="../faq.html">よくある質問</a><a href="../about.html">運営者情報</a><a href="../contact.html">お問い合わせ</a><a href="../tokushoho.html">特定商取引法に基づく表記</a><a href="../terms.html">利用規約</a><a href="../privacy.html">プライバシーポリシー</a>
+      <a href="../service.html">診断について</a><a href="../price.html">料金</a><a href="../php-update.html">PHPの切り替え</a><a href="../recovery.html">改ざんの復旧</a><a href="../partner.html">制作会社さまへ</a><a href="../blog/index.html">ブログ</a><a href="../faq.html">よくある質問</a><a href="../about.html">運営者情報</a><a href="../contact.html">お問い合わせ</a><a href="../tokushoho.html">特定商取引法に基づく表記</a><a href="../terms.html">利用規約</a><a href="../privacy.html">プライバシーポリシー</a>
     </nav>
   </div>
 </footer>
-<script src="../assets/site.js?v=20261204a"></script>
+<script src="../assets/site.js?v=20261224a"></script>
 </body>
 </html>

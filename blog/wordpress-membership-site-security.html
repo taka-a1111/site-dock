@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-<!-- BUILD_TAG: 20261204a -->
+<!-- BUILD_TAG: 20261224a -->
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>WordPressの会員サイトのセキュリティで気をつけること｜予約サイトにも共通する登録の設定と個人情報の守り方｜スキゼロ</title>
@@ -25,7 +25,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Zen+Kaku+Gothic+New:wght@700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/style.css?v=20261204a">
+<link rel="stylesheet" href="../assets/style.css?v=20261224a">
 <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "WordPressの会員サイトのセキュリティで気をつけること｜予約サイトにも共通する登録の設定と個人情報の守り方", "description": "WordPressの会員サイトや予約サイトのセキュリティで気をつけることを解説します。ユーザー登録の設定と新規ユーザーの権限、会員・予約のプラグインの弱点、預かる個人情報の減らし方、漏れたときの備えを順に紹介します。", "image": "https://sukizero.com/blog/img/eyecatch-052-v3.webp", "datePublished": "2026-12-23", "dateModified": "2026-12-23", "author": {"@type": "Organization", "name": "スキゼロ（インフォサクセス）", "url": "https://sukizero.com/about.html"}, "publisher": {"@type": "Organization", "@id": "https://sukizero.com/#org", "name": "スキゼロ", "url": "https://sukizero.com/", "logo": {"@type": "ImageObject", "url": "https://sukizero.com/assets/logo.svg"}}, "mainEntityOfPage": "https://sukizero.com/blog/wordpress-membership-site-security.html", "inLanguage": "ja", "articleSection": "WordPress・プラグイン", "isPartOf": {"@id": "https://sukizero.com/#website"}}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "会員登録がなく予約フォームだけのサイトでも、同じ対策が必要ですか？", "acceptedAnswer": {"@type": "Answer", "text": "申込みの内容がサイトに残る作りなら、同じ考え方で備えてください。預かっているのは、会員サイトと同じお客さまの個人情報です。まず、予約のプラグインが最新の版かを確かめます。次に、古い予約のデータを消せるかを見ましょう。登録の機能を使っていないなら、「だれでもユーザー登録ができるようにする」はオフのままで足ります。フォームの項目を減らすことも、有効な備えです。"}}, {"@type": "Question", "name": "会員の権限は「購読者」のままで問題ありませんか？", "acceptedAnswer": {"@type": "Answer", "text": "WordPress本体の登録機能を使うなら、購読者のままにしてください。公式ドキュメントによると、購読者が扱えるのは自分のプロフィールだけです。会員のプラグインが独自の権限グループを作る場合は、その権限の中身を確かめましょう。投稿の編集やファイルのアップロードができる権限は、会員には要りません。WordPress 7.0からは、設定の選択肢から管理者と編集者が外れています。7.0より前から運営しているサイトでは、設定の値を自分の目で見てください。"}}, {"@type": "Question", "name": "クレジットカードの決済も受けています。追加で気をつけることはありますか？", "acceptedAnswer": {"@type": "Answer", "text": "カード決済を受けるなら、個人情報とは別の決まりも確かめてください。経済産業省は、クレジットカード・セキュリティガイドラインの改訂を知らせています。割賦販売法が定める対策義務の、実務上の指針という位置づけです。2025年3月の改訂では、EC加盟店にウェブサイトの脆弱性対策が求められました。本人認証のEMV-3Dセキュアの導入と、不正ログインへの対策も挙がっています。自社がどの対策の対象になるかは、契約している決済会社に確かめましょう。"}}, {"@type": "Question", "name": "無料の簡易診断で、会員情報が守られているかは分かりますか？", "acceptedAnswer": {"@type": "Answer", "text": "分かりません。スキゼロの無料簡易診断が見るのは、外から見える範囲だけです。管理画面やファイル、データベースの中は見ません。判定するのは、WordPress本体の更新漏れや危ない追加機能など8項目です。登録の設定や会員の権限は、この記事の手順で管理画面から確かめてください。外から見える弱点を先に減らす使い方が、向いているでしょう。"}}, {"@type": "Question", "name": "外部の予約サービスを使えば、自社で守るものは減りますか？", "acceptedAnswer": {"@type": "Answer", "text": "予約の情報が自社のサイトに残らないぶん、WordPressの側で守る範囲は小さくなります。ただし、任せきりにはできません。個人情報保護委員会の資料は、クラウドサービスを選ぶ側にも確認を求めました。適切な対策が講じられているかを、利用規約や安全性の資料で確かめるという内容です。サービスの管理画面のパスワードと、ログインできる人の見直しも続けてください。解約のときにデータがどう扱われるかも、先に見ておきましょう。"}}]}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "トップ", "item": "https://sukizero.com/"}, {"@type": "ListItem", "position": 2, "name": "ブログ", "item": "https://sukizero.com/blog/index.html"}, {"@type": "ListItem", "position": 3, "name": "WordPressの会員サイトのセキュリティで気をつけること｜予約サイトにも共通する登録の設定と個人情報の守り方"}]}]</script>
 </head>
 <body>
@@ -218,10 +218,10 @@
   <div class="wrap">
     <a href="../" class="logo"><img class="logo-img" src="../assets/logo.svg?v=20261102a" alt="スキゼロ" width="322" height="100"></a>
     <nav class="foot-links" aria-label="サイト情報">
-      <a href="../service.html">診断について</a><a href="../price.html">料金</a><a href="../partner.html">制作会社さまへ</a><a href="../blog/index.html">ブログ</a><a href="../faq.html">よくある質問</a><a href="../about.html">運営者情報</a><a href="../contact.html">お問い合わせ</a><a href="../tokushoho.html">特定商取引法に基づく表記</a><a href="../terms.html">利用規約</a><a href="../privacy.html">プライバシーポリシー</a>
+      <a href="../service.html">診断について</a><a href="../price.html">料金</a><a href="../php-update.html">PHPの切り替え</a><a href="../recovery.html">改ざんの復旧</a><a href="../partner.html">制作会社さまへ</a><a href="../blog/index.html">ブログ</a><a href="../faq.html">よくある質問</a><a href="../about.html">運営者情報</a><a href="../contact.html">お問い合わせ</a><a href="../tokushoho.html">特定商取引法に基づく表記</a><a href="../terms.html">利用規約</a><a href="../privacy.html">プライバシーポリシー</a>
     </nav>
   </div>
 </footer>
-<script src="../assets/site.js?v=20261204a"></script>
+<script src="../assets/site.js?v=20261224a"></script>
 </body>
 </html>

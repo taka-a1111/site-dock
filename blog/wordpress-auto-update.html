@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-<!-- BUILD_TAG: 20261204a -->
+<!-- BUILD_TAG: 20261224a -->
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>WordPressの自動更新は有効にすべき？良い点と注意点｜任せる範囲の決め方と確かめ方｜スキゼロ</title>
@@ -25,7 +25,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Zen+Kaku+Gothic+New:wght@700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/style.css?v=20261204a">
+<link rel="stylesheet" href="../assets/style.css?v=20261224a">
 <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "WordPressの自動更新は有効にすべき？良い点と注意点｜任せる範囲の決め方と確かめ方", "description": "WordPressの自動更新を有効にすべきかを、既定で動く範囲、良い点と注意点、サイトの役割に合わせた任せる範囲の決め方、設定の手順の順に、公式の情報をもとに分かりやすく解説します。", "image": "https://sukizero.com/blog/img/eyecatch-029-v3.webp", "datePublished": "2026-11-30", "dateModified": "2026-11-30", "author": {"@type": "Organization", "name": "スキゼロ（インフォサクセス）", "url": "https://sukizero.com/about.html"}, "publisher": {"@type": "Organization", "@id": "https://sukizero.com/#org", "name": "スキゼロ", "url": "https://sukizero.com/", "logo": {"@type": "ImageObject", "url": "https://sukizero.com/assets/logo.svg"}}, "mainEntityOfPage": "https://sukizero.com/blog/wordpress-auto-update.html", "inLanguage": "ja", "articleSection": "WordPress・プラグイン", "isPartOf": {"@id": "https://sukizero.com/#website"}}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "自動更新で大きな更新が入ると、サイトが壊れませんか？", "acceptedAnswer": {"@type": "Answer", "text": "壊れる可能性はゼロではありません。古いテーマやプラグインが新しい版に対応していないと、エラーが出ることがあります。心配なときは、本体は小さな更新だけを自動にし、大きな更新は手動で進めてください。切り替えは、「更新」の画面のリンクから行えます。ただし、手動にするなら更新を忘れない仕組みが必要です。新しい版が出てから数週間以内に上げる、と決めておくとよいでしょう。"}}, {"@type": "Question", "name": "自動更新を有効にしたのに、更新されていないのはなぜですか？", "acceptedAnswer": {"@type": "Answer", "text": "理由はいくつか考えられます。アクセスが少なくて確認が遅れている場合が1つ目です。ファイルを書き換える権限がない場合と、設定ファイルで止められている場合もあります。「ツール」の「サイトヘルス」に警告が出ていないかを見てください。新しいPHPが必要な更新は、サーバーのPHPが古いと入りません。原因が分からないときは、サーバー会社か制作会社に相談しましょう。"}}, {"@type": "Question", "name": "自動更新のメールが多くて困ります。止めてもよいですか？", "acceptedAnswer": {"@type": "Answer", "text": "メールは、更新が入ったことを知る数少ない手がかりです。止めてしまうと、失敗に気づけなくなります。件数が多いときは、専用のフォルダに振り分けて、失敗の知らせだけ目に入るようにしましょう。成功と失敗で件名が違うので、振り分けの条件に使えます。使っていないプラグインを減らすと、メールの数そのものも減るはずです。"}}, {"@type": "Question", "name": "制作会社に保守を頼んでいる場合も、自動更新は必要ですか？", "acceptedAnswer": {"@type": "Answer", "text": "保守契約の中身によります。更新の作業が契約に入っていて、弱点が出たときにすぐ動いてもらえるなら、手動でも問題ありません。月に一度まとめて更新する契約なら、間が空く分だけ危険が残ります。本体の小さな更新だけは自動にしておけないかを、制作会社に相談してみてください。勝手に設定を変えると検証の段取りが崩れるので、先に一声かけるのが安全です。"}}, {"@type": "Question", "name": "自動更新を有効にすれば、ほかの対策はいりませんか？", "acceptedAnswer": {"@type": "Answer", "text": "自動更新は土台であって、すべてではありません。開発が止まったプラグインや、弱いパスワードは自動更新では直らないからです。バックアップ、ログインの守り、使わないプラグインの整理もあわせて進めましょう。今の版が外からどう見えているかは、スキゼロの無料簡易診断で確かめられます。URLを入れるだけで、8項目を判定する仕組みです。"}}]}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "トップ", "item": "https://sukizero.com/"}, {"@type": "ListItem", "position": 2, "name": "ブログ", "item": "https://sukizero.com/blog/index.html"}, {"@type": "ListItem", "position": 3, "name": "WordPressの自動更新は有効にすべき？良い点と注意点｜任せる範囲の決め方と確かめ方"}]}]</script>
 </head>
 <body>
@@ -177,10 +177,10 @@
   <div class="wrap">
     <a href="../" class="logo"><img class="logo-img" src="../assets/logo.svg?v=20261102a" alt="スキゼロ" width="322" height="100"></a>
     <nav class="foot-links" aria-label="サイト情報">
-      <a href="../service.html">診断について</a><a href="../price.html">料金</a><a href="../partner.html">制作会社さまへ</a><a href="../blog/index.html">ブログ</a><a href="../faq.html">よくある質問</a><a href="../about.html">運営者情報</a><a href="../contact.html">お問い合わせ</a><a href="../tokushoho.html">特定商取引法に基づく表記</a><a href="../terms.html">利用規約</a><a href="../privacy.html">プライバシーポリシー</a>
+      <a href="../service.html">診断について</a><a href="../price.html">料金</a><a href="../php-update.html">PHPの切り替え</a><a href="../recovery.html">改ざんの復旧</a><a href="../partner.html">制作会社さまへ</a><a href="../blog/index.html">ブログ</a><a href="../faq.html">よくある質問</a><a href="../about.html">運営者情報</a><a href="../contact.html">お問い合わせ</a><a href="../tokushoho.html">特定商取引法に基づく表記</a><a href="../terms.html">利用規約</a><a href="../privacy.html">プライバシーポリシー</a>
     </nav>
   </div>
 </footer>
-<script src="../assets/site.js?v=20261204a"></script>
+<script src="../assets/site.js?v=20261224a"></script>
 </body>
 </html>

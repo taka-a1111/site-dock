@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-<!-- BUILD_TAG: 20261204a -->
+<!-- BUILD_TAG: 20261224a -->
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>WordPressのテーマが古いと危ない？更新できないときの対処｜原因の見分け方と入れ替えの判断｜スキゼロ</title>
@@ -25,7 +25,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Zen+Kaku+Gothic+New:wght@700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/style.css?v=20261204a">
+<link rel="stylesheet" href="../assets/style.css?v=20261224a">
 <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "WordPressのテーマが古いと危ない？更新できないときの対処｜原因の見分け方と入れ替えの判断", "description": "WordPressのテーマが古いと何が危ないのかを、更新できない4つの原因、更新の前に確かめること、子テーマへの移し方や入れ替えなど原因別の対処、防ぐための管理の順に、公式の情報をもとに分かりやすく解説します。", "image": "https://sukizero.com/blog/img/eyecatch-034-v3.webp", "datePublished": "2026-12-05", "dateModified": "2026-12-05", "author": {"@type": "Organization", "name": "スキゼロ（インフォサクセス）", "url": "https://sukizero.com/about.html"}, "publisher": {"@type": "Organization", "@id": "https://sukizero.com/#org", "name": "スキゼロ", "url": "https://sukizero.com/", "logo": {"@type": "ImageObject", "url": "https://sukizero.com/assets/logo.svg"}}, "mainEntityOfPage": "https://sukizero.com/blog/wordpress-theme-update.html", "inLanguage": "ja", "articleSection": "WordPress・プラグイン", "isPartOf": {"@id": "https://sukizero.com/#website"}}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "テーマの更新ボタンを押したら、デザインが崩れました。どうすればよいですか？", "acceptedAnswer": {"@type": "Answer", "text": "まず、更新の前に取ったバックアップから元に戻してください。そのうえで、テーマのファイルに直接手が入っていなかったかを確かめましょう。書き換えがあったなら、その部分を子テーマへ移してから、もう一度更新します。バックアップがない場合は、サーバーの自動バックアップから戻せるかを見てください。自分で戻すのが難しいときは、制作会社に早めに相談しましょう。"}}, {"@type": "Question", "name": "テーマを更新しないまま使い続けると、すぐに乗っ取られますか？", "acceptedAnswer": {"@type": "Answer", "text": "すぐに被害が出るとは限りません。ただし、テーマに弱点が見つかっていれば、そこを狙われるおそれがあります。それ以上に困るのは、テーマのせいでPHPや本体の更新まで止まることです。今の版に知られた弱点がないかは、テーマの名前と版で調べられます。期限を決めて、更新か入れ替えのどちらかに進みましょう。目安は、PHPのサポートが終わる前です。"}}, {"@type": "Question", "name": "子テーマは、あとからでも作れますか？", "acceptedAnswer": {"@type": "Answer", "text": "作れます。子テーマは、親のテーマとは別のフォルダに置く小さなテーマです。ただし、親のテーマに直接加えた変更を、子テーマへ移す作業が要ります。どのファイルを変えたかが分からないと、移し漏れが出るおそれがあるでしょう。改造の量が多いときは、作った制作会社に頼むのが確実です。作ったあとは、子テーマを有効にして全ページの表示を確かめてください。"}}, {"@type": "Question", "name": "有料テーマの購入の記録が見つかりません。", "acceptedAnswer": {"@type": "Answer", "text": "まず、販売元に問い合わせて、購入の記録を探してもらいましょう。制作会社が代わりに買っていた場合は、制作会社に確かめるのが近道です。記録が見つからなければ、新しく買い直して最新版を取る方法になります。買い直しの費用と、別のテーマに入れ替える費用を比べて決めてください。今後のために、購入の情報は台帳に残しておきましょう。"}}, {"@type": "Question", "name": "使っていないテーマも更新したほうがよいですか？", "acceptedAnswer": {"@type": "Answer", "text": "使う予定がないなら、更新より削除をおすすめします。止めているテーマも、ファイルはサーバーに残っているからです。ただし、WordPressに付いてくる既定のテーマは1つ残し、最新版にしておきましょう。子テーマを使っているなら、親のテーマも消さずに更新してください。削除の前には、念のためバックアップを取っておくと安心です。"}}]}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "トップ", "item": "https://sukizero.com/"}, {"@type": "ListItem", "position": 2, "name": "ブログ", "item": "https://sukizero.com/blog/index.html"}, {"@type": "ListItem", "position": 3, "name": "WordPressのテーマが古いと危ない？更新できないときの対処｜原因の見分け方と入れ替えの判断"}]}]</script>
 </head>
 <body>
@@ -180,10 +180,10 @@
   <div class="wrap">
     <a href="../" class="logo"><img class="logo-img" src="../assets/logo.svg?v=20261102a" alt="スキゼロ" width="322" height="100"></a>
     <nav class="foot-links" aria-label="サイト情報">
-      <a href="../service.html">診断について</a><a href="../price.html">料金</a><a href="../partner.html">制作会社さまへ</a><a href="../blog/index.html">ブログ</a><a href="../faq.html">よくある質問</a><a href="../about.html">運営者情報</a><a href="../contact.html">お問い合わせ</a><a href="../tokushoho.html">特定商取引法に基づく表記</a><a href="../terms.html">利用規約</a><a href="../privacy.html">プライバシーポリシー</a>
+      <a href="../service.html">診断について</a><a href="../price.html">料金</a><a href="../php-update.html">PHPの切り替え</a><a href="../recovery.html">改ざんの復旧</a><a href="../partner.html">制作会社さまへ</a><a href="../blog/index.html">ブログ</a><a href="../faq.html">よくある質問</a><a href="../about.html">運営者情報</a><a href="../contact.html">お問い合わせ</a><a href="../tokushoho.html">特定商取引法に基づく表記</a><a href="../terms.html">利用規約</a><a href="../privacy.html">プライバシーポリシー</a>
     </nav>
   </div>
 </footer>
-<script src="../assets/site.js?v=20261204a"></script>
+<script src="../assets/site.js?v=20261224a"></script>
 </body>
 </html>

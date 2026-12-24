@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-<!-- BUILD_TAG: 20261204a -->
+<!-- BUILD_TAG: 20261224a -->
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>SSL証明書の期限切れを防ぐ方法と確認のしかた｜有効期間は47日へ短くなる｜スキゼロ</title>
@@ -25,7 +25,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Zen+Kaku+Gothic+New:wght@700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/style.css?v=20261204a">
+<link rel="stylesheet" href="../assets/style.css?v=20261224a">
 <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "SSL証明書の期限切れを防ぐ方法と確認のしかた｜有効期間は47日へ短くなる", "description": "SSL証明書の期限切れを防ぐために、有効期限の確かめ方と、自動更新が止まる原因、期限切れに気づく仕組みの作り方をまとめました。2026年から有効期間が短くなっていく流れと、切れてしまったときの直し方も解説します。", "image": "https://sukizero.com/blog/img/eyecatch-014-v3.webp", "datePublished": "2026-11-15", "dateModified": "2026-11-15", "author": {"@type": "Organization", "name": "スキゼロ（インフォサクセス）", "url": "https://sukizero.com/about.html"}, "publisher": {"@type": "Organization", "@id": "https://sukizero.com/#org", "name": "スキゼロ", "url": "https://sukizero.com/", "logo": {"@type": "ImageObject", "url": "https://sukizero.com/assets/logo.svg"}}, "mainEntityOfPage": "https://sukizero.com/blog/ssl-certificate-expiry.html", "inLanguage": "ja", "articleSection": "SSL・ドメイン・メール", "isPartOf": {"@id": "https://sukizero.com/#website"}}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "SSL証明書の期限が切れても、サイトは見られますか？", "acceptedAnswer": {"@type": "Answer", "text": "多くのブラウザは、期限が切れたサイトを開く前に警告画面を出します。詳細を開いて先へ進めば見られることもあるものの、ほとんどの訪問者はそこで引き返すのです。そのため、実際には「見られない」のとほぼ同じと考えてください。フォームの送信や外部サービスとの連携も止まることがあります。気づいたら、何より先に直すことを優先しましょう。"}}, {"@type": "Question", "name": "無料のSSL証明書は、有料のものより危ないのですか？", "acceptedAnswer": {"@type": "Answer", "text": "通信を守る仕組みそのものは、無料でも有料でも変わりません。違いは、運営している組織の実在を証明するかどうかや、補償などの付いてくるものになります。会社案内のサイトなら、無料の証明書で足りることがほとんどです。自動で更新されるので、期限切れを防ぐ点ではむしろ扱いやすいでしょう。個人情報を多く扱うサイトでは、運営元を示せる有料の証明書を選ぶ会社もあります。"}}, {"@type": "Question", "name": "自動更新にしていれば、何もしなくて大丈夫ですか？", "acceptedAnswer": {"@type": "Answer", "text": "自動更新は、DNSの向き先などの前提が保たれている間だけ働きます。向き先を変えたり、サーバーを移したりすると、知らないうちに止まることがあるのです。月に1度は外から残り日数を確かめ、減り続けていないかを見てください。残りが30日を切っても増えないなら、更新が止まっているサインです。サーバーを移したあとは、特に気をつけてください。"}}, {"@type": "Question", "name": "SSL証明書の有効期間が短くなると、費用は上がりますか？", "acceptedAnswer": {"@type": "Answer", "text": "無料の証明書は、有効期間が短くなっても費用はかかりません。有料の証明書は、契約の期間と証明書の期間が分かれる形で、追加の費用なしに再発行する会社もあるのです。エックスサーバーも、有効期間の短縮に合わせた再発行に追加の費用はかからないと案内しています。ほかの会社の場合は、契約先に確かめてください。手で入れ替える作業を頼んでいるなら、その手間賃が増えることも考えられます。"}}, {"@type": "Question", "name": "証明書の期限は、どのくらいの間隔で確かめればいいですか？", "acceptedAnswer": {"@type": "Answer", "text": "自動更新の証明書なら、月に1度確かめれば十分なことが多いでしょう。有効期間が短くなっていくので、年に1度の確認では間に合わなくなるのです。複数のサイトを持っているなら、一覧で見られる見張りの道具を使うと手間が減ります。自分で続けるのが難しければ、定期的な点検を任せる方法もあるのです。有料の証明書を手で更新しているなら、期限の1か月前には予定に入れておいてください。"}}]}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "トップ", "item": "https://sukizero.com/"}, {"@type": "ListItem", "position": 2, "name": "ブログ", "item": "https://sukizero.com/blog/index.html"}, {"@type": "ListItem", "position": 3, "name": "SSL証明書の期限切れを防ぐ方法と確認のしかた｜有効期間は47日へ短くなる"}]}]</script>
 </head>
 <body>
@@ -229,10 +229,10 @@
   <div class="wrap">
     <a href="../" class="logo"><img class="logo-img" src="../assets/logo.svg?v=20261102a" alt="スキゼロ" width="322" height="100"></a>
     <nav class="foot-links" aria-label="サイト情報">
-      <a href="../service.html">診断について</a><a href="../price.html">料金</a><a href="../partner.html">制作会社さまへ</a><a href="../blog/index.html">ブログ</a><a href="../faq.html">よくある質問</a><a href="../about.html">運営者情報</a><a href="../contact.html">お問い合わせ</a><a href="../tokushoho.html">特定商取引法に基づく表記</a><a href="../terms.html">利用規約</a><a href="../privacy.html">プライバシーポリシー</a>
+      <a href="../service.html">診断について</a><a href="../price.html">料金</a><a href="../php-update.html">PHPの切り替え</a><a href="../recovery.html">改ざんの復旧</a><a href="../partner.html">制作会社さまへ</a><a href="../blog/index.html">ブログ</a><a href="../faq.html">よくある質問</a><a href="../about.html">運営者情報</a><a href="../contact.html">お問い合わせ</a><a href="../tokushoho.html">特定商取引法に基づく表記</a><a href="../terms.html">利用規約</a><a href="../privacy.html">プライバシーポリシー</a>
     </nav>
   </div>
 </footer>
-<script src="../assets/site.js?v=20261204a"></script>
+<script src="../assets/site.js?v=20261224a"></script>
 </body>
 </html>

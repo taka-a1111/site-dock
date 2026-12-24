@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-<!-- BUILD_TAG: 20261204a -->
+<!-- BUILD_TAG: 20261224a -->
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>PHPを更新したらサイトが真っ白に｜元に戻す手順と原因の見つけ方｜スキゼロ</title>
@@ -25,7 +25,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Zen+Kaku+Gothic+New:wght@700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/style.css?v=20261204a">
+<link rel="stylesheet" href="../assets/style.css?v=20261224a">
 <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "PHPを更新したらサイトが真っ白に｜元に戻す手順と原因の見つけ方", "description": "PHPを更新したらサイトが真っ白になったときの対処を解説します。サーバーの管理画面で元の版に戻す手順、メールやエラーの記録から原因を見つける方法、直してから上げ直す進め方、相談の目安を公式情報をもとにまとめました。", "image": "https://sukizero.com/blog/img/eyecatch-036-v3.webp", "datePublished": "2026-12-07", "dateModified": "2026-12-07", "author": {"@type": "Organization", "name": "スキゼロ（インフォサクセス）", "url": "https://sukizero.com/about.html"}, "publisher": {"@type": "Organization", "@id": "https://sukizero.com/#org", "name": "スキゼロ", "url": "https://sukizero.com/", "logo": {"@type": "ImageObject", "url": "https://sukizero.com/assets/logo.svg"}}, "mainEntityOfPage": "https://sukizero.com/blog/php-update-white-screen.html", "inLanguage": "ja", "articleSection": "PHP・サーバー", "isPartOf": {"@id": "https://sukizero.com/#website"}}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "PHPを元の版に戻すと、記事や画像は消えますか？", "acceptedAnswer": {"@type": "Answer", "text": "消えません。PHPの版を変える操作は、プログラムを動かす土台を切り替えるだけです。記事はデータベースに、画像はサーバーのファイルに残っています。ただし、原因を調べる作業でファイルを触るときは別でしょう。フォルダの名前を変える前には、バックアップを取っておいてください。戻したあとで表示が元どおりかを、いくつかのページで確かめましょう。"}}, {"@type": "Question", "name": "表側は表示されるのに、管理画面だけ真っ白になります。なぜですか？", "acceptedAnswer": {"@type": "Answer", "text": "管理画面でだけ動く部品が、エラーを起こしていると考えられます。プラグインには、管理画面の中だけで働くものがあるからです。この場合も、まずPHPを元の版に戻してください。そのうえで、届いたメールやエラーの記録から原因の部品を探します。表側が見えていても、そのままでは記事の更新ができないでしょう。早めに原因を直してから、上げ直す日を決めてください。"}}, {"@type": "Question", "name": "リカバリーモードのメールが届きません。どうすればよいですか？", "acceptedAnswer": {"@type": "Answer", "text": "まず、迷惑メールのフォルダを見てください。メールは、WordPressに登録した管理者のアドレスに届きます。担当者が替わって、前の人のアドレスのままになっていることもあるでしょう。公式の説明でも、サーバーから直接送られたメールは届かない場合があるとされています。届かないときは、エラーの記録を見る方法に切り替えましょう。復旧のあとで、管理者のアドレスを今の担当者のものに直してください。"}}, {"@type": "Question", "name": "PHPを戻したままで、しばらく使い続けても大丈夫ですか？", "acceptedAnswer": {"@type": "Answer", "text": "原因を直すまでの応急の手当てとしてなら、やむを得ません。ただし、長く使い続けるのは避けてください。修正が終わったPHPには、新しく見つかった弱点が残るからです。php.netでは、PHP 8.2の修正も2026年12月31日で終わります。戻した版が8.1かそれより前なら、すでに修正は届いていません。原因を直す日と上げ直す日を、先に決めておきましょう。"}}, {"@type": "Question", "name": "制作会社に連絡がつかないときは、どうすればよいですか？", "acceptedAnswer": {"@type": "Answer", "text": "PHPの版を戻す操作は、サーバーの管理画面に入れれば自分でできます。ログインの情報が手元にあるかを、まず確かめてください。情報がなければ、契約者としてサーバー会社のサポートに相談しましょう。ロリポップは、表示に問題が出たときの連絡のしかたをマニュアルで案内しています。原因の調査や部品の入れ替えは、別の制作会社や専門家にも頼めるでしょう。頼むときは、エラーの内容と変更した日時を伝えてください。"}}]}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "トップ", "item": "https://sukizero.com/"}, {"@type": "ListItem", "position": 2, "name": "ブログ", "item": "https://sukizero.com/blog/index.html"}, {"@type": "ListItem", "position": 3, "name": "PHPを更新したらサイトが真っ白に｜元に戻す手順と原因の見つけ方"}]}]</script>
 </head>
 <body>
@@ -166,7 +166,7 @@
 <li>参考：<a href="https://lolipop.jp/manual/user/php-setting/" target="_blank" rel="noopener noreferrer nofollow">PHP設定｜ロリポップ！レンタルサーバー マニュアル</a></li>
 </ul>
 
-<div class="art-cta"><strong>PHPやプラグインの古さを、外から確かめませんか</strong><p>URLを入れるだけで、PHPやWordPress本体、プラグインなど8項目を無料で判定します。原因の部品の入れ替えやPHPの上げ直しは、対策作業（14,800円から・税込）でもお受けしています。</p><a class="btn btn-cta" href="../#top">無料で診断する</a></div>
+<div class="art-cta"><strong>切り替えが不安なときは、代わりに行います</strong><p>バックアップから切り替え、表示の確認まで14,800円〜（税込）。見積もりは無料で、お支払いは作業のあとです。</p><p class="acts"><a class="btn btn-cta" href="../contact.html?plan=php">切り替えの見積もりを頼む</a><a class="btn btn-line" href="../php-update.html">内容と料金を見る</a></p><p class="sub">今の版が分からない方は、<a href="../#top">無料の簡易診断</a>で確かめられます。</p></div>
 
 <h2 id="s6">PHPの更新で真っ白になる問題に関するよくある質問</h2>
 
@@ -195,8 +195,8 @@
 </div></section>
 <section class="cta-band">
   <div class="wrap">
-    <div><h2>まずは、今の状態を知るところから。</h2><p>URLを入れるだけで、数十秒で判定が出ます。登録はいりません。</p></div>
-    <a href="../#top" class="btn btn-cta">無料で診断する</a>
+    <div><h2>URLを送るだけで、見積もりが届きます。</h2><p>PHPの版が分からなくても、ご相談いただけます。</p></div>
+    <a href="../contact.html?plan=php" class="btn btn-cta">切り替えの見積もりを頼む</a>
   </div>
 </section>
 </main>
@@ -204,10 +204,10 @@
   <div class="wrap">
     <a href="../" class="logo"><img class="logo-img" src="../assets/logo.svg?v=20261102a" alt="スキゼロ" width="322" height="100"></a>
     <nav class="foot-links" aria-label="サイト情報">
-      <a href="../service.html">診断について</a><a href="../price.html">料金</a><a href="../partner.html">制作会社さまへ</a><a href="../blog/index.html">ブログ</a><a href="../faq.html">よくある質問</a><a href="../about.html">運営者情報</a><a href="../contact.html">お問い合わせ</a><a href="../tokushoho.html">特定商取引法に基づく表記</a><a href="../terms.html">利用規約</a><a href="../privacy.html">プライバシーポリシー</a>
+      <a href="../service.html">診断について</a><a href="../price.html">料金</a><a href="../php-update.html">PHPの切り替え</a><a href="../recovery.html">改ざんの復旧</a><a href="../partner.html">制作会社さまへ</a><a href="../blog/index.html">ブログ</a><a href="../faq.html">よくある質問</a><a href="../about.html">運営者情報</a><a href="../contact.html">お問い合わせ</a><a href="../tokushoho.html">特定商取引法に基づく表記</a><a href="../terms.html">利用規約</a><a href="../privacy.html">プライバシーポリシー</a>
     </nav>
   </div>
 </footer>
-<script src="../assets/site.js?v=20261204a"></script>
+<script src="../assets/site.js?v=20261224a"></script>
 </body>
 </html>

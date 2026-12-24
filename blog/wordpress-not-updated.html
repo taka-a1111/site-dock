@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-<!-- BUILD_TAG: 20261204a -->
+<!-- BUILD_TAG: 20261224a -->
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>WordPressを何年も更新していないときの安全な更新手順｜一気に上げずに段階的に｜スキゼロ</title>
@@ -25,7 +25,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Zen+Kaku+Gothic+New:wght@700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/style.css?v=20261204a">
+<link rel="stylesheet" href="../assets/style.css?v=20261224a">
 <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "WordPressを何年も更新していないときの安全な更新手順｜一気に上げずに段階的に", "description": "WordPressを何年も更新していないサイトを、安全に最新版へ上げる手順をまとめました。更新前の3つの準備、段階的に上げる順番、真っ白になったときの戻し方、自分で触らないほうがいい場合の見分け方まで解説します。", "image": "https://sukizero.com/blog/img/eyecatch-011-v3.webp", "datePublished": "2026-11-12", "dateModified": "2026-11-12", "author": {"@type": "Organization", "name": "スキゼロ（インフォサクセス）", "url": "https://sukizero.com/about.html"}, "publisher": {"@type": "Organization", "@id": "https://sukizero.com/#org", "name": "スキゼロ", "url": "https://sukizero.com/", "logo": {"@type": "ImageObject", "url": "https://sukizero.com/assets/logo.svg"}}, "mainEntityOfPage": "https://sukizero.com/blog/wordpress-not-updated.html", "inLanguage": "ja", "articleSection": "WordPress・プラグイン", "isPartOf": {"@id": "https://sukizero.com/#website"}}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "何年も更新していないWordPressは、一気に最新版へ上げても大丈夫ですか？", "acceptedAnswer": {"@type": "Answer", "text": "3.7以降の版なら、管理画面から最新版へ直接上げる操作は可能です。ただし公式の手順書は、メジャーリリースを2つ以上またぐ場合に段階的な更新を勧めています。バックアップを確かめたうえで、検証用のコピーで先に試してください。問題が出なければ、本番でも同じ順番で進めましょう。途中の版は、公式のリリースアーカイブから入手できます。"}}, {"@type": "Question", "name": "更新していないWordPressは、どのくらい危険ですか？", "acceptedAnswer": {"@type": "Answer", "text": "公式にサポートされるのは最新版だけです。古い系統にも修正が配られることはありますが、保証はありません。4.1から4.6までの版は、2025年7月でセキュリティ更新が終わりました。7.1.4の修正がさかのぼって配られるのも、4.7系までです。古い版ほど、直されないままの弱点が残っている期間が長くなります。"}}, {"@type": "Question", "name": "WordPressとPHPは、どちらを先に上げればいいですか？", "acceptedAnswer": {"@type": "Answer", "text": "基本は、WordPress本体とプラグインを先に上げ、PHPを最後に切り替えます。新しいPHPは、古い本体やプラグインを動かせないことがあるためです。ただし、PHPが古すぎて最新の本体を入れられない場合もあります。そのときは、今のPHPで動く版まで本体を上げてから、PHPを切り替えてください。順番に迷ったら、検証用のコピーで試すと確かです。"}}, {"@type": "Question", "name": "更新したら画面が真っ白になりました。どうすればいいですか？", "acceptedAnswer": {"@type": "Answer", "text": "まず、管理者あてにリカバリーモードの案内メールが届いていないかを確かめます。届いていれば、リンクから入って問題のプラグインを止めてください。届かない場合は、サーバーの管理画面でプラグインのフォルダ名を変えると無効にできます。それでも直らないときは、更新の前に取ったバックアップから戻しましょう。エックスサーバーなら、サーバーの管理画面から復元を申し込めます。"}}, {"@type": "Question", "name": "自分で更新するのが不安なときは、どこに頼めばいいですか？", "acceptedAnswer": {"@type": "Answer", "text": "最初に、サイトを作った制作会社へ相談してください。テーマの改造や独自の機能を知っているのは、作った会社だからです。連絡が取れないときは、保守や更新の代行を受けている会社を探しましょう。依頼の前に、本体とPHPの版、プラグインの一覧を伝えると話が早く進みます。今の状態は、スキゼロの無料簡易診断でも外から確かめられるので、活用してください。"}}]}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "トップ", "item": "https://sukizero.com/"}, {"@type": "ListItem", "position": 2, "name": "ブログ", "item": "https://sukizero.com/blog/index.html"}, {"@type": "ListItem", "position": 3, "name": "WordPressを何年も更新していないときの安全な更新手順｜一気に上げずに段階的に"}]}]</script>
 </head>
 <body>
@@ -156,7 +156,7 @@
 <p>何年も更新が出ていないプラグインは、新しい本体やPHPで動かないことがあります。公式の配布ページから消えているものも同じです。</p><p>予約や会員の機能をそのプラグインに任せているなら、止まったときの影響は大きくなります。</p>
 <p>この場合は、代わりのプラグインへ置き換える作業が必要です。<span class="mark-yellow">データの移し替えを伴うので、時間と費用がかかります</span>。</p><p>更新の前に、どのプラグインが止まっているかを一覧にしましょう。置き換えの見積もりを取ってから、日程を決めてください。</p>
 
-<div class="art-cta"><strong>そのWordPress、どこまで古くなっていますか</strong><p>URLを入れるだけで、WordPressやPHPの版、プラグインなど8項目を無料で判定します。登録はいりません。</p><a class="btn btn-cta" href="../#top">無料で診断する</a></div>
+<div class="art-cta"><strong>切り替えが不安なときは、代わりに行います</strong><p>バックアップから切り替え、表示の確認まで14,800円〜（税込）。見積もりは無料で、お支払いは作業のあとです。</p><p class="acts"><a class="btn btn-cta" href="../contact.html?plan=php">切り替えの見積もりを頼む</a><a class="btn btn-line" href="../php-update.html">内容と料金を見る</a></p><p class="sub">今の版が分からない方は、<a href="../#top">無料の簡易診断</a>で確かめられます。</p></div>
 
 <h2 id="s6">更新していないWordPressに関するよくある質問</h2>
 
@@ -186,8 +186,8 @@
 </div></section>
 <section class="cta-band">
   <div class="wrap">
-    <div><h2>まずは、今の状態を知るところから。</h2><p>URLを入れるだけで、数十秒で判定が出ます。登録はいりません。</p></div>
-    <a href="../#top" class="btn btn-cta">無料で診断する</a>
+    <div><h2>URLを送るだけで、見積もりが届きます。</h2><p>PHPの版が分からなくても、ご相談いただけます。</p></div>
+    <a href="../contact.html?plan=php" class="btn btn-cta">切り替えの見積もりを頼む</a>
   </div>
 </section>
 </main>
@@ -195,10 +195,10 @@
   <div class="wrap">
     <a href="../" class="logo"><img class="logo-img" src="../assets/logo.svg?v=20261102a" alt="スキゼロ" width="322" height="100"></a>
     <nav class="foot-links" aria-label="サイト情報">
-      <a href="../service.html">診断について</a><a href="../price.html">料金</a><a href="../partner.html">制作会社さまへ</a><a href="../blog/index.html">ブログ</a><a href="../faq.html">よくある質問</a><a href="../about.html">運営者情報</a><a href="../contact.html">お問い合わせ</a><a href="../tokushoho.html">特定商取引法に基づく表記</a><a href="../terms.html">利用規約</a><a href="../privacy.html">プライバシーポリシー</a>
+      <a href="../service.html">診断について</a><a href="../price.html">料金</a><a href="../php-update.html">PHPの切り替え</a><a href="../recovery.html">改ざんの復旧</a><a href="../partner.html">制作会社さまへ</a><a href="../blog/index.html">ブログ</a><a href="../faq.html">よくある質問</a><a href="../about.html">運営者情報</a><a href="../contact.html">お問い合わせ</a><a href="../tokushoho.html">特定商取引法に基づく表記</a><a href="../terms.html">利用規約</a><a href="../privacy.html">プライバシーポリシー</a>
     </nav>
   </div>
 </footer>
-<script src="../assets/site.js?v=20261204a"></script>
+<script src="../assets/site.js?v=20261224a"></script>
 </body>
 </html>

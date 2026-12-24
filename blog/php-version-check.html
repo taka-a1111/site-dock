@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-<!-- BUILD_TAG: 20261204a -->
+<!-- BUILD_TAG: 20261224a -->
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>PHPのバージョンの確認方法｜サイトの外から確かめる手順と、見えないときの調べ方｜スキゼロ</title>
@@ -25,7 +25,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Zen+Kaku+Gothic+New:wght@700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/style.css?v=20261204a">
+<link rel="stylesheet" href="../assets/style.css?v=20261224a">
 <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "PHPのバージョンの確認方法｜サイトの外から確かめる手順と、見えないときの調べ方", "description": "PHPのバージョンの確認方法を、サイトの外から見る手順と管理画面の中から見る手順に分けて解説します。外から見えないときの理由と調べ方、確かめた版をサポートの期限と照らす見方、確かめるときの注意も紹介します。", "image": "https://sukizero.com/blog/img/eyecatch-046-v3.webp", "datePublished": "2026-12-17", "dateModified": "2026-12-17", "author": {"@type": "Organization", "name": "スキゼロ（インフォサクセス）", "url": "https://sukizero.com/about.html"}, "publisher": {"@type": "Organization", "@id": "https://sukizero.com/#org", "name": "スキゼロ", "url": "https://sukizero.com/", "logo": {"@type": "ImageObject", "url": "https://sukizero.com/assets/logo.svg"}}, "mainEntityOfPage": "https://sukizero.com/blog/php-version-check.html", "inLanguage": "ja", "articleSection": "診断・チェック", "isPartOf": {"@id": "https://sukizero.com/#website"}}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "X-Powered-Byの行が見当たりません。PHPを使っていないのでしょうか？", "acceptedAnswer": {"@type": "Answer", "text": "そうとは限りません。版を出さない設定のサイトでは、PHPで動いていてもこの行が出ないからです。PHPの設定「expose_php」は、既定では有効になっています。これをオフにしているサイトや、サーバー会社が初めからオフにしている例があるのです。WordPressはPHPで作られているので、WordPressのサイトならPHPで動いています。管理画面のサイトヘルスか、サーバーの管理画面で版を確かめてください。"}}, {"@type": "Question", "name": "外からバージョンが見えていたら、すぐに隠すべきですか？", "acceptedAnswer": {"@type": "Answer", "text": "隠すより先に、その版がサポートの期限内かを確かめてください。期限が切れた版なら、新しい版へ上げる計画を立てるのが先です。表示を消しても、古い版の弱点そのものは残ります。OWASPも、攻撃する側には技術を見分ける別の手段があるとしました。版を新しくしたうえで表示も消すと、手がかりを減らせるでしょう。表示の消し方はサーバーによって違うので、契約先の案内に従ってください。"}}, {"@type": "Question", "name": "PHPのバージョンは、どのくらいの頻度で確かめればよいですか？", "acceptedAnswer": {"@type": "Answer", "text": "少なくとも年に1回は確かめましょう。2026年11月時点で修正が続いている系列の期限は、どれも12月31日です。秋のうちに確かめておけば、年末までに切り替えの準備を進められます。サーバー会社からPHPのお知らせが届いたときも、確かめる合図になるでしょう。担当者が替わるときは、確かめた版と日付を引き継いでください。ドメインが複数ある会社では、一覧にしておくと見落としを減らせます。"}}, {"@type": "Question", "name": "確かめたバージョンが古かったら、次に何をすればよいですか？", "acceptedAnswer": {"@type": "Answer", "text": "慌てて切り替える前に、準備を済ませてください。バックアップを取り、テーマとプラグインが新しい版に対応しているかを確かめます。WordPressを使っているなら、推奨はPHP 8.3以上です。切り替えはサーバーの管理画面で行いますが、手順はサーバー会社ごとに違います。戻せるかどうかも、作業の前に公式マニュアルで見ておきましょう。自信がないときは、制作会社や専門家に相談してください。"}}, {"@type": "Question", "name": "WordPress以外で作ったサイトでも、同じ方法で確かめられますか？", "acceptedAnswer": {"@type": "Answer", "text": "外からの確認とサーバーの管理画面は、WordPress以外のサイトでも使えます。X-Powered-Byの表示は、WordPressではなくPHPの設定によるものだからです。サイトヘルスはWordPressの画面なので、ほかの仕組みのサイトにはありません。その場合は、サーバーの管理画面で今の版を見てください。制作会社が独自に作ったシステムなら、対応している版を作った会社に尋ねましょう。"}}]}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "トップ", "item": "https://sukizero.com/"}, {"@type": "ListItem", "position": 2, "name": "ブログ", "item": "https://sukizero.com/blog/index.html"}, {"@type": "ListItem", "position": 3, "name": "PHPのバージョンの確認方法｜サイトの外から確かめる手順と、見えないときの調べ方"}]}]</script>
 </head>
 <body>
@@ -172,7 +172,7 @@
 <h3>調べる相手は自分の会社のサイトにする</h3>
 <p>外からの確認は、どのサイトに対しても技術的にはできてしまいます。けれども、調べる相手は<span class="mark-yellow">自分の会社が管理しているサイトに限り</span>ましょう。</p><p>他社のサイトを何度も調べると、相手のサーバーに負担をかけます。取引先のサイトが気になるときは、担当者に伝えて本人に確かめてもらってください。</p><p>自社のサイトでも、短い時間に何十回も読み込み直す必要はありません。応答ヘッダーは、1回の読み込みで確かめられます。</p><p>スキゼロの結果票の受付も、同じドメインでは1日5回までです。</p>
 
-<div class="art-cta"><strong>PHPのバージョンが外から見えているか、確かめませんか</strong><p>URLを入れるだけで、PHPを含む8項目を無料で判定します。読むのは外から見える公開情報だけで、管理画面やファイルの中は見ません。</p><a class="btn btn-cta" href="../#top">無料で診断する</a></div>
+<div class="art-cta"><strong>切り替えが不安なときは、代わりに行います</strong><p>バックアップから切り替え、表示の確認まで14,800円〜（税込）。見積もりは無料で、お支払いは作業のあとです。</p><p class="acts"><a class="btn btn-cta" href="../contact.html?plan=php">切り替えの見積もりを頼む</a><a class="btn btn-line" href="../php-update.html">内容と料金を見る</a></p><p class="sub">今の版が分からない方は、<a href="../#top">無料の簡易診断</a>で確かめられます。</p></div>
 
 <h2 id="s6">PHPのバージョンの確認方法に関するよくある質問</h2>
 
@@ -201,8 +201,8 @@
 </div></section>
 <section class="cta-band">
   <div class="wrap">
-    <div><h2>まずは、今の状態を知るところから。</h2><p>URLを入れるだけで、数十秒で判定が出ます。登録はいりません。</p></div>
-    <a href="../#top" class="btn btn-cta">無料で診断する</a>
+    <div><h2>URLを送るだけで、見積もりが届きます。</h2><p>PHPの版が分からなくても、ご相談いただけます。</p></div>
+    <a href="../contact.html?plan=php" class="btn btn-cta">切り替えの見積もりを頼む</a>
   </div>
 </section>
 </main>
@@ -210,10 +210,10 @@
   <div class="wrap">
     <a href="../" class="logo"><img class="logo-img" src="../assets/logo.svg?v=20261102a" alt="スキゼロ" width="322" height="100"></a>
     <nav class="foot-links" aria-label="サイト情報">
-      <a href="../service.html">診断について</a><a href="../price.html">料金</a><a href="../partner.html">制作会社さまへ</a><a href="../blog/index.html">ブログ</a><a href="../faq.html">よくある質問</a><a href="../about.html">運営者情報</a><a href="../contact.html">お問い合わせ</a><a href="../tokushoho.html">特定商取引法に基づく表記</a><a href="../terms.html">利用規約</a><a href="../privacy.html">プライバシーポリシー</a>
+      <a href="../service.html">診断について</a><a href="../price.html">料金</a><a href="../php-update.html">PHPの切り替え</a><a href="../recovery.html">改ざんの復旧</a><a href="../partner.html">制作会社さまへ</a><a href="../blog/index.html">ブログ</a><a href="../faq.html">よくある質問</a><a href="../about.html">運営者情報</a><a href="../contact.html">お問い合わせ</a><a href="../tokushoho.html">特定商取引法に基づく表記</a><a href="../terms.html">利用規約</a><a href="../privacy.html">プライバシーポリシー</a>
     </nav>
   </div>
 </footer>
-<script src="../assets/site.js?v=20261204a"></script>
+<script src="../assets/site.js?v=20261224a"></script>
 </body>
 </html>

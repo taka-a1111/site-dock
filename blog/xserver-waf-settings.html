@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-<!-- BUILD_TAG: 20261204a -->
+<!-- BUILD_TAG: 20261224a -->
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>エックスサーバーのWAF設定のやり方と注意点｜6つの項目と誤検知の直し方｜スキゼロ</title>
@@ -25,7 +25,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Zen+Kaku+Gothic+New:wght@700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/style.css?v=20261204a">
+<link rel="stylesheet" href="../assets/style.css?v=20261224a">
 <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "エックスサーバーのWAF設定のやり方と注意点｜6つの項目と誤検知の直し方", "description": "エックスサーバーのWAF設定のやり方を、6つの項目の意味から反映の待ち時間、オンにしたあとの確かめ方まで解説します。保存や送信が止まる誤検知の切り分け方と、あわせて見直したい守りも紹介します。", "image": "https://sukizero.com/blog/img/eyecatch-015-v3.webp", "datePublished": "2026-11-16", "dateModified": "2026-11-16", "author": {"@type": "Organization", "name": "スキゼロ（インフォサクセス）", "url": "https://sukizero.com/about.html"}, "publisher": {"@type": "Organization", "@id": "https://sukizero.com/#org", "name": "スキゼロ", "url": "https://sukizero.com/", "logo": {"@type": "ImageObject", "url": "https://sukizero.com/assets/logo.svg"}}, "mainEntityOfPage": "https://sukizero.com/blog/xserver-waf-settings.html", "inLanguage": "ja", "articleSection": "設定・バックアップ", "isPartOf": {"@id": "https://sukizero.com/#website"}}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "エックスサーバーのWAFは、最初からオンになっていますか？", "acceptedAnswer": {"@type": "Answer", "text": "サイトによって状態が違うため、サーバーパネルの「WAF設定」で確かめてください。ドメインごとに、項目ごとのオンとオフが表示されます。運営者のサーバーでも、最初からあるドメインは6つともオフのままでした。前の制作会社や担当者がオフにしたまま、ということもあるのです。引き継いだサイトは、一度画面で状態を見ておくと安心できます。オフの項目があれば、その理由を前の担当者に聞いておきましょう。"}}, {"@type": "Question", "name": "WAFをオンにすると、サイトの表示は遅くなりますか？", "acceptedAnswer": {"@type": "Answer", "text": "WAFはアクセスの中身を調べる仕組みです。運営者の作業では、ふつうの閲覧で体感できるほど遅くなった例は見ていません。表示の速さよりも、表示の崩れやエラーが出ないかを先に確かめてください。気になる場合は、オンにする前とあとで同じページの表示の速さを測って比べてみましょう。数字で比べれば、思い込みで判断せずに済みます。"}}, {"@type": "Question", "name": "WAFで止められたアクセスは、どうなりますか？", "acceptedAnswer": {"@type": "Answer", "text": "止められたアクセスはサイトのプログラムに届かず、エラーの画面が返ります。そのアクセスでは、サイトのプログラムは動きません。自分の操作が止められたときも、同じようにエラーの画面が出るのです。保存や送信のあとに急にエラーが出たら、WAFの誤検知を疑ってください。直前に貼った文字列があれば、それが手がかりになります。"}}, {"@type": "Question", "name": "WAFをオンにすれば、セキュリティのプラグインはいりませんか？", "acceptedAnswer": {"@type": "Answer", "text": "WAFとプラグインは、守る場所が違います。WAFはサーバーの入口で攻撃の型を見る仕組みです。プラグインはWordPressの中で、ログインや変更を見張ります。ログインの通知や二段階認証などは、WAFでは代わりになりません。役割を分けて、足りないところを補う形で選ぶとよいでしょう。入れすぎると管理画面が重くなるため、目的を決めて選んでください。"}}, {"@type": "Question", "name": "エックスサーバー以外のサーバーにも、WAFはありますか？", "acceptedAnswer": {"@type": "Answer", "text": "多くのレンタルサーバーが、同じような機能を用意しています。ただ、名前や項目の分け方、反映までの時間はサーバーごとに違うのです。使っているサーバーのマニュアルで、場所と設定の方法を確かめてください。誤検知のときに項目を1つずつ外して切り分ける考え方は、どのサーバーでも使えます。反映までの時間も、あわせて確かめておきましょう。"}}]}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "トップ", "item": "https://sukizero.com/"}, {"@type": "ListItem", "position": 2, "name": "ブログ", "item": "https://sukizero.com/blog/index.html"}, {"@type": "ListItem", "position": 3, "name": "エックスサーバーのWAF設定のやり方と注意点｜6つの項目と誤検知の直し方"}]}]</script>
 </head>
 <body>
@@ -208,10 +208,10 @@
   <div class="wrap">
     <a href="../" class="logo"><img class="logo-img" src="../assets/logo.svg?v=20261102a" alt="スキゼロ" width="322" height="100"></a>
     <nav class="foot-links" aria-label="サイト情報">
-      <a href="../service.html">診断について</a><a href="../price.html">料金</a><a href="../partner.html">制作会社さまへ</a><a href="../blog/index.html">ブログ</a><a href="../faq.html">よくある質問</a><a href="../about.html">運営者情報</a><a href="../contact.html">お問い合わせ</a><a href="../tokushoho.html">特定商取引法に基づく表記</a><a href="../terms.html">利用規約</a><a href="../privacy.html">プライバシーポリシー</a>
+      <a href="../service.html">診断について</a><a href="../price.html">料金</a><a href="../php-update.html">PHPの切り替え</a><a href="../recovery.html">改ざんの復旧</a><a href="../partner.html">制作会社さまへ</a><a href="../blog/index.html">ブログ</a><a href="../faq.html">よくある質問</a><a href="../about.html">運営者情報</a><a href="../contact.html">お問い合わせ</a><a href="../tokushoho.html">特定商取引法に基づく表記</a><a href="../terms.html">利用規約</a><a href="../privacy.html">プライバシーポリシー</a>
     </nav>
   </div>
 </footer>
-<script src="../assets/site.js?v=20261204a"></script>
+<script src="../assets/site.js?v=20261224a"></script>
 </body>
 </html>

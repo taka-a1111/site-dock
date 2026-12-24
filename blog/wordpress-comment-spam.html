@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-<!-- BUILD_TAG: 20261204a -->
+<!-- BUILD_TAG: 20261224a -->
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>WordPressのコメント欄はスパム対策のために閉じるべき？｜会社のサイトの判断と閉じ方、開けておくときの設定｜スキゼロ</title>
@@ -25,7 +25,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Zen+Kaku+Gothic+New:wght@700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/style.css?v=20261204a">
+<link rel="stylesheet" href="../assets/style.css?v=20261224a">
 <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "WordPressのコメント欄はスパム対策のために閉じるべき？｜会社のサイトの判断と閉じ方、開けておくときの設定", "description": "WordPressのコメント欄はスパム対策のために閉じるべきかを、会社のサイトの判断の基準から解説します。ディスカッション設定と一括編集での閉じ方、開けておくときの承認制やリンクの数の設定、溜まったスパムの片付け方も紹介します。", "image": "https://sukizero.com/blog/img/eyecatch-057-v3.webp", "datePublished": "2026-12-28", "dateModified": "2026-12-28", "author": {"@type": "Organization", "name": "スキゼロ（インフォサクセス）", "url": "https://sukizero.com/about.html"}, "publisher": {"@type": "Organization", "@id": "https://sukizero.com/#org", "name": "スキゼロ", "url": "https://sukizero.com/", "logo": {"@type": "ImageObject", "url": "https://sukizero.com/assets/logo.svg"}}, "mainEntityOfPage": "https://sukizero.com/blog/wordpress-comment-spam.html", "inLanguage": "ja", "articleSection": "WordPress・プラグイン", "isPartOf": {"@id": "https://sukizero.com/#website"}}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "コメント欄を閉じると、今までのコメントは消えますか？", "acceptedAnswer": {"@type": "Answer", "text": "消えません。閉じると、新しいコメントと返信を受け付けなくなるだけです。編集画面の「ディスカッション」にも、既存のコメントは表示されたままと書かれています。表示されているスパムは、閉じたあとに「コメント」の画面で外してください。本物のコメントだけを残す形にできます。古いやり取りを見せたくない場合は、1件ずつゴミ箱へ移しましょう。"}}, {"@type": "Question", "name": "固定ページのコメント欄も閉じる必要がありますか？", "acceptedAnswer": {"@type": "Answer", "text": "新しく作る固定ページは、WordPress 7.1.5ではコメントを閉じた状態で始まります。ただし、個別に設定を変えたページは、開いたままのこともあるのです。「固定ページ一覧」でも、「一括操作」の「編集」から「コメント」を選べます。投稿と同じ手順で、「許可しない」にそろえておくと安心でしょう。会社の案内やアクセスのページは、とくに見ておいてください。"}}, {"@type": "Question", "name": "Akismetは、会社のサイトでも無料で使えますか？", "acceptedAnswer": {"@type": "Answer", "text": "無料の鍵は、個人の非商用のサイトに限られています。Akismetの案内では、事業やサービスの宣伝をするサイトは商用の扱いです。広告のコードやアフィリエイトのリンクがあるサイトも、同じ扱いでした。決まりに反すると、知らせなしで止められると書かれています。会社のサイトで使うなら、有料のプランを選んでください。費用をかけたくない場合は、コメント欄を閉じるのが手堅いでしょう。"}}, {"@type": "Question", "name": "お問い合わせフォームのスパムも、同じ設定で止まりますか？", "acceptedAnswer": {"@type": "Answer", "text": "コメントの設定だけでは足りません。「ディスカッション」の画面は、WordPressのコメントのための設定です。お問い合わせフォームは、フォームのプラグインの側で対策を足します。自動返信の悪用やボットの送信など、フォームならではの被害もあるのです。自動返信の見直しやボットの判定を、別に確かめてください。コメント欄を閉じても、フォームのスパムは減らないと考えておきましょう。"}}, {"@type": "Question", "name": "無料の診断で、コメント欄のスパム対策は分かりますか？", "acceptedAnswer": {"@type": "Answer", "text": "スキゼロの無料簡易診断は、コメント欄の設定を判定の項目に入れていません。見るのは、WordPress本体やプラグインの版、ログイン名の見え方など8項目です。どれも外から見える範囲だけで、管理画面の中は見ない作りになります。コメント欄の設定は、この記事の手順で管理画面から確かめてください。結果票（A4・全8ページ）では、脆弱性情報（NVD）との照合も行っています。外からの診断と中の点検を、組み合わせて使いましょう。"}}]}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "トップ", "item": "https://sukizero.com/"}, {"@type": "ListItem", "position": 2, "name": "ブログ", "item": "https://sukizero.com/blog/index.html"}, {"@type": "ListItem", "position": 3, "name": "WordPressのコメント欄はスパム対策のために閉じるべき？｜会社のサイトの判断と閉じ方、開けておくときの設定"}]}]</script>
 </head>
 <body>
@@ -205,10 +205,10 @@
   <div class="wrap">
     <a href="../" class="logo"><img class="logo-img" src="../assets/logo.svg?v=20261102a" alt="スキゼロ" width="322" height="100"></a>
     <nav class="foot-links" aria-label="サイト情報">
-      <a href="../service.html">診断について</a><a href="../price.html">料金</a><a href="../partner.html">制作会社さまへ</a><a href="../blog/index.html">ブログ</a><a href="../faq.html">よくある質問</a><a href="../about.html">運営者情報</a><a href="../contact.html">お問い合わせ</a><a href="../tokushoho.html">特定商取引法に基づく表記</a><a href="../terms.html">利用規約</a><a href="../privacy.html">プライバシーポリシー</a>
+      <a href="../service.html">診断について</a><a href="../price.html">料金</a><a href="../php-update.html">PHPの切り替え</a><a href="../recovery.html">改ざんの復旧</a><a href="../partner.html">制作会社さまへ</a><a href="../blog/index.html">ブログ</a><a href="../faq.html">よくある質問</a><a href="../about.html">運営者情報</a><a href="../contact.html">お問い合わせ</a><a href="../tokushoho.html">特定商取引法に基づく表記</a><a href="../terms.html">利用規約</a><a href="../privacy.html">プライバシーポリシー</a>
     </nav>
   </div>
 </footer>
-<script src="../assets/site.js?v=20261204a"></script>
+<script src="../assets/site.js?v=20261224a"></script>
 </body>
 </html>

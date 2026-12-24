@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-<!-- BUILD_TAG: 20261204a -->
+<!-- BUILD_TAG: 20261224a -->
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>セキュリティヘッダーとは？ホームページに入れたい6つの設定｜確かめ方と入れるときの注意｜スキゼロ</title>
@@ -25,7 +25,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Zen+Kaku+Gothic+New:wght@700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/style.css?v=20261204a">
+<link rel="stylesheet" href="../assets/style.css?v=20261224a">
 <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "セキュリティヘッダーとは？ホームページに入れたい6つの設定｜確かめ方と入れるときの注意", "description": "セキュリティヘッダーとは何か、ホームページに入れたい6つの設定の役割と、入っているかの確かめ方、.htaccessでの入れ方、HSTSやCSPで失敗しないための注意点をまとめました。", "image": "https://sukizero.com/blog/img/eyecatch-026-v3.webp", "datePublished": "2026-11-27", "dateModified": "2026-11-27", "author": {"@type": "Organization", "name": "スキゼロ（インフォサクセス）", "url": "https://sukizero.com/about.html"}, "publisher": {"@type": "Organization", "@id": "https://sukizero.com/#org", "name": "スキゼロ", "url": "https://sukizero.com/", "logo": {"@type": "ImageObject", "url": "https://sukizero.com/assets/logo.svg"}}, "mainEntityOfPage": "https://sukizero.com/blog/security-headers.html", "inLanguage": "ja", "articleSection": "設定・バックアップ", "isPartOf": {"@id": "https://sukizero.com/#website"}}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "セキュリティヘッダーを入れると、サイトが遅くなりますか？", "acceptedAnswer": {"@type": "Answer", "text": "ヘッダーは数行の文字なので、表示の速さにはほとんど影響しません。ただし、MDNは.htaccessを使うとサーバーの処理が遅くなるとも書いています。サーバー本体の設定を触れる場合は、そちらに書くのが望ましいとされる方法です。レンタルサーバーでは.htaccessに書くのが一般的なので、気にしすぎる必要はありません。"}}, {"@type": "Question", "name": "WordPressのサイトでも入れられますか？", "acceptedAnswer": {"@type": "Answer", "text": "WordPressでも、サーバーの.htaccessに書けばほかのサイトと同じように入ります。WordPressが自動で書き込む部分の外に足すのがよいでしょう。その部分は「BEGIN WordPress」の行から始まります。終わりは「END WordPress」の行なので、その外側に書き足してください。プラグインで入れる方法もありますが、何を入れたかを控えておくと後で困りません。"}}, {"@type": "Question", "name": "6つ全部入れないと危ないのですか？", "acceptedAnswer": {"@type": "Answer", "text": "1つ抜けているだけで、すぐに被害が出るわけではありません。ヘッダーは、ほかの対策をすり抜けたときに被害を小さくする、二重の守りのような役割です。PHPやWordPressの更新など、元になる弱点をふさぐ対策の方を先に済ませてください。そのうえで、入れやすいnosniffや埋め込みの制限から足していくのが現実的です。"}}, {"@type": "Question", "name": "スマホから見る人にも効きますか？", "acceptedAnswer": {"@type": "Answer", "text": "スマホのブラウザも、パソコンと同じようにヘッダーの指示に従います。サーバーの側で一度入れておけば、見る人の機器を問わず働くのが利点です。古いブラウザでは対応していない項目もあるので、両方の書き方を入れる例もあります。X-Frame-Optionsとframe-ancestorsを並べるのが一例です。"}}, {"@type": "Question", "name": "入れたあと、何をすればいいですか？", "acceptedAnswer": {"@type": "Answer", "text": "入れた直後に、主なページの表示とお問い合わせフォームの送信を確かめてください。そのあと診断ツールで、6つが返っているかを見ておくと安心です。サーバーの引っ越しや設定ファイルの入れ替えで、ヘッダーが消えることもあります。定期的な点検の項目に入れておき、年に数回は確かめる習慣をつけましょう。点検のついでに、PHPやWordPressの版も見ておくと手間が省けます。"}}]}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "トップ", "item": "https://sukizero.com/"}, {"@type": "ListItem", "position": 2, "name": "ブログ", "item": "https://sukizero.com/blog/index.html"}, {"@type": "ListItem", "position": 3, "name": "セキュリティヘッダーとは？ホームページに入れたい6つの設定｜確かめ方と入れるときの注意"}]}]</script>
 </head>
 <body>
@@ -170,10 +170,10 @@
   <div class="wrap">
     <a href="../" class="logo"><img class="logo-img" src="../assets/logo.svg?v=20261102a" alt="スキゼロ" width="322" height="100"></a>
     <nav class="foot-links" aria-label="サイト情報">
-      <a href="../service.html">診断について</a><a href="../price.html">料金</a><a href="../partner.html">制作会社さまへ</a><a href="../blog/index.html">ブログ</a><a href="../faq.html">よくある質問</a><a href="../about.html">運営者情報</a><a href="../contact.html">お問い合わせ</a><a href="../tokushoho.html">特定商取引法に基づく表記</a><a href="../terms.html">利用規約</a><a href="../privacy.html">プライバシーポリシー</a>
+      <a href="../service.html">診断について</a><a href="../price.html">料金</a><a href="../php-update.html">PHPの切り替え</a><a href="../recovery.html">改ざんの復旧</a><a href="../partner.html">制作会社さまへ</a><a href="../blog/index.html">ブログ</a><a href="../faq.html">よくある質問</a><a href="../about.html">運営者情報</a><a href="../contact.html">お問い合わせ</a><a href="../tokushoho.html">特定商取引法に基づく表記</a><a href="../terms.html">利用規約</a><a href="../privacy.html">プライバシーポリシー</a>
     </nav>
   </div>
 </footer>
-<script src="../assets/site.js?v=20261204a"></script>
+<script src="../assets/site.js?v=20261224a"></script>
 </body>
 </html>

@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-<!-- BUILD_TAG: 20261204a -->
+<!-- BUILD_TAG: 20261224a -->
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>改ざんの再発防止で見直す5つの設定｜復旧のあとの確かめ方と続け方｜スキゼロ</title>
@@ -25,7 +25,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Zen+Kaku+Gothic+New:wght@700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/style.css?v=20261204a">
+<link rel="stylesheet" href="../assets/style.css?v=20261224a">
 <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "改ざんの再発防止で見直す5つの設定｜復旧のあとの確かめ方と続け方", "description": "改ざんの再発防止のために、復旧のあとで見直す5つの設定を解説します。再発しやすい理由、パスワードと秘密鍵や更新の設定の見直し方、効いているかの確かめ方、定期の点検の続け方まで順に紹介します。", "image": "https://sukizero.com/blog/img/eyecatch-050-v3.webp", "datePublished": "2026-12-21", "dateModified": "2026-12-21", "author": {"@type": "Organization", "name": "スキゼロ（インフォサクセス）", "url": "https://sukizero.com/about.html"}, "publisher": {"@type": "Organization", "@id": "https://sukizero.com/#org", "name": "スキゼロ", "url": "https://sukizero.com/", "logo": {"@type": "ImageObject", "url": "https://sukizero.com/assets/logo.svg"}}, "mainEntityOfPage": "https://sukizero.com/blog/tampering-recurrence-prevention.html", "inLanguage": "ja", "articleSection": "改ざん・被害対応", "isPartOf": {"@id": "https://sukizero.com/#website"}}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "パスワードは復旧のときに変えました。もう一度変える必要はありますか？", "acceptedAnswer": {"@type": "Answer", "text": "片づけの途中で変えただけなら、もう一度変えてください。WordPressの公式のFAQも、サイトがきれいになったあとに再び変えるよう勧めています。片づけが済む前は、裏口が残っていたおそれがあるからです。対象は、管理画面、FTP、サーバーの管理パネル、データベースの4つになります。wp-config.phpの秘密鍵も、あわせて新しくしましょう。パスワードを変えても残るログインを、切るための作業です。"}}, {"@type": "Question", "name": "設定の見直しが終わる前に、サイトの公開を再開してもよいですか？", "acceptedAnswer": {"@type": "Answer", "text": "入口をふさぐ前の再開は、勧めません。Googleのweb.devは、公開を再開する前の確認項目を挙げています。最新の版になっているか、使わないプラグインを消したかという項目です。根本の原因を直したか、安全を保つ計画があるかも並んでいます。すべてに「はい」と答えられてから、公開に戻す流れです。急ぐ事情があるときも、パスワードと更新だけは先に済ませてください。"}}, {"@type": "Question", "name": "セキュリティのプラグインを入れれば、再発防止になりますか？", "acceptedAnswer": {"@type": "Answer", "text": "プラグインだけでは、再発防止として足りません。入られた入口や残った裏口は、プラグインを入れても消えないからです。先に、パスワード、ユーザー、更新の3つを見直してください。そのうえで足りない守りを補う使い方なら、役に立つでしょう。プラグイン自身も、更新を続ける必要がある部品です。公式の手引きも、プラグインは常に更新し、使わないものは削除するよう書いています。"}}, {"@type": "Question", "name": "制作会社に復旧を頼みました。自社で確かめることはありますか？", "acceptedAnswer": {"@type": "Answer", "text": "何を直し、何を変えたかを、書面やメールで受け取ってください。入口の見当、変えたパスワードの種類、消したユーザーやファイルが主な項目です。更新の設定と、今後の点検を誰が受け持つかも聞きましょう。自社の管理者アカウントで管理画面に入れるかも、確かめておくと安心です。任せきりにすると、次に異変が起きたときに経緯をたどれません。受け取った内容は、点検のメモと一緒に保管してください。"}}, {"@type": "Question", "name": "5つの設定を見直せば、もう改ざんされませんか？", "acceptedAnswer": {"@type": "Answer", "text": "改ざんされないという保証はできません。WordPressの公式の手引きも、安全対策は危険をなくすものではないと書いています。目指すのは、危険を減らすことです。5つの設定は、入口と裏口と鍵をふさぎ、入られにくくするためのものと考えてください。新しい弱点は、あとから見つかります。設定の見直しと定期の点検を組み合わせることが、現実的な備えになるでしょう。"}}]}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "トップ", "item": "https://sukizero.com/"}, {"@type": "ListItem", "position": 2, "name": "ブログ", "item": "https://sukizero.com/blog/index.html"}, {"@type": "ListItem", "position": 3, "name": "改ざんの再発防止で見直す5つの設定｜復旧のあとの確かめ方と続け方"}]}]</script>
 </head>
 <body>
@@ -234,10 +234,10 @@
   <div class="wrap">
     <a href="../" class="logo"><img class="logo-img" src="../assets/logo.svg?v=20261102a" alt="スキゼロ" width="322" height="100"></a>
     <nav class="foot-links" aria-label="サイト情報">
-      <a href="../service.html">診断について</a><a href="../price.html">料金</a><a href="../partner.html">制作会社さまへ</a><a href="../blog/index.html">ブログ</a><a href="../faq.html">よくある質問</a><a href="../about.html">運営者情報</a><a href="../contact.html">お問い合わせ</a><a href="../tokushoho.html">特定商取引法に基づく表記</a><a href="../terms.html">利用規約</a><a href="../privacy.html">プライバシーポリシー</a>
+      <a href="../service.html">診断について</a><a href="../price.html">料金</a><a href="../php-update.html">PHPの切り替え</a><a href="../recovery.html">改ざんの復旧</a><a href="../partner.html">制作会社さまへ</a><a href="../blog/index.html">ブログ</a><a href="../faq.html">よくある質問</a><a href="../about.html">運営者情報</a><a href="../contact.html">お問い合わせ</a><a href="../tokushoho.html">特定商取引法に基づく表記</a><a href="../terms.html">利用規約</a><a href="../privacy.html">プライバシーポリシー</a>
     </nav>
   </div>
 </footer>
-<script src="../assets/site.js?v=20261204a"></script>
+<script src="../assets/site.js?v=20261224a"></script>
 </body>
 </html>

@@ -28,7 +28,7 @@
       }) })
         .then(function(r){ return r.json(); })
         .then(function(j){
-          if (j.ok) { m.textContent = '送信しました。1営業日以内に、ご入力のメールアドレスへお返事します。'; f.reset(); }
+          if (j.ok) { m.textContent = '送信しました。平日2営業日以内に、ご入力のメールアドレスへお返事します。'; f.reset(); }
           else { m.textContent = j.message || '送信できませんでした。'; m.classList.add('err'); }
           m.classList.add('show'); btn.disabled = false;
         })
@@ -46,6 +46,8 @@
       detail: ['詳細診断のお申し込みの流れ', '送信のあと、2営業日以内にメールで請求書と日程をご案内します。ご入金を確かめてから診断を始めます。送信した時点では、料金はかかりません。'],
       light: ['定期診断ライトのお申し込みの流れ', '送信のあと、2営業日以内にメールで開始日と、初月分（日割り）のご請求をご案内します。1か月単位で、最低契約期間はありません。送信した時点では、料金はかかりません。'],
       standard: ['定期診断スタンダードのお申し込みの流れ', '送信のあと、2営業日以内にメールで開始日と、初月分（日割り）のご請求をご案内します。1か月単位で、最低契約期間はありません。送信した時点では、料金はかかりません。'],
+      php: ['PHPの切り替えのお見積もり', 'サイトのURLと、分かればサーバー会社の名前を書いてください。お見積もりをお送りし、ご了承をいただいてから作業します。お支払いは作業のあとです。パスワードは書かないでください。'],
+      urgent: ['改ざんのご相談', '症状と気づいた日時、分かればサーバー会社の名前を書いてください。平日9:00〜18:00に、急ぎのものから先にお返事します。怪しいファイルは消さずに残しておいてください。送信した時点では、料金はかかりません。パスワードは書かないでください。'],
       fix: ['対策作業のお見積もり', '結果票の受付番号や、気になっている症状を書いてください。お見積もりをお送りし、ご了承をいただいてから作業します。お支払いは作業のあとです。']
     };
     var HOLD = {
@@ -53,6 +55,8 @@
       detail: '例：管理画面の中まで見てほしいです。制作会社とは今は連絡が取れません。',
       light: '例：更新は自分でしています。見落としがないよう見張ってほしいです。',
       standard: '例：更新作業もまとめてお願いしたいです。サーバーはエックスサーバーです。',
+      php: '例：PHP 7.4のままです。サーバーはエックスサーバーです。制作会社とは連絡が取れません。',
+      urgent: '例：今朝、サイトを開くと知らないページに飛ばされました。サーバー会社からメールも来ています。',
       fix: '例：結果票でPHPがD判定でした。切り替えをお願いしたいです。'
     };
     var planOf = function(){ var o = kind.options[kind.selectedIndex]; return o ? o.getAttribute('data-plan') : null; };
@@ -100,12 +104,21 @@
     var top = document.getElementById('scanForm');
     var a = document.createElement('a');
     a.className = 'float-cta is-hidden';
-    a.href = top ? '#top' : '/#top';
-    a.setAttribute('aria-label', '無料でサイトを診断する（URLを入れるだけ・登録不要）');
+    // 内容に合わせて、追従ボタンの行き先を変える（専用ページは main の data-cta、記事は途中の案内のリンク先で見分ける）
+    var ctaEl = document.querySelector('[data-cta]');
+    var FLOAT = {
+      php: ['/contact.html?plan=php', 'PHPの切り替えを頼む', '14,800円〜・見積もり無料'],
+      recovery: ['/contact.html?plan=urgent', '改ざんの復旧を相談する', '14,800円〜・急ぎから先に返信']
+    };
+    var kind = ctaEl ? ctaEl.getAttribute('data-cta') : document.querySelector('.art-cta a[href*="plan=urgent"]') ? 'recovery' : document.querySelector('.art-cta a[href*="plan=php"]') ? 'php' : '';
+    var fl = FLOAT[kind];
+    a.href = fl ? fl[0] : (top ? '#top' : '/#top');
+    a.setAttribute('aria-label', fl ? fl[1] + '（' + fl[2] + '）' : '無料でサイトを診断する（URLを入れるだけ・登録不要）');
     a.innerHTML = '<span class="fc-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/><path d="M7.5 10.5h1.6l1-2 1.8 4 1-2h1.6"/></svg></span><span class="fc-txt"><strong>無料でサイトを診断する</strong><small>URLだけ・登録不要・数十秒で判定</small></span><span class="fc-arrow" aria-hidden="true">→</span>';
+    if (fl) { a.querySelector('strong').textContent = fl[1]; a.querySelector('small').textContent = fl[2]; a.classList.add('fl-' + kind); }
     document.body.appendChild(a);
     document.body.classList.add('has-float-cta');
-    var hideFor = Array.prototype.slice.call(document.querySelectorAll('[data-scan], #mailBox, .cta-band, .art-cta, [data-contact-form]'));
+    var hideFor = Array.prototype.slice.call(document.querySelectorAll('[data-scan], #mailBox, .cta-band, .art-cta, .svc-acts, [data-contact-form]'));
     var seen = new Set();
     var started = false;
     var update = function(){ a.classList.toggle('is-hidden', !started || seen.size > 0); };

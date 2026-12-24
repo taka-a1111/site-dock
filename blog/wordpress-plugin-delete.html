@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-<!-- BUILD_TAG: 20261204a -->
+<!-- BUILD_TAG: 20261224a -->
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>WordPressの使っていないプラグインは削除すべき？判断の基準と安全な消し方｜スキゼロ</title>
@@ -25,7 +25,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Zen+Kaku+Gothic+New:wght@700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/style.css?v=20261204a">
+<link rel="stylesheet" href="../assets/style.css?v=20261224a">
 <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "WordPressの使っていないプラグインは削除すべき？判断の基準と安全な消し方", "description": "使っていないWordPressのプラグインを削除すべきかを、停止との違いと4つの判断基準から解説します。消す前に確かめること、管理画面での安全な消し方、削除したあとに見る点もまとめました。", "image": "https://sukizero.com/blog/img/eyecatch-016-v3.webp", "datePublished": "2026-11-17", "dateModified": "2026-11-17", "author": {"@type": "Organization", "name": "スキゼロ（インフォサクセス）", "url": "https://sukizero.com/about.html"}, "publisher": {"@type": "Organization", "@id": "https://sukizero.com/#org", "name": "スキゼロ", "url": "https://sukizero.com/", "logo": {"@type": "ImageObject", "url": "https://sukizero.com/assets/logo.svg"}}, "mainEntityOfPage": "https://sukizero.com/blog/wordpress-plugin-delete.html", "inLanguage": "ja", "articleSection": "WordPress・プラグイン", "isPartOf": {"@id": "https://sukizero.com/#website"}}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "停止しているだけのプラグインでも、危険はありますか？", "acceptedAnswer": {"@type": "Answer", "text": "停止していても、ファイルはサーバーに残っています。作りによっては、外から直接ファイルを呼び出されるおそれがあるのです。止めた日から更新も届かなくなります。使う予定がなければ、削除しておくほうが安心でしょう。弱点が見つかったときの対処は、次の記事で詳しく紹介しています。WordPressのプラグインに脆弱性が見つかったときの対処法"}}, {"@type": "Question", "name": "削除したプラグインは、元に戻せますか？", "acceptedAnswer": {"@type": "Answer", "text": "公式の配布ページにあるものなら、もう一度入れ直せます。ただし、消すときに設定まで消えるプラグインでは、設定は戻りません。有料のプラグインは、入れ直しにライセンスの情報が要ることもあるのです。戻せる状態にしておきたいときは、削除の前にバックアップを取っておいてください。控えがあれば、設定ごと元の状態へ戻せます。"}}, {"@type": "Question", "name": "いくつまでならプラグインを入れても大丈夫ですか？", "acceptedAnswer": {"@type": "Answer", "text": "安全な数が決まっているわけではありません。数よりも、1つずつの手入れが行き届いているかが大切です。更新が続いているものを、必要な分だけ入れるようにしましょう。数が多いほど、更新や確かめの手間は増えていくものです。入れる前に、本当に要るかを一度考えてみてください。使わないものを減らしておけば、毎回の点検もずっと楽になるでしょう。"}}, {"@type": "Question", "name": "プラグインを削除すると、サイトが軽くなりますか？", "acceptedAnswer": {"@type": "Answer", "text": "停止中のプラグインは、ふつうはページの表示の処理に加わりません。そのため、消しても表示の速さが大きく変わらないことが多いのです。削除のねらいは、速さよりも、弱点のもとと手入れの手間を減らすことにあります。表示が重いときは、有効になっているものの見直しを先に考えてください。速さを測る道具で、前後を比べておくと判断しやすくなります。"}}, {"@type": "Question", "name": "どれを消してよいか自分で判断できないときは？", "acceptedAnswer": {"@type": "Answer", "text": "まずは、使い道が分からないものを停止して、数日様子を見る方法があります。困ることがなければ、削除の候補にしてよいでしょう。制作会社に任せたサイトなら、一覧を送ってどれが必要かを聞くのが確実です。外から古いプラグインが見えていないかを、点検で確かめてもらうのもよい方法になります。点検の結果は、次に何を消すかを決める材料にもなるのです。"}}]}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "トップ", "item": "https://sukizero.com/"}, {"@type": "ListItem", "position": 2, "name": "ブログ", "item": "https://sukizero.com/blog/index.html"}, {"@type": "ListItem", "position": 3, "name": "WordPressの使っていないプラグインは削除すべき？判断の基準と安全な消し方"}]}]</script>
 </head>
 <body>
@@ -210,10 +210,10 @@
   <div class="wrap">
     <a href="../" class="logo"><img class="logo-img" src="../assets/logo.svg?v=20261102a" alt="スキゼロ" width="322" height="100"></a>
     <nav class="foot-links" aria-label="サイト情報">
-      <a href="../service.html">診断について</a><a href="../price.html">料金</a><a href="../partner.html">制作会社さまへ</a><a href="../blog/index.html">ブログ</a><a href="../faq.html">よくある質問</a><a href="../about.html">運営者情報</a><a href="../contact.html">お問い合わせ</a><a href="../tokushoho.html">特定商取引法に基づく表記</a><a href="../terms.html">利用規約</a><a href="../privacy.html">プライバシーポリシー</a>
+      <a href="../service.html">診断について</a><a href="../price.html">料金</a><a href="../php-update.html">PHPの切り替え</a><a href="../recovery.html">改ざんの復旧</a><a href="../partner.html">制作会社さまへ</a><a href="../blog/index.html">ブログ</a><a href="../faq.html">よくある質問</a><a href="../about.html">運営者情報</a><a href="../contact.html">お問い合わせ</a><a href="../tokushoho.html">特定商取引法に基づく表記</a><a href="../terms.html">利用規約</a><a href="../privacy.html">プライバシーポリシー</a>
     </nav>
   </div>
 </footer>
-<script src="../assets/site.js?v=20261204a"></script>
+<script src="../assets/site.js?v=20261224a"></script>
 </body>
 </html>

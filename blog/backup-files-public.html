@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-<!-- BUILD_TAG: 20261204a -->
+<!-- BUILD_TAG: 20261224a -->
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>バックアップファイルを公開フォルダに置く危険｜見つけ方と消し方、安全な置き場所｜スキゼロ</title>
@@ -25,7 +25,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Zen+Kaku+Gothic+New:wght@700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/style.css?v=20261204a">
+<link rel="stylesheet" href="../assets/style.css?v=20261224a">
 <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "バックアップファイルを公開フォルダに置く危険｜見つけ方と消し方、安全な置き場所", "description": "バックアップファイルを公開フォルダに置く危険を、漏れる情報、残りやすい4つの場面、探し方、消し方と安全な置き場所、消せないときの止め方、防ぐ決まりの順に、公式の情報をもとに分かりやすく解説します。", "image": "https://sukizero.com/blog/img/eyecatch-037-v3.webp", "datePublished": "2026-12-08", "dateModified": "2026-12-08", "author": {"@type": "Organization", "name": "スキゼロ（インフォサクセス）", "url": "https://sukizero.com/about.html"}, "publisher": {"@type": "Organization", "@id": "https://sukizero.com/#org", "name": "スキゼロ", "url": "https://sukizero.com/", "logo": {"@type": "ImageObject", "url": "https://sukizero.com/assets/logo.svg"}}, "mainEntityOfPage": "https://sukizero.com/blog/backup-files-public.html", "inLanguage": "ja", "articleSection": "設定・バックアップ", "isPartOf": {"@id": "https://sukizero.com/#website"}}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "wp-config.phpの本体は、公開フォルダにあっても大丈夫ですか？", "acceptedAnswer": {"@type": "Answer", "text": "本体は、開いてもプログラムとして動くだけで、中身は表示されないのがふつうです。そのうえで、WordPressの公式の資料は守りを足す方法を2つ紹介しています。1つは、.htaccessでこのファイルへのアクセスを断つ書き方です。もう1つは、WordPressを入れたフォルダの1つ上へ移す方法になります。危ないのは本体より、末尾を変えて作った写しのほうです。写しが残っていないかを先に確かめてください。"}}, {"@type": "Question", "name": "ファイル名を複雑にしておけば、置いたままでも安全ですか？", "acceptedAnswer": {"@type": "Answer", "text": "おすすめしません。IPAの資料は、リンクがなくても外から直接指定すれば閲覧されると説明しています。フォルダの中身の一覧が見える設定になっていれば、名前を工夫しても意味がないでしょう。IPAの診断の仕様でも、一覧の中のバックアップファイルは報告の対象です。名前で隠すのではなく、公開フォルダに置かない形にしてください。どうしても置くなら、パスワードをかけて短い期間で消しましょう。"}}, {"@type": "Question", "name": "消したのに、検索結果にファイルが残っています。どうすればよいですか？", "acceptedAnswer": {"@type": "Answer", "text": "IPAは、非公開にしただけでは検索エンジンに記録が残ることがあると注意しています。その場合は、検索エンジンの運営会社に削除を頼む流れです。Googleなら、Search Consoleの「非表示ツール」から申し込めます。2026年11月時点のヘルプによると、非表示になる期間は約6か月です。非表示は一時的なものなので、元のファイルの削除を先に済ませてください。使うには、サイトの所有者として登録している必要があります。"}}, {"@type": "Question", "name": "サーバーの自動バックアップがあれば、自分の写しは要りませんか？", "acceptedAnswer": {"@type": "Answer", "text": "少なくとも、公開フォルダの中に自分の写しを置く必要はありません。運営者の自社サイトは、エックスサーバーで動かしています。自動バックアップは、ファイルが7日分、データベースが14日分でした。それより古い状態を残したいときは、手元のパソコンやクラウドに置きましょう。自動の控えの日数は、サーバー会社や契約によって違います。自社の契約で何日分あるかを、管理画面で確かめてください。"}}, {"@type": "Question", "name": "自分で探すのが難しいときは、どこに頼めばよいですか？", "acceptedAnswer": {"@type": "Answer", "text": "まずは、サイトを作った制作会社に頼むのが近道です。見てほしい場所と拡張子を伝えると、話が早く進みます。作業のあとに、何を消して何を残したかの一覧をもらってください。制作会社と連絡がつかないときは、サーバーに詳しい別の会社や専門家に相談しましょう。写しが外から読めていた場合や、個人情報が入っていた場合は急ぎます。パスワードの変更と記録の確認まで、あわせて頼むと安心です。"}}]}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "トップ", "item": "https://sukizero.com/"}, {"@type": "ListItem", "position": 2, "name": "ブログ", "item": "https://sukizero.com/blog/index.html"}, {"@type": "ListItem", "position": 3, "name": "バックアップファイルを公開フォルダに置く危険｜見つけ方と消し方、安全な置き場所"}]}]</script>
 </head>
 <body>
@@ -222,10 +222,10 @@
   <div class="wrap">
     <a href="../" class="logo"><img class="logo-img" src="../assets/logo.svg?v=20261102a" alt="スキゼロ" width="322" height="100"></a>
     <nav class="foot-links" aria-label="サイト情報">
-      <a href="../service.html">診断について</a><a href="../price.html">料金</a><a href="../partner.html">制作会社さまへ</a><a href="../blog/index.html">ブログ</a><a href="../faq.html">よくある質問</a><a href="../about.html">運営者情報</a><a href="../contact.html">お問い合わせ</a><a href="../tokushoho.html">特定商取引法に基づく表記</a><a href="../terms.html">利用規約</a><a href="../privacy.html">プライバシーポリシー</a>
+      <a href="../service.html">診断について</a><a href="../price.html">料金</a><a href="../php-update.html">PHPの切り替え</a><a href="../recovery.html">改ざんの復旧</a><a href="../partner.html">制作会社さまへ</a><a href="../blog/index.html">ブログ</a><a href="../faq.html">よくある質問</a><a href="../about.html">運営者情報</a><a href="../contact.html">お問い合わせ</a><a href="../tokushoho.html">特定商取引法に基づく表記</a><a href="../terms.html">利用規約</a><a href="../privacy.html">プライバシーポリシー</a>
     </nav>
   </div>
 </footer>
-<script src="../assets/site.js?v=20261204a"></script>
+<script src="../assets/site.js?v=20261224a"></script>
 </body>
 </html>

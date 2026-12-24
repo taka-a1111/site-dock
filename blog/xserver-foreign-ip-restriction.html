@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-<!-- BUILD_TAG: 20261204a -->
+<!-- BUILD_TAG: 20261224a -->
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>エックスサーバーの国外IPアクセス制限の設定方法｜止まる機能と、海外から使うときの戻し方｜スキゼロ</title>
@@ -25,7 +25,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Zen+Kaku+Gothic+New:wght@700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/style.css?v=20261204a">
+<link rel="stylesheet" href="../assets/style.css?v=20261224a">
 <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "エックスサーバーの国外IPアクセス制限の設定方法｜止まる機能と、海外から使うときの戻し方", "description": "エックスサーバーの国外IPアクセス制限（今の名前は国外アクセス制限設定）で止まる機能と設定の手順を解説します。海外の拠点や外部サービスから使うときに困る場面と、ホワイトリストでの戻し方、外からの確かめ方も紹介します。", "image": "https://sukizero.com/blog/img/eyecatch-054-v3.webp", "datePublished": "2026-12-25", "dateModified": "2026-12-25", "author": {"@type": "Organization", "name": "スキゼロ（インフォサクセス）", "url": "https://sukizero.com/about.html"}, "publisher": {"@type": "Organization", "@id": "https://sukizero.com/#org", "name": "スキゼロ", "url": "https://sukizero.com/", "logo": {"@type": "ImageObject", "url": "https://sukizero.com/assets/logo.svg"}}, "mainEntityOfPage": "https://sukizero.com/blog/xserver-foreign-ip-restriction.html", "inLanguage": "ja", "articleSection": "設定・バックアップ", "isPartOf": {"@id": "https://sukizero.com/#website"}}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "国外IPアクセス制限をONにすると、海外の人はサイトを見られなくなりますか？", "acceptedAnswer": {"@type": "Answer", "text": "見られなくなることはありません。マニュアルにある対象は、管理画面やログイン画面などの決まった入口だけだからです。運営者の自社サイトを国外の回線から開いたときも、トップページは200で表示されました。ただし、ページの中でREST APIを使う機能は、止まる場合があります。お問い合わせフォームなど、海外の人が使う機能があるなら、国外から試してください。"}}, {"@type": "Question", "name": "国外IPアクセス制限をONにしておけば、ほかの対策は要りませんか？", "acceptedAnswer": {"@type": "Answer", "text": "それだけでは足りません。国内のIPアドレスから届く攻撃は、一部のクラウドを除いて止まらないからです。マニュアルの対象も、管理用の入口に限られています。パスワードを長くすることや、ログイン試行回数制限をONにしておくことも大切でしょう。WordPress本体とプラグインの更新を続け、守りを重ねてください。1つの設定に頼らないことが、被害を小さくする近道になります。"}}, {"@type": "Question", "name": "設定を変えたら、すぐに反映されますか？", "acceptedAnswer": {"@type": "Answer", "text": "反映までの時間は、2026年11月28日に読んだマニュアルには書かれていませんでした。そのため、変えたあとは自分で開いて確かめるのが確実です。管理画面に入れるか、「/wp-json/」がどう表示されるかを見てください。思ったとおりにならないときは、少し時間をおいてから試し直しましょう。それでも直らなければ、エックスサーバーのサポートに問い合わせるとよいです。"}}, {"@type": "Question", "name": "サーバーの契約者ではないので、サーバーパネルに入れません。どうすればよいですか？", "acceptedAnswer": {"@type": "Answer", "text": "この設定は、サーバーパネルでしか変えられません。FAQも、契約者でない場合は契約者に設定を頼むよう案内しています。制作会社が契約者になっているなら、どの項目をどう変えたいかを伝えましょう。海外から使う予定の期間と、拠点の回線のIPアドレスも添えると話が早く進みます。変えたあとに元へ戻す日も、先に決めておいてください。"}}, {"@type": "Question", "name": "スキゼロの無料簡易診断で、国外IPアクセス制限がONかどうか分かりますか？", "acceptedAnswer": {"@type": "Answer", "text": "設定そのものは分かりません。無料簡易診断は、外から見える公開情報だけを読み、8項目を判定する仕組みです。サーバーパネルや管理画面の中は見ないため、ONかOFFかはパネルで確かめてください。診断では、ログイン名の見え方や、守りの設定の抜けなどを外から判定します。設定を見直したあとに、外からの見え方の確かめとして使うとよいでしょう。"}}]}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "トップ", "item": "https://sukizero.com/"}, {"@type": "ListItem", "position": 2, "name": "ブログ", "item": "https://sukizero.com/blog/index.html"}, {"@type": "ListItem", "position": 3, "name": "エックスサーバーの国外IPアクセス制限の設定方法｜止まる機能と、海外から使うときの戻し方"}]}]</script>
 </head>
 <body>
@@ -212,10 +212,10 @@
   <div class="wrap">
     <a href="../" class="logo"><img class="logo-img" src="../assets/logo.svg?v=20261102a" alt="スキゼロ" width="322" height="100"></a>
     <nav class="foot-links" aria-label="サイト情報">
-      <a href="../service.html">診断について</a><a href="../price.html">料金</a><a href="../partner.html">制作会社さまへ</a><a href="../blog/index.html">ブログ</a><a href="../faq.html">よくある質問</a><a href="../about.html">運営者情報</a><a href="../contact.html">お問い合わせ</a><a href="../tokushoho.html">特定商取引法に基づく表記</a><a href="../terms.html">利用規約</a><a href="../privacy.html">プライバシーポリシー</a>
+      <a href="../service.html">診断について</a><a href="../price.html">料金</a><a href="../php-update.html">PHPの切り替え</a><a href="../recovery.html">改ざんの復旧</a><a href="../partner.html">制作会社さまへ</a><a href="../blog/index.html">ブログ</a><a href="../faq.html">よくある質問</a><a href="../about.html">運営者情報</a><a href="../contact.html">お問い合わせ</a><a href="../tokushoho.html">特定商取引法に基づく表記</a><a href="../terms.html">利用規約</a><a href="../privacy.html">プライバシーポリシー</a>
     </nav>
   </div>
 </footer>
-<script src="../assets/site.js?v=20261204a"></script>
+<script src="../assets/site.js?v=20261224a"></script>
 </body>
 </html>

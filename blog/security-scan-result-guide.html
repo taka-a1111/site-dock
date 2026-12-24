@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-<!-- BUILD_TAG: 20261204a -->
+<!-- BUILD_TAG: 20261224a -->
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>セキュリティ診断の結果の見方｜A〜E判定の意味と、先に直す順番｜スキゼロ</title>
@@ -25,7 +25,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Zen+Kaku+Gothic+New:wght@700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/style.css?v=20261204a">
+<link rel="stylesheet" href="../assets/style.css?v=20261224a">
 <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "セキュリティ診断の結果の見方｜A〜E判定の意味と、先に直す順番", "description": "セキュリティ診断の結果の見方を、スキゼロの無料簡易診断のA〜E判定を例に解説します。総合判定の決まり方や8項目の判定の目安、「−」の意味、先に直す順番と次の一手までを紹介します。", "image": "https://sukizero.com/blog/img/eyecatch-056-v3.webp", "datePublished": "2026-12-27", "dateModified": "2026-12-27", "author": {"@type": "Organization", "name": "スキゼロ（インフォサクセス）", "url": "https://sukizero.com/about.html"}, "publisher": {"@type": "Organization", "@id": "https://sukizero.com/#org", "name": "スキゼロ", "url": "https://sukizero.com/", "logo": {"@type": "ImageObject", "url": "https://sukizero.com/assets/logo.svg"}}, "mainEntityOfPage": "https://sukizero.com/blog/security-scan-result-guide.html", "inLanguage": "ja", "articleSection": "診断・チェック", "isPartOf": {"@id": "https://sukizero.com/#website"}}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "判定がAばかりなら、サイトは安全だと言えますか？", "acceptedAnswer": {"@type": "Answer", "text": "外から見える範囲には問題が見つからなかった、という意味です。スキゼロのよくある質問でも、同じように答えています。管理画面の中の設定や、サーバーの中のファイルは見ていません。外から版が読めないプラグインの弱点も、判定には入らないのです。プラグインの弱点は、毎月のように新しく公表されています。Aが並んだあとも、中の点検と、時期を空けた診断を続けてください。"}}, {"@type": "Question", "name": "悪い判定が出たら、必ず有料の対策が必要ですか？", "acceptedAnswer": {"@type": "Answer", "text": "有料の対策が要るとは限りません。結果票には、自分で直せるものの手順も書かれています。たとえば、プラグインの更新や説明ファイルの削除は、社内で進められる場合もあるでしょう。社内で手が回らないときや、直し方が分からないときだけ相談すれば足ります。まずは結果票の無料説明で、どれを自社で直せるかを聞くこともできるでしょう。判定を見てから、必要なものだけを選んでください。"}}, {"@type": "Question", "name": "結果票を、制作会社にそのまま渡してもいいですか？", "acceptedAnswer": {"@type": "Answer", "text": "渡して大丈夫です。結果票は、制作会社にそのまま転送できる書式で作られています。項目ごとの結果と直し方の手順が載っているので、説明の手間も減るでしょう。対策を制作会社に頼むか、スキゼロに頼むかは選べます。保守の契約がある場合は、どこまでが契約の範囲かもあわせて確かめてください。範囲の外の作業は、先に見積もりを出してもらうと安心です。"}}, {"@type": "Question", "name": "直したあと、判定が上がったかはどう確かめますか？", "acceptedAnswer": {"@type": "Answer", "text": "同じURLで、もう一度無料簡易診断を受けてください。数十秒で、8項目の判定と総合判定が画面に出ます。結果票の受付は、同じメールアドレスから1日3回まで、同じドメインは1日5回までです。詳細診断を受けた場合は、対策後の再診断が1回無料で付いています。直したところを点検して、判定が上がったことを確かめる仕組みです。直した日と判定を、記録に残しておきましょう。"}}, {"@type": "Question", "name": "画面の判定だけでは、どのプラグインが古いのか分かりませんか？", "acceptedAnswer": {"@type": "Answer", "text": "画面に出るのは、判定と短い値までです。古いプラグインの名前は、メールで届く結果票に載せる仕組みになっています。結果票は、受付のメールアドレスあてに送る形です。メールアドレスのドメインがサイトと違う場合は、先に持ち主を確かめます。サイトと同じドメインのメールで受け取るか、確認用のタグをサイトに置く手順です。他人のサイトの詳しい結果は、送らない決まりになっています。"}}]}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "トップ", "item": "https://sukizero.com/"}, {"@type": "ListItem", "position": 2, "name": "ブログ", "item": "https://sukizero.com/blog/index.html"}, {"@type": "ListItem", "position": 3, "name": "セキュリティ診断の結果の見方｜A〜E判定の意味と、先に直す順番"}]}]</script>
 </head>
 <body>
@@ -180,10 +180,10 @@
   <div class="wrap">
     <a href="../" class="logo"><img class="logo-img" src="../assets/logo.svg?v=20261102a" alt="スキゼロ" width="322" height="100"></a>
     <nav class="foot-links" aria-label="サイト情報">
-      <a href="../service.html">診断について</a><a href="../price.html">料金</a><a href="../partner.html">制作会社さまへ</a><a href="../blog/index.html">ブログ</a><a href="../faq.html">よくある質問</a><a href="../about.html">運営者情報</a><a href="../contact.html">お問い合わせ</a><a href="../tokushoho.html">特定商取引法に基づく表記</a><a href="../terms.html">利用規約</a><a href="../privacy.html">プライバシーポリシー</a>
+      <a href="../service.html">診断について</a><a href="../price.html">料金</a><a href="../php-update.html">PHPの切り替え</a><a href="../recovery.html">改ざんの復旧</a><a href="../partner.html">制作会社さまへ</a><a href="../blog/index.html">ブログ</a><a href="../faq.html">よくある質問</a><a href="../about.html">運営者情報</a><a href="../contact.html">お問い合わせ</a><a href="../tokushoho.html">特定商取引法に基づく表記</a><a href="../terms.html">利用規約</a><a href="../privacy.html">プライバシーポリシー</a>
     </nav>
   </div>
 </footer>
-<script src="../assets/site.js?v=20261204a"></script>
+<script src="../assets/site.js?v=20261224a"></script>
 </body>
 </html>

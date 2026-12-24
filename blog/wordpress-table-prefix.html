@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-<!-- BUILD_TAG: 20261204a -->
+<!-- BUILD_TAG: 20261224a -->
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>WordPressのテーブル接頭辞は変えるべき？｜防げることと限界、後から変えるときの注意｜スキゼロ</title>
@@ -25,7 +25,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Zen+Kaku+Gothic+New:wght@700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/style.css?v=20261204a">
+<link rel="stylesheet" href="../assets/style.css?v=20261224a">
 <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "WordPressのテーブル接頭辞は変えるべき？｜防げることと限界、後から変えるときの注意", "description": "WordPressのテーブル接頭辞を変えると何が防げて何が防げないかを、公式の説明をもとに解説します。運用中のサイトで後から変えるときの注意と、接頭辞より先にやりたい守りも紹介します。", "image": "https://sukizero.com/blog/img/eyecatch-059-v3.webp", "datePublished": "2026-12-30", "dateModified": "2026-12-30", "author": {"@type": "Organization", "name": "スキゼロ（インフォサクセス）", "url": "https://sukizero.com/about.html"}, "publisher": {"@type": "Organization", "@id": "https://sukizero.com/#org", "name": "スキゼロ", "url": "https://sukizero.com/", "logo": {"@type": "ImageObject", "url": "https://sukizero.com/assets/logo.svg"}}, "mainEntityOfPage": "https://sukizero.com/blog/wordpress-table-prefix.html", "inLanguage": "ja", "articleSection": "設定・バックアップ", "isPartOf": {"@id": "https://sukizero.com/#website"}}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "接頭辞には、どんな文字を使えますか？", "acceptedAnswer": {"@type": "Answer", "text": "半角の英数字とアンダースコアだけです。wp-config.phpの見本にも、そのように書かれています。インストールの画面では、空のままや、ほかの文字を含む値はエラーになる作りでした。開発者向けの説明の例は「r235_」で、最後をアンダースコアにしています。表の名前との区切りが分かりやすくなるので、同じ形にそろえるとよいでしょう。"}}, {"@type": "Question", "name": "これから新しくサイトを作るなら、接頭辞は変えておくべきですか？", "acceptedAnswer": {"@type": "Answer", "text": "インストールの画面で変えるだけなので、手間はほとんどかかりません。公式の手引きが挙げるとおり、一部の自動の攻撃を外せる利点はあります。一方で、ロリポップのマニュアルのように、wp_のままでかまわないとする案内もあるのです。変えるなら、決めた値を記録に残し、引き継ぎの資料にも書いてください。どちらを選んでも、更新やパスワードの守りのほうが先になります。"}}, {"@type": "Question", "name": "接頭辞がwp_のままだと、スキゼロの無料簡易診断の判定は下がりますか？", "acceptedAnswer": {"@type": "Answer", "text": "下がりません。無料簡易診断が見るのは、外から見える範囲の8項目だけです。データベースやwp-config.phpの中は見ないので、接頭辞は判定に入りません。WordPress本体やプラグインの古さなど、外から分かる守りの抜けを確かめるのに使ってください。中の設定まで詳しく相談したいときは、詳細診断（29,800円・税込）も選べます。"}}, {"@type": "Question", "name": "接頭辞を変えたら、管理画面に入れなくなりました。どうすればよいですか？", "acceptedAnswer": {"@type": "Answer", "text": "まず、変える前に取ったバックアップに戻すのが近道です。wp-config.phpの値だけを変えたなら、元の値に戻せば表の名前とそろいます。表の名前も変えた場合は、中の権限の名前がそろっていない疑いがあるでしょう。開発の記録にも、変えたあと権限がないような状態になった報告がありました。自分で直せないときは、作業の内容を伝えて制作会社かサーバー会社に相談してください。"}}, {"@type": "Question", "name": "制作会社から、接頭辞を変えましょうと提案されました。受けるべきですか？", "acceptedAnswer": {"@type": "Answer", "text": "まず、何を守るための作業か、費用と作業の時間を聞いてみましょう。運用中のサイトでは、表の名前と中の名前をそろえて変える手間があります。バックアップと試しの環境を用意してくれるかも、確かめたい点です。そのうえで、更新や使わないプラグインの整理が済んでいるかを見てください。先に済ませる守りが残っているなら、そちらを優先するよう相談するのが無難でしょう。"}}]}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "トップ", "item": "https://sukizero.com/"}, {"@type": "ListItem", "position": 2, "name": "ブログ", "item": "https://sukizero.com/blog/index.html"}, {"@type": "ListItem", "position": 3, "name": "WordPressのテーブル接頭辞は変えるべき？｜防げることと限界、後から変えるときの注意"}]}]</script>
 </head>
 <body>
@@ -214,10 +214,10 @@
   <div class="wrap">
     <a href="../" class="logo"><img class="logo-img" src="../assets/logo.svg?v=20261102a" alt="スキゼロ" width="322" height="100"></a>
     <nav class="foot-links" aria-label="サイト情報">
-      <a href="../service.html">診断について</a><a href="../price.html">料金</a><a href="../partner.html">制作会社さまへ</a><a href="../blog/index.html">ブログ</a><a href="../faq.html">よくある質問</a><a href="../about.html">運営者情報</a><a href="../contact.html">お問い合わせ</a><a href="../tokushoho.html">特定商取引法に基づく表記</a><a href="../terms.html">利用規約</a><a href="../privacy.html">プライバシーポリシー</a>
+      <a href="../service.html">診断について</a><a href="../price.html">料金</a><a href="../php-update.html">PHPの切り替え</a><a href="../recovery.html">改ざんの復旧</a><a href="../partner.html">制作会社さまへ</a><a href="../blog/index.html">ブログ</a><a href="../faq.html">よくある質問</a><a href="../about.html">運営者情報</a><a href="../contact.html">お問い合わせ</a><a href="../tokushoho.html">特定商取引法に基づく表記</a><a href="../terms.html">利用規約</a><a href="../privacy.html">プライバシーポリシー</a>
     </nav>
   </div>
 </footer>
-<script src="../assets/site.js?v=20261204a"></script>
+<script src="../assets/site.js?v=20261224a"></script>
 </body>
 </html>

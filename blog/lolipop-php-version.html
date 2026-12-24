@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-<!-- BUILD_TAG: 20261204a -->
+<!-- BUILD_TAG: 20261224a -->
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>ロリポップでPHPのバージョンを変更する手順｜8.3以上への上げ方と戻せないときの注意｜スキゼロ</title>
@@ -25,7 +25,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Zen+Kaku+Gothic+New:wght@700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/style.css?v=20261204a">
+<link rel="stylesheet" href="../assets/style.css?v=20261224a">
 <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "ロリポップでPHPのバージョンを変更する手順｜8.3以上への上げ方と戻せないときの注意", "description": "ロリポップでPHPのバージョンを変更する手順を、準備からPHP設定での切り替え、変更後の確認、うまくいかないときの戻し方まで順に解説します。古い版は自動では切り替わらないので、今の版を確かめてください。", "image": "https://sukizero.com/blog/img/eyecatch-025-v3.webp", "datePublished": "2026-11-26", "dateModified": "2026-11-26", "author": {"@type": "Organization", "name": "スキゼロ（インフォサクセス）", "url": "https://sukizero.com/about.html"}, "publisher": {"@type": "Organization", "@id": "https://sukizero.com/#org", "name": "スキゼロ", "url": "https://sukizero.com/", "logo": {"@type": "ImageObject", "url": "https://sukizero.com/assets/logo.svg"}}, "mainEntityOfPage": "https://sukizero.com/blog/lolipop-php-version.html", "inLanguage": "ja", "articleSection": "PHP・サーバー", "isPartOf": {"@id": "https://sukizero.com/#website"}}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "PHPのバージョンを変えると、サイトは止まりますか？", "acceptedAnswer": {"@type": "Answer", "text": "切り替えはユーザー専用ページで「変更」を押すだけで、サイトを止める操作はいりません。ただし、テーマやプラグインが新しい版に対応していないと、表示が崩れることがあります。反映までに5分から10分ほどかかるので、その間はサイトの様子を見守ってください。崩れたら元の版に戻せば、多くの場合は表示が戻ります。"}}, {"@type": "Question", "name": "どのPHPのバージョンを選べばいいですか？", "acceptedAnswer": {"@type": "Answer", "text": "WordPressの公式サイトもロリポップも、PHP 8.3以上を勧めています。ロリポップで2026年11月時点に選べるのは、8.3、8.4、8.5の3つです。8.2は2026年12月31日で弱点の修正が終わるので、今なら8.3か8.4が目安になります。テーマやプラグインの配布ページで、選ぶ版に対応しているかも先に確かめておきましょう。"}}, {"@type": "Question", "name": "エコノミープランでもPHPのバージョンは変えられますか？", "acceptedAnswer": {"@type": "Answer", "text": "エコノミープランでも、PHP設定から版を変えられます。動かし方はCGI版で、8.3、8.4、8.5から選ぶ形です。ハイスピードとエンタープライズはLiteSpeed版で、手順は同じPHP設定から行います。プランによって動かし方が違うので、php.iniを使っている場合は設定の効き方も確かめてください。"}}, {"@type": "Question", "name": "WordPress以外のサイトでも、同じ手順で変えられますか？", "acceptedAnswer": {"@type": "Answer", "text": "PHP設定は、WordPressを使っているかどうかに関係なく使えます。ただし、独自に作られたサイトは、古い書き方のプログラムが新しい版で動かない場合も考えられるでしょう。ロリポップのマニュアルも、版を変えたあとにプログラムの修正が要る場合があると案内しています。作った会社に、対応する版を確かめてから切り替えましょう。"}}, {"@type": "Question", "name": "自分で切り替えるのが不安なときはどうすればいいですか？", "acceptedAnswer": {"@type": "Answer", "text": "制作会社や保守を頼んでいる会社に、今の版と使っているプラグインを伝えて相談するのが確実です。今の状態が分からなければ、スキゼロの無料簡易診断で、PHPの版などを外から確かめられます。切り替えの作業そのものを頼みたいときは、対策作業として見積もりを出しますのでご相談ください。控えの取得から表示の確認、不具合のときの戻しまでを含めて引き受けています。"}}]}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "トップ", "item": "https://sukizero.com/"}, {"@type": "ListItem", "position": 2, "name": "ブログ", "item": "https://sukizero.com/blog/index.html"}, {"@type": "ListItem", "position": 3, "name": "ロリポップでPHPのバージョンを変更する手順｜8.3以上への上げ方と戻せないときの注意"}]}]</script>
 </head>
 <body>
@@ -146,7 +146,7 @@
 <p>元の版に戻しても直らないときは、ロリポップのサポートに相談する方法があります。公式マニュアルによると、伝える内容はサイトのURL、エラーの内容、PHPを変えた日時です。</p>
 <p>データベースのパスワードを再設定したなら、<span class="mark-yellow">その日時も一緒に書き添えましょう</span>。何をいつ変えたかが分かると、原因を探す時間が短くなります。</p><p>作業のたびに、変えた内容と時刻を手元に残しておくと役に立つはずです。エラーの画面は、写しを撮っておくと説明が楽になります。</p>
 
-<div class="art-cta"><strong>あなたのサイトのPHPは何版ですか</strong><p>URLを入れるだけで、PHPやWordPressの版、ログイン名など8項目を無料で判定します。登録はいりません。</p><a class="btn btn-cta" href="../#top">無料で診断する</a></div>
+<div class="art-cta"><strong>切り替えが不安なときは、代わりに行います</strong><p>バックアップから切り替え、表示の確認まで14,800円〜（税込）。見積もりは無料で、お支払いは作業のあとです。</p><p class="acts"><a class="btn btn-cta" href="../contact.html?plan=php">切り替えの見積もりを頼む</a><a class="btn btn-line" href="../php-update.html">内容と料金を見る</a></p><p class="sub">今の版が分からない方は、<a href="../#top">無料の簡易診断</a>で確かめられます。</p></div>
 
 <h2 id="s6">ロリポップのPHPバージョン変更に関するよくある質問</h2>
 
@@ -175,8 +175,8 @@
 </div></section>
 <section class="cta-band">
   <div class="wrap">
-    <div><h2>まずは、今の状態を知るところから。</h2><p>URLを入れるだけで、数十秒で判定が出ます。登録はいりません。</p></div>
-    <a href="../#top" class="btn btn-cta">無料で診断する</a>
+    <div><h2>URLを送るだけで、見積もりが届きます。</h2><p>PHPの版が分からなくても、ご相談いただけます。</p></div>
+    <a href="../contact.html?plan=php" class="btn btn-cta">切り替えの見積もりを頼む</a>
   </div>
 </section>
 </main>
@@ -184,10 +184,10 @@
   <div class="wrap">
     <a href="../" class="logo"><img class="logo-img" src="../assets/logo.svg?v=20261102a" alt="スキゼロ" width="322" height="100"></a>
     <nav class="foot-links" aria-label="サイト情報">
-      <a href="../service.html">診断について</a><a href="../price.html">料金</a><a href="../partner.html">制作会社さまへ</a><a href="../blog/index.html">ブログ</a><a href="../faq.html">よくある質問</a><a href="../about.html">運営者情報</a><a href="../contact.html">お問い合わせ</a><a href="../tokushoho.html">特定商取引法に基づく表記</a><a href="../terms.html">利用規約</a><a href="../privacy.html">プライバシーポリシー</a>
+      <a href="../service.html">診断について</a><a href="../price.html">料金</a><a href="../php-update.html">PHPの切り替え</a><a href="../recovery.html">改ざんの復旧</a><a href="../partner.html">制作会社さまへ</a><a href="../blog/index.html">ブログ</a><a href="../faq.html">よくある質問</a><a href="../about.html">運営者情報</a><a href="../contact.html">お問い合わせ</a><a href="../tokushoho.html">特定商取引法に基づく表記</a><a href="../terms.html">利用規約</a><a href="../privacy.html">プライバシーポリシー</a>
     </nav>
   </div>
 </footer>
-<script src="../assets/site.js?v=20261204a"></script>
+<script src="../assets/site.js?v=20261224a"></script>
 </body>
 </html>

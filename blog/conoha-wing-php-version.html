@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-<!-- BUILD_TAG: 20261204a -->
+<!-- BUILD_TAG: 20261224a -->
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>ConoHa WINGでPHPのバージョンを変更する方法｜事前の準備と戻し方｜スキゼロ</title>
@@ -25,7 +25,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Zen+Kaku+Gothic+New:wght@700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/style.css?v=20261204a">
+<link rel="stylesheet" href="../assets/style.css?v=20261224a">
 <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "ConoHa WINGでPHPのバージョンを変更する方法｜事前の準備と戻し方", "description": "ConoHa WINGでPHPのバージョンを変更する方法を、事前の準備から切り替えの手順、変更後の確認、うまくいかないときの戻し方まで順に解説します。8.2のサポートが年末で終わる前に確かめてください。", "image": "https://sukizero.com/blog/img/eyecatch-010-v3.webp", "datePublished": "2026-10-31", "dateModified": "2026-10-31", "author": {"@type": "Organization", "name": "スキゼロ（インフォサクセス）", "url": "https://sukizero.com/about.html"}, "publisher": {"@type": "Organization", "@id": "https://sukizero.com/#org", "name": "スキゼロ", "url": "https://sukizero.com/", "logo": {"@type": "ImageObject", "url": "https://sukizero.com/assets/logo.svg"}}, "mainEntityOfPage": "https://sukizero.com/blog/conoha-wing-php-version.html", "inLanguage": "ja", "articleSection": "PHP・サーバー", "isPartOf": {"@id": "https://sukizero.com/#website"}}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "PHPのバージョンを変えると、サイトは止まりますか？", "acceptedAnswer": {"@type": "Answer", "text": "切り替えは管理画面で保存するだけで、サイトを止める操作はいりません。ただし、テーマやプラグインが新しい版に対応していないと、表示が崩れることがあります。切り替えは、見る人の少ない時間帯に行うと安心です。崩れたら、すぐに前の版へ戻しましょう。前の版に戻せば、表示は元どおりになることがほとんどです。戻したあとで原因を探し、落ち着いて上げ直せば十分でしょう。"}}, {"@type": "Question", "name": "どのPHPのバージョンを選べばいいですか？", "acceptedAnswer": {"@type": "Answer", "text": "WordPressの公式サイトは、PHP 8.3以上を推奨しています。8.2は2026年12月31日で弱点の修正が終わるので、今から選ぶなら8.3以上が目安です。テーマやプラグインが対応していれば、8.4を選ぶ方法もあります。迷ったら、使っているテーマの配布元の案内を確かめてください。プラグインの配布ページで、対応している版を確かめるのも1つの方法です。"}}, {"@type": "Question", "name": "WordPress以外のサイトでも、同じ手順で変えられますか？", "acceptedAnswer": {"@type": "Answer", "text": "PHP設定の画面は、WordPressを使っているかどうかに関係なく使えます。WordPress以外ではサイトヘルスがないため、版はPHP設定の画面で確かめるのが確実です。独自に作られたサイトは、古い書き方のプログラムが動かなくなることがあります。制作した会社に、新しい版で動くかを先に確かめておきましょう。"}}, {"@type": "Question", "name": "複数のサイトがある場合、まとめて変えられますか？", "acceptedAnswer": {"@type": "Answer", "text": "サーバー共通の設定を変えると、ドメインごとに設定していないサイトにまとめて効きます。ただし、ドメインごとに版を決めているサイトには、その設定が優先される仕組みです。一度に全部のサイトを変えると、どのサイトで問題が起きたか分かりにくくなります。1つずつ切り替えて、表示を確かめながら進めるのがおすすめです。"}}, {"@type": "Question", "name": "自分で切り替えるのが不安なときはどうすればいいですか？", "acceptedAnswer": {"@type": "Answer", "text": "制作会社や保守を頼んでいる会社に、今の版と使っているプラグインを伝えて相談するのが確実です。今の状態が分からなければ、スキゼロの無料簡易診断で、PHPの版などを外から確かめられるでしょう。切り替えの作業そのものを任せたい場合は、有料の対策作業でも承っています。一人で悩まず、まずは早めに相談してください。"}}]}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "トップ", "item": "https://sukizero.com/"}, {"@type": "ListItem", "position": 2, "name": "ブログ", "item": "https://sukizero.com/blog/index.html"}, {"@type": "ListItem", "position": 3, "name": "ConoHa WINGでPHPのバージョンを変更する方法｜事前の準備と戻し方"}]}]</script>
 </head>
 <body>
@@ -140,7 +140,7 @@
 <li>参考：<a href="https://support.conoha.jp/w/recovery-web/" target="_blank" rel="noopener noreferrer nofollow">自動バックアップからの復元手順(Webデータ)｜ConoHa WINGサポート</a></li>
 </ul>
 
-<div class="art-cta"><strong>あなたのサイトのPHPは何版ですか</strong><p>URLを入れるだけで、PHPやWordPressの版、ログイン名など8項目を無料で判定します。登録はいりません。</p><a class="btn btn-cta" href="../#top">無料で診断する</a></div>
+<div class="art-cta"><strong>切り替えが不安なときは、代わりに行います</strong><p>バックアップから切り替え、表示の確認まで14,800円〜（税込）。見積もりは無料で、お支払いは作業のあとです。</p><p class="acts"><a class="btn btn-cta" href="../contact.html?plan=php">切り替えの見積もりを頼む</a><a class="btn btn-line" href="../php-update.html">内容と料金を見る</a></p><p class="sub">今の版が分からない方は、<a href="../#top">無料の簡易診断</a>で確かめられます。</p></div>
 
 <h2 id="s6">ConoHa WINGのPHPバージョンに関するよくある質問</h2>
 
@@ -170,8 +170,8 @@
 </div></section>
 <section class="cta-band">
   <div class="wrap">
-    <div><h2>まずは、今の状態を知るところから。</h2><p>URLを入れるだけで、数十秒で判定が出ます。登録はいりません。</p></div>
-    <a href="../#top" class="btn btn-cta">無料で診断する</a>
+    <div><h2>URLを送るだけで、見積もりが届きます。</h2><p>PHPの版が分からなくても、ご相談いただけます。</p></div>
+    <a href="../contact.html?plan=php" class="btn btn-cta">切り替えの見積もりを頼む</a>
   </div>
 </section>
 </main>
@@ -179,10 +179,10 @@
   <div class="wrap">
     <a href="../" class="logo"><img class="logo-img" src="../assets/logo.svg?v=20261102a" alt="スキゼロ" width="322" height="100"></a>
     <nav class="foot-links" aria-label="サイト情報">
-      <a href="../service.html">診断について</a><a href="../price.html">料金</a><a href="../partner.html">制作会社さまへ</a><a href="../blog/index.html">ブログ</a><a href="../faq.html">よくある質問</a><a href="../about.html">運営者情報</a><a href="../contact.html">お問い合わせ</a><a href="../tokushoho.html">特定商取引法に基づく表記</a><a href="../terms.html">利用規約</a><a href="../privacy.html">プライバシーポリシー</a>
+      <a href="../service.html">診断について</a><a href="../price.html">料金</a><a href="../php-update.html">PHPの切り替え</a><a href="../recovery.html">改ざんの復旧</a><a href="../partner.html">制作会社さまへ</a><a href="../blog/index.html">ブログ</a><a href="../faq.html">よくある質問</a><a href="../about.html">運営者情報</a><a href="../contact.html">お問い合わせ</a><a href="../tokushoho.html">特定商取引法に基づく表記</a><a href="../terms.html">利用規約</a><a href="../privacy.html">プライバシーポリシー</a>
     </nav>
   </div>
 </footer>
-<script src="../assets/site.js?v=20261204a"></script>
+<script src="../assets/site.js?v=20261224a"></script>
 </body>
 </html>

@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-<!-- BUILD_TAG: 20261204a -->
+<!-- BUILD_TAG: 20261224a -->
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>PHP 8.1から8.3へ上げる前に確認すること｜止まりやすい変化と事前チェックの手順｜スキゼロ</title>
@@ -25,7 +25,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Zen+Kaku+Gothic+New:wght@700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/style.css?v=20261204a">
+<link rel="stylesheet" href="../assets/style.css?v=20261224a">
 <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "PHP 8.1から8.3へ上げる前に確認すること｜止まりやすい変化と事前チェックの手順", "description": "PHP 8.1から8.3へ上げる前に確認することを、サポートの期限、止まりやすい書き方の変化、事前の4つの確認、切り替えの手順の順に解説します。エラーが出たときの戻し方も紹介するので、作業の前に読んでおいてください。", "image": "https://sukizero.com/blog/img/eyecatch-022-v3.webp", "datePublished": "2026-11-23", "dateModified": "2026-11-23", "author": {"@type": "Organization", "name": "スキゼロ（インフォサクセス）", "url": "https://sukizero.com/about.html"}, "publisher": {"@type": "Organization", "@id": "https://sukizero.com/#org", "name": "スキゼロ", "url": "https://sukizero.com/", "logo": {"@type": "ImageObject", "url": "https://sukizero.com/assets/logo.svg"}}, "mainEntityOfPage": "https://sukizero.com/blog/php-81-to-83.html", "inLanguage": "ja", "articleSection": "PHP・サーバー", "isPartOf": {"@id": "https://sukizero.com/#website"}}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "PHP 8.1のままだと、すぐにサイトが見られなくなりますか？", "acceptedAnswer": {"@type": "Answer", "text": "すぐに見られなくなるわけではありません。サポートが終わっても、PHPはそのまま動き続けます。ただ、新しく見つかった弱点が直らないため、狙われやすい状態が続くのです。サーバー会社が古い版の提供を止めると、自動で切り替わることもあります。思わぬ時期に表示が崩れないよう、自分で計画を立てて上げておきましょう。"}}, {"@type": "Question", "name": "8.2を挟まずに、8.1から8.3へ直接上げても大丈夫ですか？", "acceptedAnswer": {"@type": "Answer", "text": "多くの場合、直接上げて問題ありません。8.2で入った変化は、8.3にもそのまま含まれています。間に8.2を挟んでも、確かめる中身はほとんど変わらないのです。ただし、古いプラグインが多いサイトでは、警告がまとめて出ることがあります。試し用の場所があるなら、先にそこで8.3を試しておくと安心して進められるでしょう。"}}, {"@type": "Question", "name": "「Deprecated」という文字が画面に出ました。壊れたのですか？", "acceptedAnswer": {"@type": "Answer", "text": "Deprecatedは、推奨されない書き方を使っているという警告です。多くの場合、その機能はそのまま動いています。ただ、画面に警告の文が出ると見た目が崩れるため、そのままにはできません。警告に出る名前から原因のプラグインを探し、更新か入れ替えを考えてください。急ぐときは、いったん前の版に戻してから落ち着いて探しましょう。"}}, {"@type": "Question", "name": "サーバー会社によって、切り替えの手順は違いますか？", "acceptedAnswer": {"@type": "Answer", "text": "切り替える画面の場所や名前は、サーバー会社ごとに違います。ただ、事前に確かめることと、エラーが出たときの戻し方の考え方は同じです。エックスサーバーは、エックスサーバーでPHPのバージョンを上げる手順と事前チェックにまとめました。ConoHa WINGやさくらのレンタルサーバでも、同じ流れで進められます。"}}, {"@type": "Question", "name": "制作会社に頼むときは、何を伝えればいいですか？", "acceptedAnswer": {"@type": "Answer", "text": "今の版が8.1で、8.3へ上げたいことをまず伝えます。あわせて、確かめてほしいページの一覧と、作業してよい日時を伝えましょう。エラーが出たときに前の版へ戻してよいかも、先に決めておくと話が早くなります。見積もりを頼むときは、プラグインの入れ替えが要る場合の扱いも聞いておいてください。作業のあとに、どのページを確かめたかの報告をもらうと安心です。"}}]}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "トップ", "item": "https://sukizero.com/"}, {"@type": "ListItem", "position": 2, "name": "ブログ", "item": "https://sukizero.com/blog/index.html"}, {"@type": "ListItem", "position": 3, "name": "PHP 8.1から8.3へ上げる前に確認すること｜止まりやすい変化と事前チェックの手順"}]}]</script>
 </head>
 <body>
@@ -157,7 +157,7 @@
 <p>よくある原因は、新しいPHPに対応していない古いテーマやプラグインです。運営者の自社サイトでも、PHPを8.3に上げたら管理画面にエラーが出ました。</p><p>原因は、何年も更新していなかったプラグインです。</p>
 <p>新しい版のプラグインに入れ替えたところ、エラーは出なくなりました。<span class="mark-yellow">プラグインを1つずつ止めて表示を見る</span>と、原因を絞り込めます。</p><p>原因が分かったら、更新するか、同じ機能の別のプラグインに置き換えましょう。直せたら、もう一度8.3に切り替えて同じ手順で確かめてください。</p>
 
-<div class="art-cta"><strong>あなたのサイトのPHPは外から見えていませんか</strong><p>URLを入れるだけで、PHPやWordPressの版など8項目を無料で判定します。登録はいりません。</p><a class="btn btn-cta" href="../#top">無料で診断する</a></div>
+<div class="art-cta"><strong>切り替えが不安なときは、代わりに行います</strong><p>バックアップから切り替え、表示の確認まで14,800円〜（税込）。見積もりは無料で、お支払いは作業のあとです。</p><p class="acts"><a class="btn btn-cta" href="../contact.html?plan=php">切り替えの見積もりを頼む</a><a class="btn btn-line" href="../php-update.html">内容と料金を見る</a></p><p class="sub">今の版が分からない方は、<a href="../#top">無料の簡易診断</a>で確かめられます。</p></div>
 
 <h2 id="s6">PHP 8.3への移行に関するよくある質問</h2>
 
@@ -186,8 +186,8 @@
 </div></section>
 <section class="cta-band">
   <div class="wrap">
-    <div><h2>まずは、今の状態を知るところから。</h2><p>URLを入れるだけで、数十秒で判定が出ます。登録はいりません。</p></div>
-    <a href="../#top" class="btn btn-cta">無料で診断する</a>
+    <div><h2>URLを送るだけで、見積もりが届きます。</h2><p>PHPの版が分からなくても、ご相談いただけます。</p></div>
+    <a href="../contact.html?plan=php" class="btn btn-cta">切り替えの見積もりを頼む</a>
   </div>
 </section>
 </main>
@@ -195,10 +195,10 @@
   <div class="wrap">
     <a href="../" class="logo"><img class="logo-img" src="../assets/logo.svg?v=20261102a" alt="スキゼロ" width="322" height="100"></a>
     <nav class="foot-links" aria-label="サイト情報">
-      <a href="../service.html">診断について</a><a href="../price.html">料金</a><a href="../partner.html">制作会社さまへ</a><a href="../blog/index.html">ブログ</a><a href="../faq.html">よくある質問</a><a href="../about.html">運営者情報</a><a href="../contact.html">お問い合わせ</a><a href="../tokushoho.html">特定商取引法に基づく表記</a><a href="../terms.html">利用規約</a><a href="../privacy.html">プライバシーポリシー</a>
+      <a href="../service.html">診断について</a><a href="../price.html">料金</a><a href="../php-update.html">PHPの切り替え</a><a href="../recovery.html">改ざんの復旧</a><a href="../partner.html">制作会社さまへ</a><a href="../blog/index.html">ブログ</a><a href="../faq.html">よくある質問</a><a href="../about.html">運営者情報</a><a href="../contact.html">お問い合わせ</a><a href="../tokushoho.html">特定商取引法に基づく表記</a><a href="../terms.html">利用規約</a><a href="../privacy.html">プライバシーポリシー</a>
     </nav>
   </div>
 </footer>
-<script src="../assets/site.js?v=20261204a"></script>
+<script src="../assets/site.js?v=20261224a"></script>
 </body>
 </html>
