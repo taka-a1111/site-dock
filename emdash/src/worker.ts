@@ -15,6 +15,8 @@ export default {
 	async fetch(request: Request, env: Env, ctx: ExecutionContext) {
 		const url = new URL(request.url);
 		if (MOVED.has(url.hostname)) return Response.redirect(`https://sukizero.com${url.pathname}${url.search}`, 308);
+		// http で開かれたら https へ送る（手元の localhost は除く）
+		if (url.protocol === "http:" && url.hostname === "sukizero.com") return Response.redirect(`https://sukizero.com${url.pathname}${url.search}`, 308);
 		if (url.pathname.startsWith("/_emdash") && !ADMIN_HOSTS.has(url.hostname)) {
 			return new Response("Not Found", { status: 404, headers: { "content-type": "text/plain; charset=utf-8", "x-robots-tag": "noindex" } });
 		}
