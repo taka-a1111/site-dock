@@ -255,6 +255,8 @@ async function runScan(host, opts = {}) {
     if (plain.error || !plain.status) return { error: 'unreachable' };
     home = plain; https = home.url.startsWith('https://');
   }
+  // エラーのページ（403・404・5xx）を、そのサイトの状態として判定しない
+  if (home.status >= 400) return { error: 'status', status: home.status };
   const finalUrl = new URL(home.url);
   const origin = finalUrl.origin;
   const finalHost = finalUrl.hostname;

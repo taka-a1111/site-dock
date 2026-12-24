@@ -6,7 +6,8 @@
 	"workers_dev": false,
 	"preview_urls": false,
 	"compatibility_date": "2026-02-24",
-	"compatibility_flags": ["nodejs_compat"],
+	// global_fetch_strictly_public：自分のドメイン（sukizero.com）を診断したとき、内側のエラー（522）ではなく公開のページを読む
+	"compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
 	"d1_databases": [
 		{
 			"binding": "DB",
