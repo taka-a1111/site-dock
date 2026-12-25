@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<!-- BUILD_TAG: 20261224a -->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>スキゼロの無料診断でわかること・わからないこと｜外から読む8項目と、読めない場所の補い方｜スキゼロ</title>
+<meta name="description" content="スキゼロの無料診断でわかること・わからないことを、診断の仕組みから解説します。外から読む8項目の読み取り先や「−」が出る場面、管理画面とサーバーの中を補う方法まで紹介します。">
+<link rel="canonical" href="https://sukizero.com/blog/free-scan-scope.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="スキゼロの無料診断でわかること・わからないこと｜外から読む8項目と、読めない場所の補い方">
+<meta property="og:description" content="スキゼロの無料診断でわかること・わからないことを、診断の仕組みから解説します。外から読む8項目の読み取り先や「−」が出る場面、管理画面とサーバーの中を補う方法まで紹介します。">
+<meta property="og:url" content="https://sukizero.com/blog/free-scan-scope.html">
+<meta property="og:image" content="https://sukizero.com/blog/img/eyecatch-100-v3.webp">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:site_name" content="スキゼロ">
+<meta property="og:locale" content="ja_JP">
+<meta property="article:published_time" content="2027-01-01">
+<meta property="article:section" content="診断・チェック">
+<meta name="robots" content="max-image-preview:large, max-snippet:-1">
+<link rel="alternate" type="application/rss+xml" title="スキゼロ ブログ" href="https://sukizero.com/feed.xml">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/favicon.svg?v=20261102a" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Zen+Kaku+Gothic+New:wght@700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css?v=20261224a">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "スキゼロの無料診断でわかること・わからないこと｜外から読む8項目と、読めない場所の補い方", "description": "スキゼロの無料診断でわかること・わからないことを、診断の仕組みから解説します。外から読む8項目の読み取り先や「−」が出る場面、管理画面とサーバーの中を補う方法まで紹介します。", "image": "https://sukizero.com/blog/img/eyecatch-100-v3.webp", "datePublished": "2027-01-01", "dateModified": "2027-01-01", "author": {"@type": "Organization", "name": "スキゼロ（インフォサクセス）", "url": "https://sukizero.com/about.html"}, "publisher": {"@type": "Organization", "@id": "https://sukizero.com/#org", "name": "スキゼロ", "url": "https://sukizero.com/", "logo": {"@type": "ImageObject", "url": "https://sukizero.com/assets/logo.svg"}}, "mainEntityOfPage": "https://sukizero.com/blog/free-scan-scope.html", "inLanguage": "ja", "articleSection": "診断・チェック", "isPartOf": {"@id": "https://sukizero.com/#website"}}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "直したあと、すぐに診断し直しても結果は変わりますか？", "acceptedAnswer": {"@type": "Answer", "text": "同じドメインの結果は、10分ほど前の判定がそのまま表示される場合があります。設定を直したら、少し時間をおいてから入れ直してください。サーバーの設定やDNSの変更は、反映までに時間がかかることもあるのです。DNSの記録は、数時間たってから切り替わる場合もあります。翌日にもう一度診断すれば、直した結果を落ち着いて確かめられるはずです。"}}, {"@type": "Question", "name": "版を隠す設定にすると、判定が悪くなりますか？", "acceptedAnswer": {"@type": "Answer", "text": "いいえ、版が外から読めない項目は「−」と表示され、悪い判定にはなりません。版を隠すこと自体は、攻撃の手がかりを減らすよい対策です。ただし、隠れた版が古いままなら弱点は残るため、管理画面で版を確かめておく必要があります。PHPの版は、サーバー会社の管理画面で確かめられることが多いでしょう。古い版のままなら、更新の計画を立てておきましょう。"}}, {"@type": "Question", "name": "トップページ以外のURLを入れると、そのページを診断しますか？", "acceptedAnswer": {"@type": "Answer", "text": "いいえ、入力したURLからドメインだけを取り出し、そのドメインのトップページから読み始めます。下の階層のページやブログの記事を指定して、個別に診断する仕組みにはなっていません。サブドメインで別のサイトを動かしている場合は、そのサブドメインを入れれば別に診断できます。会社のサイトと採用サイトのように分かれているときは、1つずつ入れて確かめてください。"}}, {"@type": "Question", "name": "海外からの接続を止めているサイトでも診断できますか？", "acceptedAnswer": {"@type": "Answer", "text": "海外からの接続や自動の読み取りを止めているサイトでは、エラーが返って判定できないことがあります。その場合は、判定できなかったことと理由を画面に表示する決まりです。エラーのページを、そのサイトの状態として判定することはありません。サーバー会社の国外からのアクセス制限を使っていると、一部の項目だけ読めない場合もあります。"}}, {"@type": "Question", "name": "社内だけで使うサイトや、ログインが必要なページも診断できますか？", "acceptedAnswer": {"@type": "Answer", "text": "いいえ、無料診断はインターネットに公開されたサイトだけが対象です。社内向けの住所（プライベートなIPアドレス）を指すドメインは、診断を受け付けない作りにしています。ログインしないと見られないページは、外から読めないため判定の対象に入りません。会員向けの部分を確かめたいときは、ログイン情報を預かる詳細診断で扱います。"}}]}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "トップ", "item": "https://sukizero.com/"}, {"@type": "ListItem", "position": 2, "name": "ブログ", "item": "https://sukizero.com/blog/index.html"}, {"@type": "ListItem", "position": 3, "name": "スキゼロの無料診断でわかること・わからないこと｜外から読む8項目と、読めない場所の補い方"}]}]</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a href="../" class="logo" aria-label="スキゼロ トップへ"><img class="logo-img" src="../assets/logo.svg?v=20261102a" alt="スキゼロ" width="322" height="100"></a>
+    <nav class="gnav" id="gnav" aria-label="メインメニュー"><a href="../service.html">診断について</a><a href="../price.html">料金</a><a href="../partner.html">制作会社さまへ</a><a href="../blog/index.html" class="current" aria-current="page">ブログ</a><a href="../faq.html">よくある質問</a><a href="../#top" class="btn btn-head">無料で診断する</a></nav>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="gnav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg><span>メニュー</span></button>
+  </div>
+</header>
+<main id="main">
+    <div class="page-hero"><div class="wrap">
+    <nav class="crumbs" aria-label="現在地"><a href="../">トップ</a> / <a href="index.html">ブログ</a> / 診断・チェック</nav>
+    <h1><span class="h1-main">スキゼロの無料診断でわかること・わからないこと</span><span class="h1-sub" data-sep="｜">外から読む8項目と、読めない場所の補い方</span></h1>
+    <p><time datetime="2027-01-01">2027.01.01</time></p>
+    <figure class="eyecatch"><img src="img/eyecatch-100-v3.webp" alt="スキゼロの無料診断でわかること・わからないこと。外から読む8項目と、読めない場所の補い方" width="1200" height="630"></figure>
+  </div></div>
+<section class="sub-sec"><div class="wrap article">
+  <div class="prose">
+<p>無料の診断にURLを入れてみたものの、どこまで調べてもらえたのか分からず不安になっていませんか？</p>
+<p>スキゼロの無料簡易診断は、ホームページの8つの項目をA〜Eで判定します。ただし、<span class="mark-yellow">見ているのは外から誰でも読める情報だけ</span>です。</p>
+<p>この記事では、無料診断が何をどこから読み取り、何が読み取れないのかをまとめました。読めない部分を自分で確かめる方法と、詳細診断で補う範囲も紹介します。</p>
+<p>内容は、2026年12月25日時点のスキゼロの診断の仕組みと公開ページに合わせたものです。判定の読み方そのものは、別の記事で詳しく扱いました。</p>
+
+<h2 id="s1">無料診断でわかることは、外から誰でも読める情報だけ</h2>
+<figure class="fig"><img loading="lazy" decoding="async" src="img/free-scan-scope-fig1.webp" alt="スキゼロの無料診断でわかることとして、トップページと応答、決まった公開ファイル、ドメインの公開情報の3か所を読み、公式の最新版と期限で判定する流れを示した図" width="1200" height="800"><figcaption>無料診断は、外から読める3か所の情報を公式の情報と照らして判定します</figcaption></figure>
+<p>スキゼロの無料診断でわかることは、攻撃する側が最初に集めるのと同じ、公開された情報です。<span class="mark-red"><strong>管理画面に入ったり、サーバーの中をのぞいたりはしません</strong></span>。</p>
+<p>ふつうの閲覧と同じ読み方で、いくつかのページと記録を確かめるだけです。そのため、診断を受けてもサイトの動きには影響が出ません。</p>
+<p>読みに行く場所と照らし合わせる先、そして行わないことを、順に見ていきます。</p>
+
+<h3>読みに行くのはトップページと公開ファイル</h3>
+<p>最初に読むのは、入力したドメインのトップページです。ページの中身に加えて、サーバーが一緒に返す応答の見出し（ヘッダー）も読み取っています。</p>
+<p>WordPressのサイトだと分かったときは、開く場所がいくつか増えるのです。<span class="mark-yellow">ログイン画面や説明ファイル、利用者の一覧</span>などを、1回ずつ読みに行きます。</p>
+<p>メールの設定は、ドメインの公開情報（DNS）にある記録から読み取るしくみです。証明書は、通信を始めるときにサーバーが差し出すものを確かめます。</p>
+
+<h3>照らし合わせる先は公式の最新版と期限</h3>
+<p>読み取ったバージョンは、そのままでは古いのかどうかが分かりません。そこで、公式の情報と照らし合わせて判定に変えています。</p>
+<p>WordPress本体とプラグインの物差しは、wordpress.orgが公開している最新版です。PHPは、php.netが示すサポート期限の表と比べます。</p>
+<p>php.netの表で、PHP 8.2のセキュリティ修正の期限は2026年12月31日です。<span class="mark-yellow">期限が過ぎた版には、直されない弱点が残ります</span>。</p>
+<ul class="ref">
+<li>参考：<a href="https://www.php.net/supported-versions.php" target="_blank" rel="noopener noreferrer nofollow">PHP: Supported Versions</a></li>
+</ul>
+
+<h3>書き込みもログインの試行もしない</h3>
+<p>無料診断の読み方は、ブラウザでページを開くのとほとんど変わりません。フォームへの送信や、パスワードを試すようなアクセスは一度も行わないのです。</p>
+<p>攻撃をまねて弱点を突く調べ方は、サイトを止めるおそれがあり、持ち主の同意と準備が欠かせません。無料診断は、<span class="mark-yellow">持ち主でなくても安全に試せる範囲</span>にとどめています。</p>
+<p>無料と有料の診断の違いや、頼む先の選び方は、<a href="website-security-diagnosis.html">ホームページのセキュリティ診断とは？無料と有料の違いと選び方</a>で扱いました。</p>
+
+<h2 id="s2">無料診断でわかること8項目を、読み取る場所で分ける</h2>
+<figure class="fig"><img loading="lazy" decoding="async" src="img/free-scan-scope-fig2.webp" alt="無料診断でわかること8項目を、サーバーの応答、サイトの中身、決まった公開ファイル、ドメインの公開情報という4つの読み取り先に分けて並べた図" width="1200" height="800"><figcaption>8つの項目は、読み取る場所で4つのまとまりに分かれます</figcaption></figure>
+<p>8つの項目は、どこから読み取るかで4つのまとまりに分かれるのが特徴です。<span class="mark-yellow">読み取る場所が分かると、直す人も見えてきます</span>。</p>
+<p>応答の設定はサーバー、版の情報はサイトの中身、メールはドメインの管理画面が直す場所です。判定の目安は、<a href="security-scan-result-guide.html">セキュリティ診断の結果の見方｜A〜E判定の意味と、先に直す順番</a>にまとめました。</p>
+<p>まとまりごとに、順に見ていきましょう。</p>
+
+<h3>通信と守りの設定は、応答そのものから読む</h3>
+<p>SSL証明書は、通信の始めにサーバーが差し出す証明書の期限と正しさを見ます。守りの設定は、トップページの応答に6つの指示が入っているかどうかです。</p>
+<p>6つは、HTTPSへの転送、HSTS、MIMEタイプの固定、埋め込みの制限を含みます。残る2つは、CSPとリファラーの制限です。</p><p>運営者の自社サイトでは、http://で開いたときのHTTPSへの転送が抜けていました。</p>
+<p>判定は6項目中5項目にとどまっていたのです。転送の設定を足したところ、<span class="mark-yellow">6項目すべてがそろう状態</span>になりました。</p>
+
+<h3>版の情報は、ページの中の書き込みから読む</h3>
+<p>本体の版は、ページに残る生成元の表示や、ファイルの末尾の番号から読み取ります。PHPの版は、サーバーが応答に付ける名乗りの欄に出ていれば分かるしくみです。</p>
+<p>プラグインは、トップページが読み込むファイルの置き場所から名前と版を拾います。<span class="mark-yellow">見つけたプラグインは最大12件まで</span>、最新版と比べる決まりです。</p>
+<p>どれも、サイトが自分から外に出している情報にあたります。版を隠す設定にしていれば、外からは読み取れません。</p>
+
+<h3>ログイン名とファイルは、決まった場所を開いて確かめる</h3>
+<p>ログイン名は、REST APIの利用者一覧と、投稿者ページへの転送の2か所で確かめます。どちらかから名前が読めれば、外から見える状態という判定です。</p>
+<p>ファイルは、説明ファイル（readme.html）と、画像の置き場所の一覧を開きます。置き場所の一覧が見える状態は、<span class="mark-yellow">中身を外から探られる入り口</span>になるため、判定がDまで下がるのです。</p>
+<p>この2つは、名前を隠す設定やファイルの削除で、比較的すぐに直せる項目といえます。</p>
+
+<h3>メールの対策は、ドメインの公開情報から読む</h3>
+<p>なりすましメールの項目は、サイトではなくドメインの公開情報（DNS）を読みます。SPFとDMARCという2つの記録があるか、DMARCがどこまで厳しいかを見る項目です。</p>
+<p>この項目は、WordPressかどうかに関係なく、どのドメインでも確かめられます。<span class="mark-yellow">直す場所はサイトではなくドメインの設定</span>なので、管理している会社を先に確かめておきましょう。</p>
+<p>会社名をかたるメールは、取引先や顧客を巻き込むため、サイトの弱点とは別に備えたい部分です。</p>
+
+<h2 id="s3">無料診断でわかることにも、見落としが出る場面がある</h2>
+<figure class="fig"><img loading="lazy" decoding="async" src="img/free-scan-scope-fig3.webp" alt="無料診断でわかることに見落としが出る場面として、版を隠したサイトの「−」、トップページに出てこないプラグイン、テーマやWordPress以外の仕組みの3つを注意の札で示した図" width="1200" height="800"><figcaption>「−」や対象外の項目は、安全という意味ではありません</figcaption></figure>
+<p>外から読む仕組みには、読み取れない場面がどうしても残ります。<span class="mark-red"><strong>「−」や対象外の項目は、安全という意味ではありません</strong></span>。</p>
+<p>見落としが出やすいのは、次の3つの場面です。判定を見るときは、どの場面に当てはまるかも合わせて確かめてください。</p>
+<p>見落としがあると分かっていれば、足りない部分を別の確かめ方で補うことができます。</p>
+
+<h3>版を隠したサイトは「−」になる</h3>
+<p>PHPや本体の版を外に出さない設定のサイトでは、その項目の判定が「−」と表示されます。版を隠すのは、攻撃する側に手がかりを与えないための、それ自体がよい対策です。</p>
+<p>ただし、「−」は古いかどうかを確かめられなかった、という意味にすぎません。<span class="mark-yellow">隠れた版が古いままなら、弱点もそのまま残ります</span>。</p>
+<p>版が分からない項目は、WordPressの管理画面やサーバー会社の画面で確かめると安心です。PHPの版が古いと分かったら、切り替えの準備を始めます。</p>
+
+<h3>トップページに出てこないプラグインは数えられない</h3>
+<p>プラグインの判定に使うのは、トップページが読み込むファイルだけです。お問い合わせページだけで動くフォームや、管理画面の中だけで働く機能は、外からは見えません。</p>
+<p>バックアップや、ログインを守るプラグインの多くも、ページに跡を残さない作りです。<span class="mark-yellow">入れている数と、判定に出る件数</span>がずれるのは、このためと考えられます。</p>
+<p>見えない場所で動くプラグインも、更新が止まっていれば弱点になる点は同じです。管理画面のプラグインの一覧で、更新の通知が出ていないかを見ておきましょう。</p>
+
+<h3>テーマとWordPress以外の仕組みは判定しない</h3>
+<p>無料診断は、テーマの版や更新の遅れを判定に入れていません。テーマにも弱点が見つかることはあり、更新の確認は管理画面で行う必要があります。</p>
+<p>WordPress以外のサイトでは、本体・プラグイン・ログイン名・不要なファイルが対象外です。予約システムや会員の仕組みのような、独自に作り込んだ部分の弱点も判定できません。</p>
+<p>そうした仕組みは、<span class="mark-yellow">攻撃をまねる診断や、作った会社の点検</span>で確かめる対象になります。作った会社が分かる場合は、点検の有無を聞いてみてください。</p>
+
+<h2 id="s4">無料診断でわかることの外側にある、管理画面とサーバーの中</h2>
+<figure class="fig"><img loading="lazy" decoding="async" src="img/free-scan-scope-fig4.webp" alt="無料診断でわかることの外側として、管理画面のユーザーと権限、サーバーの中のファイルとデータベース、バックアップとログとパスワードの運用の3つを、建物の内側の部屋に見立てて示した図" width="1200" height="800"><figcaption>中に入らないと見えない設定は、3つの場所に分かれます</figcaption></figure>
+<p>無料診断でわかることの外側には、中に入らないと見えない設定が残っています。<span class="mark-red"><strong>被害につながりやすい入り口ほど、外からは見えにくい</strong></span>のが実情です。</p>
+<p>IPA（情報処理推進機構）は、ウェブサイトの運用管理で確かめる点を20ヶ条にまとめています。そこに並ぶ不要なアカウントやログの確認も、中に入って確かめる項目です。</p>
+<ul class="ref">
+<li>参考：<a href="https://www.ipa.go.jp/security/vuln/websecurity/sitecheck.html" target="_blank" rel="noopener noreferrer nofollow">安全なウェブサイトの運用管理に向けての20ヶ条 〜セキュリティ対策のチェックポイント〜｜IPA 独立行政法人 情報処理推進機構</a></li>
+</ul>
+
+<h3>管理画面のユーザーと権限</h3>
+<p>使っていないアカウントや、管理者の数が多すぎる状態は、外からは分かりません。運営者の自社サイトを中から点検したとき、心当たりのない編集者のアカウントが2つ見つかりました。</p>
+<p>退職した人や前の制作会社のアカウントが残っていると、パスワードが漏れたときの入り口になります。<span class="mark-yellow">ユーザーの一覧を開き、1人ずつ心当たりを確かめる</span>ことから始めましょう。</p>
+<p>管理者の権限は、本当に必要な人だけに絞るのが基本です。ほかの人には、編集者など役割に合った権限を割り当てます。</p>
+
+<h3>サーバーの中のファイルとデータベース</h3>
+<p>改ざんは、ページの見た目を変えずに、サーバーの中のファイルやデータベースへ仕込まれることがあります。無料診断はトップページを読むだけなので、こうした書き換えまでは見つけられません。</p>
+<p>見覚えのないファイルや、検索結果に出る知らないページは、改ざんのサインの1つです。<span class="mark-yellow">気になる兆しがあれば、診断より先に復旧の相談</span>を急いでください。</p>
+<p>定期診断のスタンダードでは、ページの中身の変化を毎日見張り、書き換えに早く気づけるようにしています。</p>
+
+<h3>バックアップ・ログ・パスワードの運用</h3>
+<p>バックアップが取れているか、戻せるかどうかも、外からは確かめようがありません。WordPressの公式の強化ガイドは、データベースを含めた定期的なバックアップを勧めています。</p>
+<p>同じガイドが触れているのは、推測されにくいパスワードと2段階認証の利用です。<span class="mark-yellow">ログイン画面への攻撃の記録</span>も、サーバーのログを見なければ分かりません。</p>
+<p>こうした運用の部分は、持ち主か制作会社が中から確かめる必要があります。誰が見るのかを、保守の契約で決めておくと迷いません。</p>
+<ul class="ref">
+<li>参考：<a href="https://developer.wordpress.org/advanced-administration/security/hardening/" target="_blank" rel="noopener noreferrer nofollow">Hardening WordPress｜Advanced Administration Handbook｜WordPress Developer Resources</a></li>
+</ul>
+
+<h2 id="s5">無料診断でわかることを、画面と結果票で使い分ける</h2>
+<figure class="fig"><img loading="lazy" decoding="async" src="img/free-scan-scope-fig5.webp" alt="無料診断でわかることを、数十秒で出る画面の判定と、メールで届くA4全8ページの結果票に分け、それぞれに載る内容を左右に比べた図" width="1200" height="800"><figcaption>画面は判定だけ、結果票は名前と直し方まで載ります</figcaption></figure>
+<p>無料診断の結果は、画面とメールの結果票の2つで受け取れます。<span class="mark-yellow">画面は判定だけ、結果票は名前と直し方まで</span>という分け方です。</p>
+<p>他人のサイトの弱点を広めないように、詳しい内容は持ち主にだけ届ける決まりにしています。用途に合わせて、2つを上手に使い分けてください。</p>
+<p>画面も結果票も、受け取るのに費用はかかりません。</p>
+
+<h3>画面に出るのは判定と一言だけ</h3>
+<p>URLを入れると、数十秒で8項目の判定と総合判定が画面に出ます。いちばん先にやることを伝える一言も、あわせて表示されるしくみです。</p>
+<p>ただし、どのプラグインが古いのかといった名前は、画面には出しません。<span class="mark-yellow">攻撃の手がかりになる情報を伏せる</span>ためです。</p>
+<p>同じドメインを続けて入れると、10分ほどは前の結果が表示される場合があります。画面の判定は、今の状態をざっくりつかみ、急ぐ項目があるかを知るのに向いている形です。</p>
+
+<h3>結果票では名前と直し方まで分かる</h3>
+<p>結果票はA4で全8ページあり、受付のあとにメールで届きます。古いプラグインの名前や、脆弱性情報データベース（NVD）との照合結果を載せるのは結果票だけです。</p>
+<p>NVDは、米国の国立標準技術研究所（NIST）が運営する脆弱性の情報の集まりを指します。結果票では、PHP・本体・プラグインの版と照らして、当てはまる件数を示すのです。</p>
+<p>メールのドメインがサイトと違うときは、<span class="mark-yellow">持ち主であることを確かめてから</span>お送りします。</p>
+<ul class="ref">
+<li>参考：<a href="https://nvd.nist.gov/" target="_blank" rel="noopener noreferrer nofollow">National Vulnerability Database｜NIST</a></li>
+</ul>
+
+<h3>外側の部分は、自分で確かめるか詳細診断で埋める</h3>
+<p>管理画面やサーバーの中は、まず自分で確かめられるところから手を付けると効率的です。ユーザーの一覧、プラグインとテーマの更新、バックアップの有無の3つから始めてみてください。</p>
+<p><a href="website-security-checklist.html">ホームページのセキュリティチェックリスト｜中小企業が自分で確かめる20項目</a>も使えます。</p>
+<p>手が回らないときに使えるのが、ログイン情報を預かって中まで見る詳細診断（29,800円・税込）です。<span class="mark-yellow">見張りを続けたいなら、定期診断</span>のライト（月4,980円・税込）から始める方法もあります。</p>
+
+<div class="art-cta"><strong>自分のサイトで、無料診断でわかることを確かめませんか</strong><p>URLを入れるだけで、8項目をA〜Eで無料判定します。見るのは外から見える範囲だけで、結果は数十秒で画面に出ます。結果票（A4・全8ページ）では、脆弱性情報（NVD）との照合も行います。詳細診断は29,800円、定期診断のライトは月4,980円です（どちらも税込）。</p><a class="btn btn-cta" href="../#top">無料で診断する</a></div>
+
+<h2 id="s6">無料診断でわかることに関するよくある質問</h2>
+
+<h3>直したあと、すぐに診断し直しても結果は変わりますか？</h3>
+<p>同じドメインの結果は、10分ほど前の判定がそのまま表示される場合があります。設定を直したら、少し時間をおいてから入れ直してください。</p>
+<p>サーバーの設定やDNSの変更は、反映までに時間がかかることもあるのです。DNSの記録は、数時間たってから切り替わる場合もあります。</p>
+<p>翌日にもう一度診断すれば、直した結果を落ち着いて確かめられるはずです。</p>
+
+<h3>版を隠す設定にすると、判定が悪くなりますか？</h3>
+<p>いいえ、版が外から読めない項目は「−」と表示され、悪い判定にはなりません。版を隠すこと自体は、攻撃の手がかりを減らすよい対策です。</p>
+<p>ただし、隠れた版が古いままなら弱点は残るため、管理画面で版を確かめておく必要があります。PHPの版は、サーバー会社の管理画面で確かめられることが多いでしょう。</p>
+<p>古い版のままなら、更新の計画を立てておきましょう。</p>
+
+<h3>トップページ以外のURLを入れると、そのページを診断しますか？</h3>
+<p>いいえ、入力したURLからドメインだけを取り出し、そのドメインのトップページから読み始めます。下の階層のページやブログの記事を指定して、個別に診断する仕組みにはなっていません。</p>
+<p>サブドメインで別のサイトを動かしている場合は、そのサブドメインを入れれば別に診断できます。会社のサイトと採用サイトのように分かれているときは、1つずつ入れて確かめてください。</p>
+
+<h3>海外からの接続を止めているサイトでも診断できますか？</h3>
+<p>海外からの接続や自動の読み取りを止めているサイトでは、エラーが返って判定できないことがあります。その場合は、判定できなかったことと理由を画面に表示する決まりです。</p>
+<p>エラーのページを、そのサイトの状態として判定することはありません。サーバー会社の国外からのアクセス制限を使っていると、一部の項目だけ読めない場合もあります。</p>
+
+<h3>社内だけで使うサイトや、ログインが必要なページも診断できますか？</h3>
+<p>いいえ、無料診断はインターネットに公開されたサイトだけが対象です。社内向けの住所（プライベートなIPアドレス）を指すドメインは、診断を受け付けない作りにしています。</p>
+<p>ログインしないと見られないページは、外から読めないため判定の対象に入りません。会員向けの部分を確かめたいときは、ログイン情報を預かる詳細診断で扱います。</p>
+
+<h2 id="s7">まとめ</h2>
+<p>無料診断でわかることは、トップページや公開ファイル、ドメインの記録から読める8項目です。<span class="mark-yellow">管理画面とサーバーの中は、無料診断の外側</span>にあります。</p>
+<p>「−」や対象外の項目、トップページに出てこないプラグインは、判定に入っていません。画面で急ぐ項目をつかみ、結果票で名前と直し方を確かめるのが使い方の基本です。</p>
+<p>外側の部分は、ユーザーの一覧・更新・バックアップを自分で確かめるか、詳細診断で補ってください。</p>
+
+    <div class="author"><div><b>この記事を書いた人</b><br>スキゼロ（運営：インフォサクセス）　WordPress制作12年以上、SEO 15年以上。SEO検定1級。<a href="../about.html">運営者情報</a></div></div>
+  </div>
+  <aside class="toc" aria-label="目次"><strong>目次</strong><ol><li><a href="#s1">外から読める情報だけ</a></li><li><a href="#s2">8項目と読み取る場所</a></li><li><a href="#s3">見落としが出る場面</a></li><li><a href="#s4">管理画面とサーバーの中</a></li><li><a href="#s5">画面と結果票の使い分け</a></li><li><a href="#s6">よくある質問</a></li><li><a href="#s7">まとめ</a></li></ol></aside>
+</div></section>
+<section class="cta-band">
+  <div class="wrap">
+    <div><h2>まずは、今の状態を知るところから。</h2><p>URLを入れるだけで、数十秒で判定が出ます。登録はいりません。</p></div>
+    <a href="../#top" class="btn btn-cta">無料で診断する</a>
+  </div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <a href="../" class="logo"><img class="logo-img" src="../assets/logo.svg?v=20261102a" alt="スキゼロ" width="322" height="100"></a>
+    <nav class="foot-links" aria-label="サイト情報">
+      <a href="../service.html">診断について</a><a href="../price.html">料金</a><a href="../php-update.html">PHPの切り替え</a><a href="../recovery.html">改ざんの復旧</a><a href="../partner.html">制作会社さまへ</a><a href="../blog/index.html">ブログ</a><a href="../faq.html">よくある質問</a><a href="../about.html">運営者情報</a><a href="../contact.html">お問い合わせ</a><a href="../tokushoho.html">特定商取引法に基づく表記</a><a href="../terms.html">利用規約</a><a href="../privacy.html">プライバシーポリシー</a>
+    </nav>
+  </div>
+</footer>
+<script src="../assets/site.js?v=20261224a"></script>
+</body>
+</html>
