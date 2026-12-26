@@ -108,7 +108,7 @@
     var ctaEl = document.querySelector('[data-cta]');
     var FLOAT = {
       php: ['/contact.html?plan=php', 'PHPの切り替えを頼む', '14,800円〜・見積もり無料'],
-      recovery: ['/contact.html?plan=urgent', '改ざんの復旧を相談する', '14,800円〜・急ぎから先に返信']
+      recovery: ['/contact.html?plan=urgent', '改ざんの復旧を相談する', '見積もり無料・急ぎから先に返信']
     };
     var kind = ctaEl ? ctaEl.getAttribute('data-cta') : document.querySelector('.art-cta a[href*="plan=urgent"]') ? 'recovery' : document.querySelector('.art-cta a[href*="plan=php"]') ? 'php' : '';
     var fl = FLOAT[kind];

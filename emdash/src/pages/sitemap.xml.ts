@@ -10,7 +10,7 @@ export const GET: APIRoute = async () => {
 		(n) => n === "index" || FIXED.includes(n),
 	);
 	/** ページごとの最終更新日。直したページだけここに書く（無ければ FIXED_LASTMOD） */
-	const LASTMOD: Record<string, string> = { index: "2026-12-22", faq: "2026-12-22", service: "2026-12-22", about: "2026-12-22", contact: "2026-12-24", "php-update": "2026-12-24", recovery: "2026-12-24" };
+	const LASTMOD: Record<string, string> = { index: "2026-12-22", faq: "2026-12-22", service: "2026-12-22", about: "2026-12-22", contact: "2026-12-24", "php-update": "2026-12-24", recovery: "2026-12-26", price: "2026-12-26" };
 	const url = (loc: string, lastmod: string) => `  <url><loc>${loc}</loc><lastmod>${lastmod}</lastmod></url>`;
 	const newest = posts.reduce((m, p) => ((p.modified || p.date) > m ? p.modified || p.date : m), FIXED_LASTMOD);
 	const lines = [
