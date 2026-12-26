@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-<!-- BUILD_TAG: 20261224a -->
+<!-- BUILD_TAG: 20261226a -->
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>WordPressのxmlrpc.phpとは？止めるべきかの判断と安全な止め方｜スキゼロ</title>
@@ -25,7 +25,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Zen+Kaku+Gothic+New:wght@700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/style.css?v=20261224a">
+<link rel="stylesheet" href="../assets/style.css?v=20261226a">
 <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "WordPressのxmlrpc.phpとは？止めるべきかの判断と安全な止め方", "description": "WordPressのxmlrpc.phpとは何か、止めるべきかの判断のしかたを解説します。狙われる理由、止めてよいかを決める3つのポイント、サーバーやプラグインでの止め方、止めたあとの確かめ方まで順に紹介します。", "image": "https://sukizero.com/blog/img/eyecatch-023-v3.webp", "datePublished": "2026-11-24", "dateModified": "2026-11-24", "author": {"@type": "Organization", "name": "スキゼロ（インフォサクセス）", "url": "https://sukizero.com/about.html"}, "publisher": {"@type": "Organization", "@id": "https://sukizero.com/#org", "name": "スキゼロ", "url": "https://sukizero.com/", "logo": {"@type": "ImageObject", "url": "https://sukizero.com/assets/logo.svg"}}, "mainEntityOfPage": "https://sukizero.com/blog/wordpress-xmlrpc.html", "inLanguage": "ja", "articleSection": "設定・バックアップ", "isPartOf": {"@id": "https://sukizero.com/#website"}}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "xmlrpc.phpのファイルを削除してもいいですか？", "acceptedAnswer": {"@type": "Answer", "text": "ファイルの削除はおすすめしません。WordPressの本体を更新すると、消したファイルが元に戻るからです。気づかないうちに窓口が開き直ってしまうため、守りとしては長続きしません。止めたいときは、サーバーの設定かプラグイン、設定ファイルで接続を止める方法を選んでください。本体のファイルには、手を加えないのが基本です。"}}, {"@type": "Question", "name": "止めると、サイトの表示に影響しますか？", "acceptedAnswer": {"@type": "Answer", "text": "ふつうのページの表示には影響しません。xmlrpc.phpは外から操作するための窓口で、訪問者がページを見るときには使われないからです。管理画面からの更新も、そのまま続けられます。影響が出るのは、スマホのアプリや外部のツール、連携のプラグインを使っている場合です。止めたあとは、念のため主なページと管理画面を開いて確かめておきましょう。"}}, {"@type": "Question", "name": "REST APIも止めたほうがいいですか？", "acceptedAnswer": {"@type": "Answer", "text": "REST APIは、今のWordPressの管理画面そのものが使っている仕組みです。まとめて止めると、記事の編集画面が動かなくなることがあります。止めるのではなく、ログイン名が見えないようにするなど、必要な部分だけを絞るのが安全でしょう。エックスサーバーには、国外からのREST APIへの接続を止める設定もあります。設定を変えたら、記事の編集と保存ができるかを必ず確かめてください。"}}, {"@type": "Question", "name": "Jetpackを使っています。止めても大丈夫ですか？", "acceptedAnswer": {"@type": "Answer", "text": "Jetpackは、WordPress.comとつなぐためにXML-RPCを使うことがあります。エックスサーバーの設定は、Jetpackからの接続を制限の対象外にしている作りです。プラグインで完全に止める場合は、Jetpackの機能が動かなくなるおそれがあります。止める前に、Jetpackの案内で必要な接続を確かめてください。迷ったときは、サーバーの設定で国外からの接続だけを止める方法を選ぶとよいでしょう。"}}, {"@type": "Question", "name": "無料の診断で、xmlrpc.phpが開いているかは分かりますか？", "acceptedAnswer": {"@type": "Answer", "text": "スキゼロの無料簡易診断は、xmlrpc.phpが開いているかどうかは調べていません。調べるのは、ログイン名の見え方や、WordPressとプラグインの版など、外から見える8項目です。xmlrpc.phpは、記事で紹介したようにブラウザで開くだけで確かめられます。ログイン名が見えていると、この窓口でもパスワードを試されやすくなるのです。あわせて確かめておくと、入口の守りを見直すきっかけになるでしょう。"}}]}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "トップ", "item": "https://sukizero.com/"}, {"@type": "ListItem", "position": 2, "name": "ブログ", "item": "https://sukizero.com/blog/index.html"}, {"@type": "ListItem", "position": 3, "name": "WordPressのxmlrpc.phpとは？止めるべきかの判断と安全な止め方"}]}]</script>
 </head>
 <body>
@@ -183,6 +183,6 @@
     </nav>
   </div>
 </footer>
-<script src="../assets/site.js?v=20261224a"></script>
+<script src="../assets/site.js?v=20261226a"></script>
 </body>
 </html>

@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-<!-- BUILD_TAG: 20261224a -->
+<!-- BUILD_TAG: 20261226a -->
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>さくらのレンタルサーバでPHPのバージョンを変更する手順｜8.3への上げ方と戻し方｜スキゼロ</title>
@@ -25,7 +25,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Zen+Kaku+Gothic+New:wght@700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/style.css?v=20261224a">
+<link rel="stylesheet" href="../assets/style.css?v=20261226a">
 <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "さくらのレンタルサーバでPHPのバージョンを変更する手順｜8.3への上げ方と戻し方", "description": "さくらのレンタルサーバでPHPのバージョンを変更する手順を、準備から言語バージョン設定での切り替え、変更後の確認、うまくいかないときの戻し方まで順に解説します。古い版は自動では上がらないので、今の版を確かめてください。", "image": "https://sukizero.com/blog/img/eyecatch-019-v3.webp", "datePublished": "2026-11-20", "dateModified": "2026-11-20", "author": {"@type": "Organization", "name": "スキゼロ（インフォサクセス）", "url": "https://sukizero.com/about.html"}, "publisher": {"@type": "Organization", "@id": "https://sukizero.com/#org", "name": "スキゼロ", "url": "https://sukizero.com/", "logo": {"@type": "ImageObject", "url": "https://sukizero.com/assets/logo.svg"}}, "mainEntityOfPage": "https://sukizero.com/blog/sakura-php-version.html", "inLanguage": "ja", "articleSection": "PHP・サーバー", "isPartOf": {"@id": "https://sukizero.com/#website"}}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "PHPのバージョンを変えると、サイトは止まりますか？", "acceptedAnswer": {"@type": "Answer", "text": "切り替えはサーバーコントロールパネルで保存するだけで、サイトを止める操作はいりません。ただし、テーマやプラグインが新しい版に対応していないと、表示が崩れることがあります。切り替えは見る人の少ない時間帯に行い、崩れたらすぐ元の版に戻してください。戻した設定はすぐに反映されるので、止まる時間は短く抑えられるでしょう。"}}, {"@type": "Question", "name": "どのPHPのバージョンを選べばいいですか？", "acceptedAnswer": {"@type": "Answer", "text": "WordPressの公式サイトは、PHP 8.3以上を推奨しています。さくらのレンタルサーバでは、2026年10月時点で選べる最も新しい版が8.3でした。8.2は2026年12月31日で弱点の修正が終わるので、今から選ぶなら8.3が目安です。テーマやプラグインの配布ページで、8.3に対応しているかも先に確かめておきましょう。"}}, {"@type": "Question", "name": "ライトプランでもPHPのバージョンは変えられますか？", "acceptedAnswer": {"@type": "Answer", "text": "ライトプランでも、言語バージョン設定から版を変えられます。ただし、動かし方はCGIだけで、モジュールは選べません。バックアップ&amp;ステージングも、ライトプランは対象外です。切り替えの前に、FTPなどでファイルを手元に控えておいてください。データベースも、管理画面から書き出して残しておくと安心でしょう。"}}, {"@type": "Question", "name": "WordPress以外のサイトでも、同じ手順で変えられますか？", "acceptedAnswer": {"@type": "Answer", "text": "言語バージョン設定は、WordPressを使っているかどうかに関係なく使えます。ただし、独自に作られたサイトは、古い書き方のプログラムが新しい版で動かない場合も考えられるでしょう。ionCube Loaderを使うCMSは、版が変わると止まる例があると案内されています。作った会社に、対応する版を確かめてから切り替えましょう。"}}, {"@type": "Question", "name": "自分で切り替えるのが不安なときはどうすればいいですか？", "acceptedAnswer": {"@type": "Answer", "text": "制作会社や保守を頼んでいる会社に、今の版と使っているプラグインを伝えて相談するのが確実です。今の状態が分からなければ、スキゼロの無料簡易診断で、PHPの版などを外から確かめられます。切り替えの作業そのものを頼みたいときは、対策作業として見積もりを出しますのでご相談ください。バックアップから表示の確認、不具合のときの戻しまでを含めて引き受けています。"}}]}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "トップ", "item": "https://sukizero.com/"}, {"@type": "ListItem", "position": 2, "name": "ブログ", "item": "https://sukizero.com/blog/index.html"}, {"@type": "ListItem", "position": 3, "name": "さくらのレンタルサーバでPHPのバージョンを変更する手順｜8.3への上げ方と戻し方"}]}]</script>
 </head>
 <body>
@@ -189,6 +189,6 @@
     </nav>
   </div>
 </footer>
-<script src="../assets/site.js?v=20261224a"></script>
+<script src="../assets/site.js?v=20261226a"></script>
 </body>
 </html>

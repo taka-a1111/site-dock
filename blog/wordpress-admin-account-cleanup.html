@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-<!-- BUILD_TAG: 20261224a -->
+<!-- BUILD_TAG: 20261226a -->
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>WordPressの管理者アカウントを削除する手順｜退職者や前の制作会社のアカウントを整理する｜スキゼロ</title>
@@ -25,7 +25,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Zen+Kaku+Gothic+New:wght@700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/style.css?v=20261224a">
+<link rel="stylesheet" href="../assets/style.css?v=20261226a">
 <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "WordPressの管理者アカウントを削除する手順｜退職者や前の制作会社のアカウントを整理する", "description": "WordPressの管理者アカウントを削除する手順を、棚卸し、自社の管理者の確保、権限の変更、投稿の引き継ぎの順に解説します。退職者や前の制作会社のアカウント、サーバーやSearch Consoleの見直しも紹介します。", "image": "https://sukizero.com/blog/img/eyecatch-041-v3.webp", "datePublished": "2026-12-12", "dateModified": "2026-12-12", "author": {"@type": "Organization", "name": "スキゼロ（インフォサクセス）", "url": "https://sukizero.com/about.html"}, "publisher": {"@type": "Organization", "@id": "https://sukizero.com/#org", "name": "スキゼロ", "url": "https://sukizero.com/", "logo": {"@type": "ImageObject", "url": "https://sukizero.com/assets/logo.svg"}}, "mainEntityOfPage": "https://sukizero.com/blog/wordpress-admin-account-cleanup.html", "inLanguage": "ja", "articleSection": "ログイン・アカウント", "isPartOf": {"@id": "https://sukizero.com/#website"}}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "退職者のアカウントは、パスワードを変えるだけではだめですか？", "acceptedAnswer": {"@type": "Answer", "text": "パスワードを変えるだけでは足りません。登録のメールアドレスが本人のものだと、再設定の機能で新しいパスワードを作れるからです。アプリケーションパスワードも、ログイン用のパスワードとは別に残ります。使う予定がないなら、投稿を引き継いで削除してください。すぐに消せない事情があるときは、権限を購読者に下げます。あわせて、メールアドレスを会社のものに変えておきましょう。"}}, {"@type": "Question", "name": "削除したユーザーは、あとから元に戻せますか？", "acceptedAnswer": {"@type": "Answer", "text": "管理画面には、削除を取り消す機能がありません。元に戻すには、削除の前に取ったバックアップが要ります。投稿を別のユーザーに割り当てていれば、記事そのものは残るでしょう。誤って消去を選んだときは、投稿のゴミ箱を確かめてください。初期の設定では、投稿と固定ページはゴミ箱に移る作りです。ただし、画像などのメディアはゴミ箱を通らずに消えます。迷うアカウントは、先に権限を下げて様子を見ましょう。"}}, {"@type": "Question", "name": "複数のユーザーをまとめて削除できますか？", "acceptedAnswer": {"@type": "Answer", "text": "まとめて削除できます。ユーザー一覧でチェックを入れ、一括操作から「削除」を選んでください。WordPress 7.1.5では、確認の画面でユーザーごとに扱いを選びます。消去と割り当てを、1人ずつ決められる形です。数が多いときほど、選び間違いが起きやすくなるでしょう。投稿を持つユーザーは、1人ずつ確かめながら進めるのが勧めです。"}}, {"@type": "Question", "name": "保守を頼んでいる制作会社の管理者アカウントも削除すべきですか？", "acceptedAnswer": {"@type": "Answer", "text": "契約が続いているなら、削除しなくてかまいません。保守の作業に必要なアカウントだからです。ただし、誰が使っているかと、どの権限が要るかは確かめましょう。1つのアカウントを複数の人で使い回している場合は、人ごとに分けてもらうと安心です。総務省のサイトも、長く変更されていない共有のアカウントを原因に挙げています。契約が終わったら、早めに削除か権限の変更を行ってください。"}}, {"@type": "Question", "name": "ユーザー名が「admin」の最初の管理者は、削除してもよいですか？", "acceptedAnswer": {"@type": "Answer", "text": "別の管理者アカウントで入れるなら、削除できます。WordPressの公式ドキュメントも、adminというユーザー名を使わないよう勧めているのです。新しい管理者を作り、古いユーザーは権限を下げるか削除する流れが示されています。削除のときは、投稿を新しい管理者に割り当ててください。自分がadminでログインしている間は消せません。新しいアカウントで入り直してから、作業しましょう。"}}]}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "トップ", "item": "https://sukizero.com/"}, {"@type": "ListItem", "position": 2, "name": "ブログ", "item": "https://sukizero.com/blog/index.html"}, {"@type": "ListItem", "position": 3, "name": "WordPressの管理者アカウントを削除する手順｜退職者や前の制作会社のアカウントを整理する"}]}]</script>
 </head>
 <body>
@@ -205,6 +205,6 @@
     </nav>
   </div>
 </footer>
-<script src="../assets/site.js?v=20261224a"></script>
+<script src="../assets/site.js?v=20261226a"></script>
 </body>
 </html>

@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-<!-- BUILD_TAG: 20261224a -->
+<!-- BUILD_TAG: 20261226a -->
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>WordPressのログインに2段階認証を設定する方法｜プラグイン選びと締め出されない準備｜スキゼロ</title>
@@ -25,7 +25,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Zen+Kaku+Gothic+New:wght@700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/style.css?v=20261224a">
+<link rel="stylesheet" href="../assets/style.css?v=20261226a">
 <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "WordPressのログインに2段階認証を設定する方法｜プラグイン選びと締め出されない準備", "description": "WordPressのログインに2段階認証を設定する方法を、プラグインの選び方から認証アプリでの設定手順、スマホをなくしたときの戻し方まで順に解説します。本体には機能がないため、締め出されない準備と合わせて進めてください。", "image": "https://sukizero.com/blog/img/eyecatch-020-v3.webp", "datePublished": "2026-11-21", "dateModified": "2026-11-21", "author": {"@type": "Organization", "name": "スキゼロ（インフォサクセス）", "url": "https://sukizero.com/about.html"}, "publisher": {"@type": "Organization", "@id": "https://sukizero.com/#org", "name": "スキゼロ", "url": "https://sukizero.com/", "logo": {"@type": "ImageObject", "url": "https://sukizero.com/assets/logo.svg"}}, "mainEntityOfPage": "https://sukizero.com/blog/wordpress-two-factor.html", "inLanguage": "ja", "articleSection": "ログイン・アカウント", "isPartOf": {"@id": "https://sukizero.com/#website"}}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "2段階認証を設定すると、ログインのたびに手間が増えますか？", "acceptedAnswer": {"@type": "Answer", "text": "ログインのたびに、スマホのアプリを開いて6桁の数字を入れる手間が増えます。かかる時間は10秒ほどです。プラグインによっては、同じ端末なら一定の期間は数字を省ける設定もあります。毎日ログインする人でも、慣れればほとんど気にならない程度でしょう。管理画面に入る回数が多い人ほど、入られる心配が減る効果は大きくなります。数字は30秒ほどで変わるので、切り替わる直前なら次の数字を待ちましょう。"}}, {"@type": "Question", "name": "メールで数字を受け取る方式でもいいですか？", "acceptedAnswer": {"@type": "Answer", "text": "使えますが、ふだん使う方式には認証アプリをおすすめします。メールの方式は、メールのアカウントが乗っ取られると、数字も相手に届いてしまうのが弱点です。サーバーのメールの送信が止まっていると、数字が届かず入れなくなることもあります。メールの方式は、認証アプリの予備として有効にしておく使い方が向いているでしょう。バックアップコードとあわせて用意しておくと、入れなくなる心配はさらに小さくなります。"}}, {"@type": "Question", "name": "編集者や投稿者のユーザーにも設定したほうがいいですか？", "acceptedAnswer": {"@type": "Answer", "text": "記事を公開できる権限のある人には、設定してもらうのが安全です。編集者のアカウントが乗っ取られると、偽の記事や悪いリンクを載せられてしまいます。外部のライターなど、たまにしかログインしない人も対象に含めましょう。パスワードの使い回しが、起きやすいからです。使わなくなったユーザーは、設定するより先に削除しておいてください。権限の一覧を見て、誰に設定してもらうかを先に決めると進めやすくなります。"}}, {"@type": "Question", "name": "2段階認証を入れれば、ほかの対策はしなくていいですか？", "acceptedAnswer": {"@type": "Answer", "text": "いいえ、2段階認証が守るのはログインの入口だけです。古いプラグインの弱点を突かれると、ログインしなくてもサイトを書き換えられる場合があります。本体やプラグインの更新、PHPの版の確認、バックアップは別に続けてください。何年も更新していないサイトなら、更新の順番が大切になります。手順は、WordPressを何年も更新していないときの安全な更新手順｜一気に上げずに段階的にです。"}}, {"@type": "Question", "name": "制作会社に任せているサイトでも、自分で設定できますか？", "acceptedAnswer": {"@type": "Answer", "text": "管理者の権限があれば、自分でプラグインを入れて設定できます。ただし、制作会社が保守でログインしている場合は、先に相談してから入れてください。制作会社の担当者も2段階認証が必要になり、作業の段取りが変わるからです。誰が管理者のアカウントを持っているかも、この機会に一覧で確かめておきましょう。今のサイトの状態が分からないときは、スキゼロの無料簡易診断が使えます。ログイン名の見え方など8項目を、外から無料で確かめられる仕組みです。"}}]}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "トップ", "item": "https://sukizero.com/"}, {"@type": "ListItem", "position": 2, "name": "ブログ", "item": "https://sukizero.com/blog/index.html"}, {"@type": "ListItem", "position": 3, "name": "WordPressのログインに2段階認証を設定する方法｜プラグイン選びと締め出されない準備"}]}]</script>
 </head>
 <body>
@@ -199,6 +199,6 @@
     </nav>
   </div>
 </footer>
-<script src="../assets/site.js?v=20261224a"></script>
+<script src="../assets/site.js?v=20261226a"></script>
 </body>
 </html>

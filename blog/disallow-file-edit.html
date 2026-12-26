@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-<!-- BUILD_TAG: 20261224a -->
+<!-- BUILD_TAG: 20261226a -->
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>DISALLOW_FILE_EDITとは？WordPressの管理画面からのファイル編集を止める方法｜手順と確かめ方｜スキゼロ</title>
@@ -25,7 +25,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Zen+Kaku+Gothic+New:wght@700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/style.css?v=20261224a">
+<link rel="stylesheet" href="../assets/style.css?v=20261226a">
 <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "DISALLOW_FILE_EDITとは？WordPressの管理画面からのファイル編集を止める方法｜手順と確かめ方", "description": "DISALLOW_FILE_EDITとは何かを、管理画面のファイル編集を止める理由、wp-config.phpに1行を足す手順、確かめ方の順に解説します。DISALLOW_FILE_MODSとの違いと、防げないことも紹介します。", "image": "https://sukizero.com/blog/img/eyecatch-044-v3.webp", "datePublished": "2026-12-15", "dateModified": "2026-12-15", "author": {"@type": "Organization", "name": "スキゼロ（インフォサクセス）", "url": "https://sukizero.com/about.html"}, "publisher": {"@type": "Organization", "@id": "https://sukizero.com/#org", "name": "スキゼロ", "url": "https://sukizero.com/", "logo": {"@type": "ImageObject", "url": "https://sukizero.com/assets/logo.svg"}}, "mainEntityOfPage": "https://sukizero.com/blog/disallow-file-edit.html", "inLanguage": "ja", "articleSection": "設定・バックアップ", "isPartOf": {"@id": "https://sukizero.com/#website"}}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "DISALLOW_FILE_EDITを設定すると、記事の編集やデザインの調整もできなくなりますか？", "acceptedAnswer": {"@type": "Answer", "text": "できなくなることはありません。この定数で認められなくなるのは、ファイル編集に関する3つの権限だけだからです。投稿や固定ページの編集は、別の権限で動いています。追加CSSも、ファイルエディターとは別の権限で扱われる作りです。ただし、テーマのファイルを直接直す作業は管理画面からできなくなります。その場合は、ファイルマネージャやFTPで作業してください。"}}, {"@type": "Question", "name": "設定を元に戻したいときは、どうすればよいですか？", "acceptedAnswer": {"@type": "Answer", "text": "wp-config.phpから、足した1行を消して保存すれば元に戻ります。値の「true」を「false」に書き換えても、エディターは再び使えるようになるでしょう。本体のプログラムが、定数があり、かつ値が真のときだけ止める作りだからです。エディターが要る作業のときだけ外し、済んだら戻す使い方もできます。戻し忘れを防ぐため、外した日と戻した日を記録に残してください。作業の前には、今回と同じように控えを取りましょう。"}}, {"@type": "Question", "name": "制作会社がテーマファイルエディターで作業しています。止めても大丈夫ですか？", "acceptedAnswer": {"@type": "Answer", "text": "止める前に、制作会社へ相談してください。黙って止めると、修正の作業が進まなくなるおそれがあります。公式ドキュメントは、手元で編集して試してから反映するほうが安全だと説明しました。エディターの変更は、訪問者が見ている本番にすぐ反映されるからです。FTPやファイルマネージャで作業する形に切り替えられないか、聞いてみましょう。切り替えのあとで、この設定を入れる流れが安心です。"}}, {"@type": "Question", "name": "サーバー会社の管理画面から、この設定を入れられますか？", "acceptedAnswer": {"@type": "Answer", "text": "サーバー会社によって違うので、公式のマニュアルで確かめてください。エックスサーバーの「WordPressセキュリティ設定」には、4つの機能が載っています。2026年11月に確かめた時点では、ファイル編集を止める項目はありませんでした。国外からのアクセス制限や、ログイン試行回数の制限などが中心です。そのため、エックスサーバーではwp-config.phpに自分で1行を足します。ほかの会社でも、項目が見当たらなければ同じ方法になるでしょう。"}}, {"@type": "Question", "name": "テーマファイルエディターが最初からメニューにありません。なぜですか？", "acceptedAnswer": {"@type": "Answer", "text": "まず、すでに止められていないかを疑いましょう。制作会社が、wp-config.phpに定数を書いていることがあります。DISALLOW_FILE_MODSが入っている場合も、エディターは出ません。複数のサイトを束ねるマルチサイトでは、特権管理者だけに表示される作りです。自分のアカウントが、管理者ではなく編集者などの場合もあるでしょう。wp-config.phpを開き、2つの定数が書かれていないかを見てください。"}}]}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "トップ", "item": "https://sukizero.com/"}, {"@type": "ListItem", "position": 2, "name": "ブログ", "item": "https://sukizero.com/blog/index.html"}, {"@type": "ListItem", "position": 3, "name": "DISALLOW_FILE_EDITとは？WordPressの管理画面からのファイル編集を止める方法｜手順と確かめ方"}]}]</script>
 </head>
 <body>
@@ -211,6 +211,6 @@
     </nav>
   </div>
 </footer>
-<script src="../assets/site.js?v=20261224a"></script>
+<script src="../assets/site.js?v=20261226a"></script>
 </body>
 </html>

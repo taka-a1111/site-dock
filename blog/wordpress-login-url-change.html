@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-<!-- BUILD_TAG: 20261224a -->
+<!-- BUILD_TAG: 20261226a -->
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>WordPressのログインURLを変更すると安全になる？｜効果と限界、変えるときの注意点｜スキゼロ</title>
@@ -25,7 +25,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Zen+Kaku+Gothic+New:wght@700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/style.css?v=20261224a">
+<link rel="stylesheet" href="../assets/style.css?v=20261226a">
 <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "WordPressのログインURLを変更すると安全になる？｜効果と限界、変えるときの注意点", "description": "WordPressのログインURLを変更すると安全になるのかを、公式ドキュメントをもとに解説します。変更で減るものと減らないもの、プラグインごとの違い、URLを忘れたときの戻し方、先にやる対策の順番も紹介します。", "image": "https://sukizero.com/blog/img/eyecatch-049-v3.webp", "datePublished": "2026-12-20", "dateModified": "2026-12-20", "author": {"@type": "Organization", "name": "スキゼロ（インフォサクセス）", "url": "https://sukizero.com/about.html"}, "publisher": {"@type": "Organization", "@id": "https://sukizero.com/#org", "name": "スキゼロ", "url": "https://sukizero.com/", "logo": {"@type": "ImageObject", "url": "https://sukizero.com/assets/logo.svg"}}, "mainEntityOfPage": "https://sukizero.com/blog/wordpress-login-url-change.html", "inLanguage": "ja", "articleSection": "ログイン・アカウント", "isPartOf": {"@id": "https://sukizero.com/#website"}}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "wp-login.phpのままにしておくと、危ないのでしょうか？", "acceptedAnswer": {"@type": "Answer", "text": "既定のURLのままでも、それだけで危ないとは言えません。WordPressの公式ドキュメントは、主な守りの一覧にログインURLの変更を入れていないのです。挙がっているのは、強いパスワード、2段階認証、試行回数の制限などでした。この3つが整っていれば、既定のURLでも守りは重なっています。反対に、どれも入れていないなら、URLより先に整えてください。変更は、そのあとで考えれば間に合うでしょう。"}}, {"@type": "Question", "name": "変更後のログインURLは、どんな文字列にすればよいですか？", "acceptedAnswer": {"@type": "Answer", "text": "推測されにくい文字列にします。「login」や「admin」のような、ありがちな名前は避けてください。SiteGuard WP Pluginの開発元も、容易に推測されにくい名前を勧めています。このプラグインで使えるのは、4文字以上の英数字とハイフン、アンダーバーです。会社名やサイト名だけの名前も、避けるのが無難でしょう。決めた名前は、パスワードと同じように控えておきます。"}}, {"@type": "Question", "name": "新しいログインURLを忘れて、管理画面に入れなくなりました。どうすればよいですか？", "acceptedAnswer": {"@type": "Answer", "text": "まず、ブラウザーのブックマークと履歴、変更を知らせるメールを探してください。見つからないときは、サーバーのファイルに入って戻します。WordPressの公式ドキュメントには、pluginsフォルダの名前を変える方法があるのです。名前を変えると、すべてのプラグインが止まります。ログインできたら、フォルダの名前を戻して1つずつ有効にしましょう。SiteGuard WP Pluginでは、.htaccessの記述を消す手順も案内されています。不安なときは、制作会社やサーバー会社に相談してください。"}}, {"@type": "Question", "name": "プラグインを使わずに、ログインURLを変更できますか？", "acceptedAnswer": {"@type": "Answer", "text": "本体の設定画面には、ログインURLを変える項目がありません。.htaccessなどを自分で書き換える方法は、勧めにくいのです。公式ドキュメントも、大がかりな.htaccessの書き換えを古い手法として挙げました。当てにならず、ほかの機能を壊すことがあるという理由です。URLを変える代わりに、サーバー側でログイン画面をしぼる方法もあります。接続元のIPアドレスで制限する例が、同じページに載っているのです。サーバーの管理画面に同じ種類の機能がないか、先に確かめましょう。"}}, {"@type": "Question", "name": "無料の診断で、ログインURLが変更されているかは分かりますか？", "acceptedAnswer": {"@type": "Answer", "text": "スキゼロの無料簡易診断は、ログインURLが変わっているかを調べていません。見ているのは、ログイン名の見え方やWordPress本体の更新など、外から見える8項目です。ログイン名が外から見えていると、鍵の半分を知られた状態になります。あわせて確かめておくと、入口の守りを見直すきっかけになるでしょう。ログインURLそのものは、ブラウザーで/wp-login.phpを開けば確かめられます。変更が効いていれば、ログイン画面は表示されません。"}}]}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "トップ", "item": "https://sukizero.com/"}, {"@type": "ListItem", "position": 2, "name": "ブログ", "item": "https://sukizero.com/blog/index.html"}, {"@type": "ListItem", "position": 3, "name": "WordPressのログインURLを変更すると安全になる？｜効果と限界、変えるときの注意点"}]}]</script>
 </head>
 <body>
@@ -222,6 +222,6 @@
     </nav>
   </div>
 </footer>
-<script src="../assets/site.js?v=20261224a"></script>
+<script src="../assets/site.js?v=20261226a"></script>
 </body>
 </html>

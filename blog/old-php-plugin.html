@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-<!-- BUILD_TAG: 20261224a -->
+<!-- BUILD_TAG: 20261226a -->
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>古いバージョンのPHPでしか動かないプラグインへの対処｜本当に動かないかの確かめ方と替える前の試し方｜スキゼロ</title>
@@ -25,7 +25,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Zen+Kaku+Gothic+New:wght@700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/style.css?v=20261224a">
+<link rel="stylesheet" href="../assets/style.css?v=20261226a">
 <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "古いバージョンのPHPでしか動かないプラグインへの対処｜本当に動かないかの確かめ方と替える前の試し方", "description": "古いバージョンのPHPでしか動かないと言われるプラグインへの対処を解説します。配布ページとエラーの記録での確かめ方や、代わりに替えるなどの選べる道、替える前の試し方とPHP 8.2の期限も紹介します。", "image": "https://sukizero.com/blog/img/eyecatch-055-v3.webp", "datePublished": "2026-12-26", "dateModified": "2026-12-26", "author": {"@type": "Organization", "name": "スキゼロ（インフォサクセス）", "url": "https://sukizero.com/about.html"}, "publisher": {"@type": "Organization", "@id": "https://sukizero.com/#org", "name": "スキゼロ", "url": "https://sukizero.com/", "logo": {"@type": "ImageObject", "url": "https://sukizero.com/assets/logo.svg"}}, "mainEntityOfPage": "https://sukizero.com/blog/old-php-plugin.html", "inLanguage": "ja", "articleSection": "PHP・サーバー", "isPartOf": {"@id": "https://sukizero.com/#website"}}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "PHPを上げずに、古いバージョンのまま使い続けてもよいですか？", "acceptedAnswer": {"@type": "Answer", "text": "おすすめできません。サイトはすぐには止まらなくても、期限を過ぎた版には直されない弱点が残ります。php.netの表では、8.2の修正は2026年12月31日までです。8.1とそれより前の版は、すでに表から外れました。WordPressの公式も、7.4以上で動くとしています。ただし、そうした古い版はサイトを弱点にさらすという注意つきです。プラグインを替える計画を立て、上げる日を決めてください。"}}, {"@type": "Question", "name": "配布ページの「PHP バージョン」が古い版のままなら、新しいPHPでは動かないのですか？", "acceptedAnswer": {"@type": "Answer", "text": "そうとは限りません。この欄は、動かすのに要る最低の版を書く項目です。古い版が書かれていても、新しい版で動くプラグインはあるでしょう。逆に、新しい版で動くと約束する欄でもありません。確かめるには、試す場所で新しいPHPに切り替えて動かすのが確実です。最終更新日とサポートフォーラムも、あわせて見てください。"}}, {"@type": "Question", "name": "作者に問い合わせても返事がありません。どうすればよいですか？", "acceptedAnswer": {"@type": "Answer", "text": "返事を待つ期限を決め、過ぎたら代わりのプラグインを探してください。開発者向けの手引きでは、無料のサポートを出すかどうかは作者の判断です。返事が来ない場合も考えて、先に計画を立てておきましょう。配布ページの最終更新日が何年も前なら、待つより替えるほうが早いはずです。有料のプラグインなら、販売元の窓口にも問い合わせられます。"}}, {"@type": "Question", "name": "有料のプラグインは、どこで対応するPHPの版を確かめればよいですか？", "acceptedAnswer": {"@type": "Answer", "text": "販売元のサイトにある説明や、更新の履歴を見てください。WordPressの公式の案内も、開発元のサイトで最終更新日を確かめるよう勧めています。買ったときの記録があれば、新しい版を受け取れるかも確かめましょう。分からないときは、今のPHPと上げたい版を伝えて販売元に尋ねます。返事を待つあいだに試す場所で動かしておくと、判断が早まるでしょう。"}}, {"@type": "Question", "name": "スキゼロの無料簡易診断で、動かないプラグインが分かりますか？", "acceptedAnswer": {"@type": "Answer", "text": "分かりません。無料簡易診断は、外から見える範囲だけを見る仕組みです。管理画面やファイルの中は見ないため、新しいPHPで動くかどうかは試せません。判定する8項目には、PHPとプラグインの項目も入っています。外から見て古さが分かる状態かを知る手がかりに使ってください。動くかどうかは、試す場所で確かめる必要があるでしょう。"}}]}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "トップ", "item": "https://sukizero.com/"}, {"@type": "ListItem", "position": 2, "name": "ブログ", "item": "https://sukizero.com/blog/index.html"}, {"@type": "ListItem", "position": 3, "name": "古いバージョンのPHPでしか動かないプラグインへの対処｜本当に動かないかの確かめ方と替える前の試し方"}]}]</script>
 </head>
 <body>
@@ -208,6 +208,6 @@
     </nav>
   </div>
 </footer>
-<script src="../assets/site.js?v=20261224a"></script>
+<script src="../assets/site.js?v=20261226a"></script>
 </body>
 </html>

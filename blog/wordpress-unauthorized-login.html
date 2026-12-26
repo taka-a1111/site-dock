@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-<!-- BUILD_TAG: 20261224a -->
+<!-- BUILD_TAG: 20261226a -->
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>WordPressの管理画面に不正ログインされたときの対処｜すぐやる3つと再発防止｜スキゼロ</title>
@@ -25,7 +25,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Zen+Kaku+Gothic+New:wght@700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/style.css?v=20261224a">
+<link rel="stylesheet" href="../assets/style.css?v=20261226a">
 <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "WordPressの管理画面に不正ログインされたときの対処｜すぐやる3つと再発防止", "description": "WordPressの管理画面に不正ログインされたときに、すぐやることを順番にまとめました。記録と控え、パスワードの変更、知らないユーザーの削除から、裏口の確認、再発を防ぐ設定、専門家に頼む目安まで解説します。", "image": "https://sukizero.com/blog/img/eyecatch-013-v3.webp", "datePublished": "2026-11-14", "dateModified": "2026-11-14", "author": {"@type": "Organization", "name": "スキゼロ（インフォサクセス）", "url": "https://sukizero.com/about.html"}, "publisher": {"@type": "Organization", "@id": "https://sukizero.com/#org", "name": "スキゼロ", "url": "https://sukizero.com/", "logo": {"@type": "ImageObject", "url": "https://sukizero.com/assets/logo.svg"}}, "mainEntityOfPage": "https://sukizero.com/blog/wordpress-unauthorized-login.html", "inLanguage": "ja", "articleSection": "ログイン・アカウント", "isPartOf": {"@id": "https://sukizero.com/#website"}}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "管理画面に入れなくなりました。まず何をすればいいですか？", "acceptedAnswer": {"@type": "Answer", "text": "まず、ログイン画面の「パスワードをお忘れですか？」から再設定を試してください。メールが届かないときは、管理者メールアドレスを変えられている可能性があります。その場合は、サーバーの管理画面からデータベースに入り、パスワードを直すのが次の手です。操作に自信がなければ、サーバー会社や制作会社に相談してください。"}}, {"@type": "Question", "name": "不正ログインされたら、WordPressを入れ直したほうがいいですか？", "acceptedAnswer": {"@type": "Answer", "text": "入れ直しだけでは、データベースやアップロードしたファイルに残った仕掛けは消えません。公式の手引きは、本体のファイルを同じ版の公式のファイルで置き換える方法を示しています。管理画面の再インストールの機能は使わないよう書かれている点に注意してください。テーマやプラグインも、公式の配布元から入れ直すのが安全です。"}}, {"@type": "Question", "name": "ログインの試行回数の制限だけで、不正ログインは防げますか？", "acceptedAnswer": {"@type": "Answer", "text": "回数の制限は、総当たりで次々に試す攻撃には効果があります。ただ、使い回しのパスワードを最初から知られていると、少ない回数で入られてしまうのです。二段階認証や、管理画面に入れる場所を絞る設定と組み合わせてください。サーバー側で制限をかけられる場合もあります。どれか1つに頼らず、重ねて守るのが基本です。"}}, {"@type": "Question", "name": "不正ログインされたことを、お客さまに知らせる必要はありますか？", "acceptedAnswer": {"@type": "Answer", "text": "訪問者や会員の個人情報が漏れたおそれがあるなら、本人への通知が必要になる場合があります。報告の対象になる事態では、委員会への報告と本人への通知の両方が義務です。対象かどうか迷うときは、委員会の案内や専門家に確かめてください。個人情報が関わらない書き換えだけでも、お知らせを出すと信頼を保ちやすくなります。"}}, {"@type": "Question", "name": "不正ログインを防ぐために、日ごろからできることはありますか？", "acceptedAnswer": {"@type": "Answer", "text": "本体とプラグインを最新に保ち、使っていないプラグインやユーザーを消しておくことです。バックアップを、サーバーとは別の場所にも定期的に残しておくと立て直しが早くなります。月に1度は、ユーザーの一覧とアプリケーションパスワードを見直してください。ログインを知らせるプラグインを入れると、不審な入り方に早く気づけます。外からの点検なら、このサイトの無料簡易診断が手軽です。"}}]}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "トップ", "item": "https://sukizero.com/"}, {"@type": "ListItem", "position": 2, "name": "ブログ", "item": "https://sukizero.com/blog/index.html"}, {"@type": "ListItem", "position": 3, "name": "WordPressの管理画面に不正ログインされたときの対処｜すぐやる3つと再発防止"}]}]</script>
 </head>
 <body>
@@ -166,7 +166,7 @@
 <p><span class="mark-yellow">同じことが2回起きたら、自分で片付けるのをやめる</span>くらいの気持ちでいてください。このサイトの詳細診断では、管理画面のユーザーと権限、サーバーの設定まで確かめています。</p>
 <p>診断の違いは、<a href="website-security-diagnosis.html">ホームページのセキュリティ診断とは？無料と有料の違いと選び方</a>で紹介しました。</p>
 
-<div class="art-cta"><strong>自分で直すのが難しいときは、代わりに復旧します</strong><p>被害の確認から、復元、入口をふさぐ作業まで14,800円〜（税込）。相談と見積もりは無料で、お支払いは復旧のあとです。</p><p class="acts"><a class="btn btn-cta btn-urgent" href="../contact.html?plan=urgent">急ぎで相談する</a><a class="btn btn-line" href="../recovery.html">内容と料金を見る</a></p><p class="sub">改ざんされていない方は、<a href="../#top">無料の簡易診断</a>で弱点を確かめられます。</p></div>
+<div class="art-cta"><strong>自分で直すのが難しいときは、代わりに復旧します</strong><p>被害の確認から、復元、入口をふさぐ作業まで行います。金額は、状況を確かめてお見積もりします。相談と見積もりは無料で、お支払いは復旧のあとです。</p><p class="acts"><a class="btn btn-cta btn-urgent" href="../contact.html?plan=urgent">急ぎで相談する</a><a class="btn btn-line" href="../recovery.html">内容と料金を見る</a></p><p class="sub">改ざんされていない方は、<a href="../#top">無料の簡易診断</a>で弱点を確かめられます。</p></div>
 
 <h2 id="s6">WordPressの不正ログインに関するよくある質問</h2>
 
@@ -214,6 +214,6 @@
     </nav>
   </div>
 </footer>
-<script src="../assets/site.js?v=20261224a"></script>
+<script src="../assets/site.js?v=20261226a"></script>
 </body>
 </html>

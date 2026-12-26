@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-<!-- BUILD_TAG: 20261224a -->
+<!-- BUILD_TAG: 20261226a -->
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>改ざん検知でホームページを毎日チェックする仕組み｜外から見る方法と中から見る方法の組み合わせ方｜スキゼロ</title>
@@ -25,7 +25,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Zen+Kaku+Gothic+New:wght@700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/style.css?v=20261224a">
+<link rel="stylesheet" href="../assets/style.css?v=20261226a">
 <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "改ざん検知でホームページを毎日チェックする仕組み｜外から見る方法と中から見る方法の組み合わせ方", "description": "改ざん検知の仕組みを、外から画面を見る方法と中からファイルを見る方法に分けて解説します。毎日回すときの見る場所・頻度・担当の決め方と、知らせを受けたときの動き方、検知の限界も紹介します。", "image": "https://sukizero.com/blog/img/eyecatch-060-v3.webp", "datePublished": "2026-12-31", "dateModified": "2026-12-31", "author": {"@type": "Organization", "name": "スキゼロ（インフォサクセス）", "url": "https://sukizero.com/about.html"}, "publisher": {"@type": "Organization", "@id": "https://sukizero.com/#org", "name": "スキゼロ", "url": "https://sukizero.com/", "logo": {"@type": "ImageObject", "url": "https://sukizero.com/assets/logo.svg"}}, "mainEntityOfPage": "https://sukizero.com/blog/website-tampering-detection.html", "inLanguage": "ja", "articleSection": "診断・チェック", "isPartOf": {"@id": "https://sukizero.com/#website"}}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "改ざん検知の仕組みは、小さな会社のホームページにも要りますか？", "acceptedAnswer": {"@type": "Answer", "text": "要ると考えてください。JPCERT/CCの四半期レポートでも、2026年7〜9月の改ざんの報告は600件を超えていました。改ざんは、見た目を変えずに裏でリンクを足す形もあるため、規模に関係なく気づきにくいのです。まずは、Search Consoleの登録と、メッセージのメール転送から始めるとよいでしょう。外からの見張りを、手軽に1つ足せます。"}}, {"@type": "Question", "name": "サーバーに入れなくても、できる改ざん検知はありますか？", "acceptedAnswer": {"@type": "Answer", "text": "外から見る方法なら、サーバーに入る権限がなくても始められます。Search Consoleや、セーフブラウジングのサイトステータスがその例です。トップや入力画面を毎日開き、前の日と見比べるだけでも、気づける変化はあるでしょう。ただし、サーバーの中に置かれたファイルは、外からは見えません。中は、制作会社やサーバー会社に見てもらう形を考えてください。"}}, {"@type": "Question", "name": "改ざん検知のプラグインとサーバーの機能は、両方要りますか？", "acceptedAnswer": {"@type": "Answer", "text": "見る場所が違うので、組み合わせる意味はあります。エックスサーバーのWeb改ざん検知設定は、指定したURLからリンクをたどって診断する機能です。Wordfence Securityのようなプラグインは、ファイルを公式のものと比べます。ページを見る側とファイルを見る側に分かれるため、重ねても役割はぶつかりません。WordPressの公式の手引きは、見張りを攻撃者に止められにくい形で動かすよう勧めています。"}}, {"@type": "Question", "name": "毎日チェックするのが難しいときは、どうすればよいですか？", "acceptedAnswer": {"@type": "Answer", "text": "人が毎日見るのが難しければ、自動で知らせが届く形を先に作りましょう。Search Consoleのメッセージの転送や、サーバー会社の検知の機能がその例です。人が見る点検は、JPCERT/CCの目安にある週に1回から始めても構いません。続けられない頻度を決めるより、無理のない頻度で記録を残すほうが役に立ちます。自社で回せないときは、保守を頼んでいる制作会社に、見張りの範囲を相談してください。"}}, {"@type": "Question", "name": "スキゼロの無料簡易診断で、改ざんされたかどうか分かりますか？", "acceptedAnswer": {"@type": "Answer", "text": "分かりません。無料簡易診断は、外から見える範囲だけを見て、8項目をA〜Eで判定するものです。管理画面やファイル、データベースの中は見ないため、改ざんの有無は判定しません。分かるのは、PHPや本体、プラグインの古さなど、改ざんの入口になりやすい弱点です。改ざん検知の仕組みと組み合わせて、入口の点検に使ってください。"}}]}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "トップ", "item": "https://sukizero.com/"}, {"@type": "ListItem", "position": 2, "name": "ブログ", "item": "https://sukizero.com/blog/index.html"}, {"@type": "ListItem", "position": 3, "name": "改ざん検知でホームページを毎日チェックする仕組み｜外から見る方法と中から見る方法の組み合わせ方"}]}]</script>
 </head>
 <body>
@@ -228,6 +228,6 @@
     </nav>
   </div>
 </footer>
-<script src="../assets/site.js?v=20261224a"></script>
+<script src="../assets/site.js?v=20261226a"></script>
 </body>
 </html>

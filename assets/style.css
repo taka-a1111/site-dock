@@ -811,6 +811,7 @@ section + section{border-top:1px solid var(--rule-soft)}
 .svc-price{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 16px;margin-top:26px;padding:14px 0;border-top:1.5px solid var(--ink);border-bottom:1.5px solid var(--ink);max-width:40em;font-size:14px;font-weight:700}
 .svc-price b{font-family:var(--display);font-weight:900;font-size:34px;line-height:1.1;font-variant-numeric:tabular-nums}
 .svc-price b small{font-family:var(--sans);font-size:13px;margin-left:3px}
+.svc-price b.svc-quote{font-size:23px;line-height:1.35}
 .svc-acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
 .btn-urgent{background:var(--stamp)}
 .btn-urgent:hover{background:var(--stamp-dark)}

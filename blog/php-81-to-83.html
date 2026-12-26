@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-<!-- BUILD_TAG: 20261224a -->
+<!-- BUILD_TAG: 20261226a -->
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>PHP 8.1から8.3へ上げる前に確認すること｜止まりやすい変化と事前チェックの手順｜スキゼロ</title>
@@ -25,7 +25,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Zen+Kaku+Gothic+New:wght@700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/style.css?v=20261224a">
+<link rel="stylesheet" href="../assets/style.css?v=20261226a">
 <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "PHP 8.1から8.3へ上げる前に確認すること｜止まりやすい変化と事前チェックの手順", "description": "PHP 8.1から8.3へ上げる前に確認することを、サポートの期限、止まりやすい書き方の変化、事前の4つの確認、切り替えの手順の順に解説します。エラーが出たときの戻し方も紹介するので、作業の前に読んでおいてください。", "image": "https://sukizero.com/blog/img/eyecatch-022-v3.webp", "datePublished": "2026-11-23", "dateModified": "2026-11-23", "author": {"@type": "Organization", "name": "スキゼロ（インフォサクセス）", "url": "https://sukizero.com/about.html"}, "publisher": {"@type": "Organization", "@id": "https://sukizero.com/#org", "name": "スキゼロ", "url": "https://sukizero.com/", "logo": {"@type": "ImageObject", "url": "https://sukizero.com/assets/logo.svg"}}, "mainEntityOfPage": "https://sukizero.com/blog/php-81-to-83.html", "inLanguage": "ja", "articleSection": "PHP・サーバー", "isPartOf": {"@id": "https://sukizero.com/#website"}}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "PHP 8.1のままだと、すぐにサイトが見られなくなりますか？", "acceptedAnswer": {"@type": "Answer", "text": "すぐに見られなくなるわけではありません。サポートが終わっても、PHPはそのまま動き続けます。ただ、新しく見つかった弱点が直らないため、狙われやすい状態が続くのです。サーバー会社が古い版の提供を止めると、自動で切り替わることもあります。思わぬ時期に表示が崩れないよう、自分で計画を立てて上げておきましょう。"}}, {"@type": "Question", "name": "8.2を挟まずに、8.1から8.3へ直接上げても大丈夫ですか？", "acceptedAnswer": {"@type": "Answer", "text": "多くの場合、直接上げて問題ありません。8.2で入った変化は、8.3にもそのまま含まれています。間に8.2を挟んでも、確かめる中身はほとんど変わらないのです。ただし、古いプラグインが多いサイトでは、警告がまとめて出ることがあります。試し用の場所があるなら、先にそこで8.3を試しておくと安心して進められるでしょう。"}}, {"@type": "Question", "name": "「Deprecated」という文字が画面に出ました。壊れたのですか？", "acceptedAnswer": {"@type": "Answer", "text": "Deprecatedは、推奨されない書き方を使っているという警告です。多くの場合、その機能はそのまま動いています。ただ、画面に警告の文が出ると見た目が崩れるため、そのままにはできません。警告に出る名前から原因のプラグインを探し、更新か入れ替えを考えてください。急ぐときは、いったん前の版に戻してから落ち着いて探しましょう。"}}, {"@type": "Question", "name": "サーバー会社によって、切り替えの手順は違いますか？", "acceptedAnswer": {"@type": "Answer", "text": "切り替える画面の場所や名前は、サーバー会社ごとに違います。ただ、事前に確かめることと、エラーが出たときの戻し方の考え方は同じです。エックスサーバーは、エックスサーバーでPHPのバージョンを上げる手順と事前チェックにまとめました。ConoHa WINGやさくらのレンタルサーバでも、同じ流れで進められます。"}}, {"@type": "Question", "name": "制作会社に頼むときは、何を伝えればいいですか？", "acceptedAnswer": {"@type": "Answer", "text": "今の版が8.1で、8.3へ上げたいことをまず伝えます。あわせて、確かめてほしいページの一覧と、作業してよい日時を伝えましょう。エラーが出たときに前の版へ戻してよいかも、先に決めておくと話が早くなります。見積もりを頼むときは、プラグインの入れ替えが要る場合の扱いも聞いておいてください。作業のあとに、どのページを確かめたかの報告をもらうと安心です。"}}]}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "トップ", "item": "https://sukizero.com/"}, {"@type": "ListItem", "position": 2, "name": "ブログ", "item": "https://sukizero.com/blog/index.html"}, {"@type": "ListItem", "position": 3, "name": "PHP 8.1から8.3へ上げる前に確認すること｜止まりやすい変化と事前チェックの手順"}]}]</script>
 </head>
 <body>
@@ -199,6 +199,6 @@
     </nav>
   </div>
 </footer>
-<script src="../assets/site.js?v=20261224a"></script>
+<script src="../assets/site.js?v=20261226a"></script>
 </body>
 </html>
