@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<!-- BUILD_TAG: 20261226a -->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>レンタルサーバーの自動バックアップで十分？｜足りなくなる4つの場面と、自分で足す控え｜スキゼロ</title>
+<meta name="description" content="レンタルサーバーの自動バックアップだけで足りるのかを解説します。主な4社で守られる範囲、足りなくなる4つの場面、自分で足す控えの取り方、戻す前に確かめることまで順に紹介します。">
+<link rel="canonical" href="https://sukizero.com/blog/rental-server-auto-backup.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="レンタルサーバーの自動バックアップで十分？｜足りなくなる4つの場面と、自分で足す控え">
+<meta property="og:description" content="レンタルサーバーの自動バックアップだけで足りるのかを解説します。主な4社で守られる範囲、足りなくなる4つの場面、自分で足す控えの取り方、戻す前に確かめることまで順に紹介します。">
+<meta property="og:url" content="https://sukizero.com/blog/rental-server-auto-backup.html">
+<meta property="og:image" content="https://sukizero.com/blog/img/eyecatch-064-v3.webp">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:site_name" content="スキゼロ">
+<meta property="og:locale" content="ja_JP">
+<meta property="article:published_time" content="2027-01-08">
+<meta property="article:section" content="設定・バックアップ">
+<meta name="robots" content="max-image-preview:large, max-snippet:-1">
+<link rel="alternate" type="application/rss+xml" title="スキゼロ ブログ" href="https://sukizero.com/feed.xml">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/favicon.svg?v=20261102a" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Zen+Kaku+Gothic+New:wght@700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css?v=20261226a">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "レンタルサーバーの自動バックアップで十分？｜足りなくなる4つの場面と、自分で足す控え", "description": "レンタルサーバーの自動バックアップだけで足りるのかを解説します。主な4社で守られる範囲、足りなくなる4つの場面、自分で足す控えの取り方、戻す前に確かめることまで順に紹介します。", "image": "https://sukizero.com/blog/img/eyecatch-064-v3.webp", "datePublished": "2027-01-08", "dateModified": "2027-01-08", "author": {"@type": "Organization", "name": "スキゼロ（インフォサクセス）", "url": "https://sukizero.com/about.html"}, "publisher": {"@type": "Organization", "@id": "https://sukizero.com/#org", "name": "スキゼロ", "url": "https://sukizero.com/", "logo": {"@type": "ImageObject", "url": "https://sukizero.com/assets/logo.svg"}}, "mainEntityOfPage": "https://sukizero.com/blog/rental-server-auto-backup.html", "inLanguage": "ja", "articleSection": "設定・バックアップ", "isPartOf": {"@id": "https://sukizero.com/#website"}}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "自動バックアップがあれば、自分でバックアップを取らなくてもいいですか？", "acceptedAnswer": {"@type": "Answer", "text": "自動バックアップだけに任せるのは勧められません。エックスサーバーやさくらインターネットも、利用者自身でも控えを取るよう案内しています。保存期間を過ぎた分や、契約が止まったときの分は、自動の仕組みでは守れないからです。月に1回でも、サーバーの外に自分の控えを置いてください。控えを取ったら、取った日と置き場所を文書に書いておくと、いざというときに迷いません。"}}, {"@type": "Question", "name": "自動バックアップは何時ごろに取られていますか？", "acceptedAnswer": {"@type": "Answer", "text": "エックスサーバーは、バックアップの処理を深夜から行うと説明しています。ほかの会社も、1日1回の仕組みが多いようです。昼に作業してから次の夜までは、作業後の状態が残っていないことになるでしょう。大きな作業の前には、自分で控えを取っておくと安心できます。正確な時刻は会社ごとに違うので、気になる場合は公式の説明か管理画面で確かめてください。"}}, {"@type": "Question", "name": "自動バックアップから戻すと、お問い合わせのメールも消えますか？", "acceptedAnswer": {"@type": "Answer", "text": "メールも戻す対象に選ぶと、サーバーの中のメールはその日の状態に置き換わります。戻した日より後に届いたメールが消えることもあるのです。ホームページだけを戻したいときは、メールを対象から外してください。戻す前に、大事なメールを別の場所へ控えておくとより安全でしょう。フォームの受付を保存するプラグインは、データベースを戻すと記録が消えることもあります。"}}, {"@type": "Question", "name": "サーバー会社に障害が起きたらどうなりますか？", "acceptedAnswer": {"@type": "Answer", "text": "自動バックアップの多くは、サーバーと同じ会社の設備に置かれています。会社やその設備に大きな問題が起きると、控えも使えなくなるおそれがあるでしょう。こうした場面に備えられるのは、サーバーの外に置いた自分の控えだけです。控えは、別の会社のクラウドや社内のパソコンなど、場所を分けて置きましょう。置き場所を2か所に分けておけば、どちらか一方が使えなくなっても戻せます。"}}, {"@type": "Question", "name": "制作会社に任せている場合は、何を聞けばいいですか？", "acceptedAnswer": {"@type": "Answer", "text": "まず、契約中のサーバーの自動バックアップが何日分かを聞いてください。それとは別に、制作会社が控えを取っているかも確かめます。控えの頻度と置き場所、戻すときの連絡先と費用、戻るまでの時間も聞いておきましょう。答えは書面やメールで残しておくと、担当が替わっても困りません。控えを取っていない場合は、頻度と費用を相談して保守の契約に入れてもらうのも1つの方法です。"}}]}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "トップ", "item": "https://sukizero.com/"}, {"@type": "ListItem", "position": 2, "name": "ブログ", "item": "https://sukizero.com/blog/index.html"}, {"@type": "ListItem", "position": 3, "name": "レンタルサーバーの自動バックアップで十分？｜足りなくなる4つの場面と、自分で足す控え"}]}]</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a href="../" class="logo" aria-label="スキゼロ トップへ"><img class="logo-img" src="../assets/logo.svg?v=20261102a" alt="スキゼロ" width="322" height="100"></a>
+    <nav class="gnav" id="gnav" aria-label="メインメニュー"><a href="../service.html">診断について</a><a href="../price.html">料金</a><a href="../partner.html">制作会社さまへ</a><a href="../blog/index.html" class="current" aria-current="page">ブログ</a><a href="../faq.html">よくある質問</a><a href="../#top" class="btn btn-head">無料で診断する</a></nav>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="gnav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg><span>メニュー</span></button>
+  </div>
+</header>
+<main id="main">
+    <div class="page-hero"><div class="wrap">
+    <nav class="crumbs" aria-label="現在地"><a href="../">トップ</a> / <a href="index.html">ブログ</a> / 設定・バックアップ</nav>
+    <h1><span class="h1-main">レンタルサーバーの自動バックアップで十分？</span><span class="h1-sub" data-sep="｜">足りなくなる4つの場面と、自分で足す控え</span></h1>
+    <p><time datetime="2027-01-08">2027.01.08</time></p>
+    <figure class="eyecatch"><img src="img/eyecatch-064-v3.webp" alt="レンタルサーバーの自動バックアップで十分？　足りなくなる4つの場面と、自分で足す控え" width="1200" height="630"></figure>
+  </div></div>
+<section class="sub-sec"><div class="wrap article">
+  <div class="prose">
+<p>レンタルサーバーに自動バックアップが付いているから、自分では何もしなくて大丈夫だと思っていませんか？</p>
+<p>多くのサーバー会社は、毎日の自動バックアップを標準で用意しています。ただし<span class="mark-yellow">守られるのは直近の数日から2週間ほどの分</span>で、戻せない場面もあるのです。</p>
+<p>この記事では、主なレンタルサーバー4社の自動バックアップで守られる範囲を整理しました。足りなくなる場面と、自分で足す控えの取り方、戻す前の確かめ方も紹介します。</p>
+<p>内容は、2027年1月時点の各社の公式の説明に基づくものです。WordPressのバックアップの取り方そのものは、別の記事で詳しく扱っています。</p>
+
+<h2 id="s1">レンタルサーバーの自動バックアップで守られるもの</h2>
+<figure class="fig"><img loading="lazy" decoding="async" src="img/rental-server-auto-backup-fig1.webp" alt="レンタルサーバーの自動バックアップで守られる、ホームページのファイル、メール、データベースの3つと、保存される日数の目安を並べた図" width="1200" height="800"><figcaption>自動バックアップは、直近の一定の期間の分を毎日残す仕組みです</figcaption></figure>
+<p>レンタルサーバーの自動バックアップは、サーバーの中身を毎日決まった時間に写して残す仕組みです。<span class="mark-yellow">残るのは直近の一定の期間の分だけ</span>で、古い分は順に消えていきます。</p>
+<p>何が残るか、何日分残るか、無料で戻せるかは、会社とプランで違うのです。まず主な4社の違いを比べ、各社が説明に添えている注意書きも見ていきましょう。</p>
+
+<h3>主なレンタルサーバー4社の自動バックアップ</h3>
+<table><tr><th>サーバー</th><th>自動バックアップの内容（2027年1月時点の公式の説明）</th></tr><tr><td>エックスサーバー</td><td>全プラン標準。1日1回、ファイル・メールとデータベースの過去14日分。取得と復元は無料</td></tr><tr><td>ConoHa WING</td><td>全プラン標準・無料。1日1回、サイト・メール・データベースの過去14日分</td></tr><tr><td>さくらのレンタルサーバ</td><td>スタンダードプラン以上の「バックアップ＆ステージング」。最大8個まで、無料</td></tr><tr><td>ロリポップ</td><td>自動バックアップはハイスピード・エンタープライズのプラン。7世代分は有料のオプション</td></tr></table>
+<p>エックスサーバーとConoHa WINGは、どのプランでも毎日の自動バックアップが付いています。どちらも過去14日分から、ファイルやデータベースを選んで戻せる作りです。</p>
+<p>さくらのレンタルサーバは、スナップショットを最大8個まで残す方式をとっています。予定を組んでおけば、スナップショットを自動で作ることも可能です。</p>
+<p>ロリポップは、<span class="mark-yellow">プランによって自動バックアップの有無が分かれる</span>ので注意しましょう。どの会社でも、契約中のプランの説明を一度確かめてください。</p>
+
+<h3>サーバー会社も「自分でも取って」と書いている</h3>
+<p>エックスサーバーは、自動バックアップのデータの完全性を保証するものではないと書いています。そのうえで、利用者自身でもバックアップを取るよう強く勧めているのです。</p>
+<p>さくらインターネットも、定期的に手元の環境へ控えを取るよう案内しています。容量やファイル数の制限で、すべてを残せない場合があるためです。</p>
+<p>どちらの説明も、<span class="mark-red"><strong>自動バックアップは最後の備えの1つで、唯一の備えではない</strong></span>という考え方に立っています。自動の分に任せきりにせず、自分の控えと組み合わせて使いましょう。</p>
+<ul class="ref">
+<li>参考：<a href="https://www.xserver.ne.jp/functions/service_backup.php" target="_blank" rel="noopener noreferrer nofollow">自動バックアップ（エックスサーバー）</a></li>
+<li>参考：<a href="https://www.conoha.jp/wing/function/autobackup/" target="_blank" rel="noopener noreferrer nofollow">自動バックアップ（ConoHa WING）</a></li>
+<li>参考：<a href="https://help.sakura.ad.jp/rs/2197/" target="_blank" rel="noopener noreferrer nofollow">バックアップ&amp;ステージングを知りたい（さくらインターネット）</a></li>
+<li>参考：<a href="https://lolipop.jp/service/specs/backup-auto/" target="_blank" rel="noopener noreferrer nofollow">自動バックアップ（ロリポップ）</a></li>
+</ul>
+
+<h2 id="s2">レンタルサーバーの自動バックアップが足りない4つの場面</h2>
+<figure class="fig"><img loading="lazy" decoding="async" src="img/rental-server-auto-backup-fig2.webp" alt="レンタルサーバーの自動バックアップが足りない場面として、気づくのが遅れた、契約が切れた、対象から外れていた、戻すと上書きされるの4つを並べた図" width="1200" height="800"><figcaption>自動バックアップが役に立たないのは、この4つの場面です</figcaption></figure>
+<p>レンタルサーバーの自動バックアップがあっても、戻せない場面はおおよそ決まっています。<span class="mark-yellow">期間・契約・対象・戻し方の4つ</span>に分けると、自社に当てはまるかを確かめやすいでしょう。</p>
+<p>どれも珍しい話ではなく、小さな会社のホームページで起きやすいものです。1つずつ、どんなときに困るのかを、具体的な例とあわせて見ていきます。</p>
+
+<h3>① 気づくのが保存期間より遅れたとき</h3>
+<p>自動バックアップは、保存期間を過ぎた古い分から順に消えていきます。14日分の仕組みなら、15日前の状態にはもう戻せません。</p>
+<p>改ざんは、見た目を変えずに裏で不正なページを増やす形も多く、気づくまで日数がかかりがちです。<span class="mark-red"><strong>気づいた日には、きれいな状態の控えが消えている</strong></span>ことがあります。</p>
+<p>記事や画像を誤って消した場合も同じことが起きるのです。しばらく開いていないページほど、消えたことに気づくのが遅れるでしょう。</p>
+
+<h3>② 契約が切れた・解約したとき</h3>
+<p>自動バックアップは、サーバーの契約の中に入っている機能です。さくらインターネットは、解約や料金の未払いがあるとバックアップも消えると案内しています。</p>
+<p>カードの期限切れで支払いが止まり、気づかないまま契約が終わる例は少なくありません。<span class="mark-yellow">契約が止まると、サイトと控えが一緒に消える</span>点に注意が必要です。</p>
+<p>サーバーを引っ越すときも、前の会社の自動バックアップは新しいサーバーへ付いてきません。移る前に、自分の手元へ控えを1つ取っておいてください。</p>
+
+<h3>③ プランや対象から外れているとき</h3>
+<p>自動バックアップの有無や中身は、同じ会社でもプランによって違います。ロリポップの一部のプランや、さくらのライトプランは対象の外です。</p>
+<p>対象のプランでも、残らないものがあります。エックスサーバーでは、<span class="mark-yellow">キャッシュなど一部のフォルダは対象外</span>と書かれているのです。</p>
+<p>パソコンのメールソフトで受け取ってサーバーから消えたメールも、残りません。古いサーバーの一部は保存期間が7日間なので、自分のサーバーの日数も確かめましょう。</p>
+
+<h3>④ 戻すと全部が上書きされるとき</h3>
+<p>自動バックアップから戻すと、選んだフォルダの中身がすべてその日の状態に置き換わります。バックアップの日より後に作ったファイルは消えると、エックスサーバーも説明しているのです。</p>
+<p>戻したい1ページのために全体を戻すと、その後に書いた記事まで消えかねません。<span class="mark-yellow">戻す範囲を選べないと、失うものが増えます</span>。</p>
+<p>サーバーの空き容量が足りないと、戻す作業そのものが失敗することもあるでしょう。戻す前の準備は、後ろの見出しで詳しく紹介します。</p>
+<ul class="ref">
+<li>参考：<a href="https://www.xserver.ne.jp/manual/man_server_restore.php" target="_blank" rel="noopener noreferrer nofollow">自動バックアップからデータを復元する（エックスサーバー）</a></li>
+<li>参考：<a href="https://lolipop.jp/manual/user/backup-order/" target="_blank" rel="noopener noreferrer nofollow">バックアップオプションについて（ロリポップ）</a></li>
+</ul>
+
+<h2 id="s3">レンタルサーバーの自動バックアップに足す自分の控え</h2>
+<figure class="fig"><img loading="lazy" decoding="async" src="img/rental-server-auto-backup-fig3.webp" alt="レンタルサーバーの自動バックアップに足す自分の控えとして、月に1回サーバーの外へ保存、大きな変更の前に1つ、控えの中身と置き場所を書き残すの3つを示した図" width="1200" height="800"><figcaption>自動の分に、サーバーの外に置く自分の控えを1つ足します</figcaption></figure>
+<p>レンタルサーバーの自動バックアップの弱点は、どれもサーバーと同じ場所と期間に縛られることです。<span class="mark-yellow">サーバーの外に、期間の縛りがない控えを1つ置く</span>と、4つの場面の多くを埋められます。</p>
+<p>難しい仕組みや高い道具は要りません。頻度と置き場所と記録の3つを決めておけば、担当が1人の小さな会社でも続けられるでしょう。</p>
+
+<h3>月に1回、サーバーの外へ控えを取る</h3>
+<p>記事の更新が月に数回ほどの会社のホームページなら、月に1回の控えでも十分に役立ちます。ファイルとデータベースの両方を取り、パソコンやクラウドなどサーバーの外に置いてください。</p>
+<p>古い控えも、すぐには消さずに3か月分ほど残しておきましょう。<span class="mark-yellow">14日より前に戻したいときに頼れる</span>のは、この自分の控えです。</p>
+<p>具体的な手順は、<a href="wordpress-backup.html">WordPressのバックアップの取り方と、戻す練習のしかた</a>で紹介しています。</p>
+
+<h3>大きな変更の前に1つ取る</h3>
+<p>PHPの切り替えや、WordPress本体・テーマの大きな更新の前は、控えを取る良い時期です。作業の直前の状態が手元にあれば、表示が崩れてもすぐに戻せます。</p>
+<p>自動バックアップは夜中に取られることが多く、昼の作業の直前の状態とはずれるのです。<span class="mark-yellow">作業の前に自分で取った控えがいちばん新しい</span>ので、失うものも少なく済むでしょう。</p>
+<p>控えのファイルは、サーバーの公開用のフォルダに置いたままにしないでください。外から取り出されるおそれがあります。</p>
+
+<h3>控えの中身と置き場所を書き残す</h3>
+<p>控えを取っても、どこに何があるかを知っている人がいなければ使えません。取った日、中身、置き場所、戻し方の手順を、1枚の短い文書に書き残しておきましょう。</p>
+<p>運営者の自社サイトも、ページの写しと記事の元の原稿を、サーバーとは別の場所に分けて控えています。<span class="mark-yellow">置き場所を分けて記録しておく</span>と、担当が替わっても迷いません。</p>
+<p>控えの置き場所の注意は、<a href="backup-files-public.html">バックアップファイルを公開フォルダに置く危険</a>で詳しく扱っています。</p>
+<ul class="ref">
+<li>参考：<a href="https://www.ipa.go.jp/security/guide/sme/ug65p90000019cbk-att/jouhousecurity6kajou(kaisetsuhen)_r16.pdf" target="_blank" rel="noopener noreferrer nofollow">情報セキュリティ6か条 解説編（IPA）</a></li>
+<li>参考：<a href="https://developer.wordpress.org/advanced-administration/security/backup/" target="_blank" rel="noopener noreferrer nofollow">WordPress Backups（WordPress.org）</a></li>
+</ul>
+
+<h2 id="s4">レンタルサーバーの自動バックアップで戻す前に確かめること</h2>
+<figure class="fig"><img loading="lazy" decoding="async" src="img/rental-server-auto-backup-fig4.webp" alt="レンタルサーバーの自動バックアップで戻す前に、いつの状態に戻すか、どこまで戻すか、戻したあとに何をするかを順に確かめる流れ図" width="1200" height="800"><figcaption>戻す日・戻す範囲・戻したあとの3つを、作業の前に決めます</figcaption></figure>
+<p>レンタルサーバーの自動バックアップで戻す作業は、管理画面のボタン1つで始められます。手軽な作業だからこそ、<span class="mark-yellow">押す前に決めておくことを先に済ませる</span>のが大切なのです。</p>
+<p>急いで戻すと、必要な記事まで消えたり、同じ被害をくり返したりしかねません。戻す日、戻す範囲、戻したあとにすることの3つを、順に確かめてください。</p>
+
+<h3>いつの状態に戻すかを決める</h3>
+<p>誤って記事やファイルを消しただけなら、消す前の日を選べば足ります。改ざんのときは、<span class="mark-yellow">入り込まれる前の日を選ぶ</span>ことが欠かせません。</p>
+<p>改ざんは、見つけた日より前に入り込まれていることが多いものです。見つけた日の前日に戻しても、不正なファイルが残っている場合があるでしょう。</p>
+<p>いつ入り込まれたかは、ファイルの更新日時やアクセスの記録から見当をつけます。分からないときは、残っている中でいちばん古い日から確かめてください。</p>
+
+<h3>どこまで戻すかを絞る</h3>
+<p>エックスサーバーやConoHa WINGでは、ファイル・メール・データベースを分けて戻せます。壊れたのが記事だけなら、データベースだけを戻す選び方もあるのです。</p>
+<p>全体を戻すほど、その後に足した記事や設定が消える範囲も広がります。<span class="mark-yellow">戻す前に今の状態も1つ控えておく</span>と、戻し方を誤っても取り返せるでしょう。</p>
+<p>空き容量が足りないと戻す作業が失敗するため、大きな不要ファイルは先に片付けておいてください。古い控えのファイルがサーバーに残っていないかも、あわせて見ておきます。</p>
+
+<h3>戻したあとに、入口をふさぐ</h3>
+<p>改ざんから戻した場合、入り込まれた原因が残ったままだと、同じことがまた起きます。WordPressやプラグインの更新と、パスワードの変更を続けて行ってください。</p>
+<p>戻したあとの手順は、<a href="website-tampering-recovery.html">ホームページ改ざんの復旧手順</a>で発見から順にまとめました。<span class="mark-yellow">元に戻すことと、入口をふさぐことは別の作業</span>です。</p>
+<p>戻したあとは、外からの点検で表示や設定に異常がないかも確かめておくと安心できます。数日は、見覚えのないページが増えていないかも見てください。</p>
+<ul class="ref">
+<li>参考：<a href="https://support.conoha.jp/w/autobackup/" target="_blank" rel="noopener noreferrer nofollow">自動バックアップを確認する（ConoHa WINGサポート）</a></li>
+<li>参考：<a href="https://www.xserver.ne.jp/manual/man_server_restore.php" target="_blank" rel="noopener noreferrer nofollow">自動バックアップからデータを復元する（エックスサーバー）</a></li>
+</ul>
+
+<h2 id="s5">レンタルサーバーの自動バックアップを今日確かめる5つの項目</h2>
+<figure class="fig"><img loading="lazy" decoding="async" src="img/rental-server-auto-backup-fig5.webp" alt="レンタルサーバーの自動バックアップについて、対象のプランか、保存される日数、メールとデータベースを含むか、戻す費用、自分で戻せるかの5つを確かめるチェックリストの図" width="1200" height="800"><figcaption>契約中のサーバーの説明で、この5つを一度確かめておきます</figcaption></figure>
+<p>レンタルサーバーの自動バックアップは、契約した日から中身を見直さないままのことが多いものです。<span class="mark-yellow">5つの項目を一度だけ確かめておく</span>と、いざというときに慌てずに済みます。</p>
+<p>どれも、サーバー会社の公式の説明か、契約中の管理画面で確かめられる項目です。制作会社に任せている場合は、この5つを聞いて答えをもらってください。</p>
+
+<h3>① 契約中のプランが対象か</h3>
+<p>最初に、契約しているプランに自動バックアップが付いているかを確かめます。同じ会社でも、安いプランには付いていない場合があるからです。</p>
+<p>管理画面に自動バックアップの一覧があり、<span class="mark-yellow">最近の日付のデータが並んでいれば</span>動いていると分かります。昨日や今日の日付が見えるかを、目で確かめてください。</p>
+<p>一覧が見当たらないときは、プランの比べる表か、サーバー会社の問い合わせ窓口で聞いてみましょう。答えは、控えの記録と同じ文書に書いておくと便利です。</p>
+
+<h3>② 何日分が残るか</h3>
+<p>次に、何日分、または何世代分が残るかを確かめます。14日分なのか7日分なのかで、<span class="mark-yellow">自分で控えを取る間隔の目安も変わる</span>のです。</p>
+<p>残る日数が短いほど、自分の控えを取る間隔も短くしたほうが安心できます。逆に更新がほとんどないサイトなら、月に1回の控えと組み合わせても足りるでしょう。</p>
+<p>分かった日数は、控えの記録の文書に一緒に書いておいてください。プランを変えたときは、日数も変わっていないかを見直します。</p>
+
+<h3>③ メールとデータベースを含むか</h3>
+<p>ファイルだけが残り、データベースやメールが残らない仕組みもあります。WordPressの記事はデータベースに入っているので、<span class="mark-yellow">データベースが対象かは必ず確かめましょう</span>。</p>
+<p>メールも、サーバーに残っている分だけが対象になる仕組みが多く見られます。パソコンに受け取ったメールは、パソコン側の控えで守るしかありません。</p>
+<p>含まれないものが分かったら、その分だけを自分の控えで補えば十分です。大事な取引のメールは、別の場所にも保存しておきましょう。</p>
+
+<h3>④ 戻すのに費用がかかるか</h3>
+<p>エックスサーバーやConoHa WINGは、自動バックアップから戻す作業を無料としています。一方で、有料のオプションとして用意している会社もあるのです。</p>
+<p>急いで戻したい場面で、費用や申し込みの手順を調べ始めると時間がかかります。<span class="mark-yellow">費用と申し込み先を先に控えておく</span>と、その場で迷わずに済むでしょう。</p>
+<p>料金やしくみは変わることがあるので、年に1回は公式の説明を見直してください。見直した日も、記録の文書に残しておきます。</p>
+
+<h3>⑤ 自分で戻せるか、頼む必要があるか</h3>
+<p>管理画面から自分で戻せるのか、サーバー会社や制作会社に頼むのかも確かめます。ロリポップは、戻す操作は利用者自身で行う必要があると書いているのです。</p>
+<p>自分で戻せる場合も、<span class="mark-yellow">誰がログインして押すのかを決めておきます</span>。ログインの情報が分からない状態では、どの仕組みも使えません。</p>
+<p>制作会社に任せているなら、戻すときの連絡先と、かかる費用を聞いておきましょう。休みの日に連絡がつくかも、確かめておくと安心です。</p>
+<ul class="ref">
+<li>参考：<a href="https://www.xserver.ne.jp/news_detail.php?view_id=8207" target="_blank" rel="noopener noreferrer nofollow">「過去14日分」のバックアップデータを無料で取得可能に（エックスサーバー）</a></li>
+<li>参考：<a href="https://lolipop.jp/service/specs/backup-auto/" target="_blank" rel="noopener noreferrer nofollow">自動バックアップ（ロリポップ）</a></li>
+</ul>
+
+<div class="art-cta"><strong>戻せる備えと一緒に、今のホームページの状態も確かめませんか</strong><p>URLを入れるだけで、8項目をA〜Eで無料判定します。改ざんの入口になりやすい古いプラグインや設定の抜けが分かります。結果票（A4・全8ページ）では、脆弱性情報（NVD）との照合も行います。見張りを任せる定期診断は月4,980円から（税込）です。</p><a class="btn btn-cta" href="../#top">無料で診断する</a></div>
+
+<h2 id="s6">レンタルサーバーの自動バックアップに関するよくある質問</h2>
+
+<h3>自動バックアップがあれば、自分でバックアップを取らなくてもいいですか？</h3>
+<p>自動バックアップだけに任せるのは勧められません。エックスサーバーやさくらインターネットも、利用者自身でも控えを取るよう案内しています。</p>
+<p>保存期間を過ぎた分や、契約が止まったときの分は、自動の仕組みでは守れないからです。月に1回でも、サーバーの外に自分の控えを置いてください。</p>
+<p>控えを取ったら、取った日と置き場所を文書に書いておくと、いざというときに迷いません。</p>
+
+<h3>自動バックアップは何時ごろに取られていますか？</h3>
+<p>エックスサーバーは、バックアップの処理を深夜から行うと説明しています。ほかの会社も、1日1回の仕組みが多いようです。</p>
+<p>昼に作業してから次の夜までは、作業後の状態が残っていないことになるでしょう。大きな作業の前には、自分で控えを取っておくと安心できます。</p>
+<p>正確な時刻は会社ごとに違うので、気になる場合は公式の説明か管理画面で確かめてください。</p>
+
+<h3>自動バックアップから戻すと、お問い合わせのメールも消えますか？</h3>
+<p>メールも戻す対象に選ぶと、サーバーの中のメールはその日の状態に置き換わります。戻した日より後に届いたメールが消えることもあるのです。</p>
+<p>ホームページだけを戻したいときは、メールを対象から外してください。戻す前に、大事なメールを別の場所へ控えておくとより安全でしょう。</p>
+<p>フォームの受付を保存するプラグインは、データベースを戻すと記録が消えることもあります。</p>
+
+<h3>サーバー会社に障害が起きたらどうなりますか？</h3>
+<p>自動バックアップの多くは、サーバーと同じ会社の設備に置かれています。会社やその設備に大きな問題が起きると、控えも使えなくなるおそれがあるでしょう。</p>
+<p>こうした場面に備えられるのは、サーバーの外に置いた自分の控えだけです。控えは、別の会社のクラウドや社内のパソコンなど、場所を分けて置きましょう。</p>
+<p>置き場所を2か所に分けておけば、どちらか一方が使えなくなっても戻せます。</p>
+
+<h3>制作会社に任せている場合は、何を聞けばいいですか？</h3>
+<p>まず、契約中のサーバーの自動バックアップが何日分かを聞いてください。それとは別に、制作会社が控えを取っているかも確かめます。</p>
+<p>控えの頻度と置き場所、戻すときの連絡先と費用、戻るまでの時間も聞いておきましょう。答えは書面やメールで残しておくと、担当が替わっても困りません。</p>
+<p>控えを取っていない場合は、頻度と費用を相談して保守の契約に入れてもらうのも1つの方法です。</p>
+
+<h2 id="s7">まとめ</h2>
+<p>レンタルサーバーの自動バックアップは、直近の数日から2週間ほどの分を守る仕組みです。<span class="mark-yellow">期間・契約・対象・戻し方の4つの場面</span>では、自動の分だけでは戻せません。</p>
+<p>サーバーの外に月に1回の自分の控えを置き、大きな変更の前にも1つ取ってください。戻すときは、戻す日と範囲を先に決め、戻したあとに入口をふさぎます。</p>
+<p>まずは今日、契約中のプランが対象か、何日分残るかを確かめましょう。メールとデータベースを含むかも、あわせて見ておくと安心です。</p>
+
+    <div class="author"><div><b>この記事を書いた人</b><br>スキゼロ（運営：インフォサクセス）　WordPress制作12年以上、SEO 15年以上。SEO検定1級。<a href="../about.html">運営者情報</a></div></div>
+  </div>
+  <aside class="toc" aria-label="目次"><strong>目次</strong><ol><li><a href="#s1">自動バックアップで守られるもの</a></li><li><a href="#s2">足りない4つの場面</a></li><li><a href="#s3">自分で足す控え</a></li><li><a href="#s4">戻す前に確かめること</a></li><li><a href="#s5">今日確かめる5つの項目</a></li><li><a href="#s6">よくある質問</a></li><li><a href="#s7">まとめ</a></li></ol></aside>
+</div></section>
+<section class="cta-band">
+  <div class="wrap">
+    <div><h2>まずは、今の状態を知るところから。</h2><p>URLを入れるだけで、数十秒で判定が出ます。登録はいりません。</p></div>
+    <a href="../#top" class="btn btn-cta">無料で診断する</a>
+  </div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <a href="../" class="logo"><img class="logo-img" src="../assets/logo.svg?v=20261102a" alt="スキゼロ" width="322" height="100"></a>
+    <nav class="foot-links" aria-label="サイト情報">
+      <a href="../service.html">診断について</a><a href="../price.html">料金</a><a href="../php-update.html">PHPの切り替え</a><a href="../recovery.html">改ざんの復旧</a><a href="../partner.html">制作会社さまへ</a><a href="../blog/index.html">ブログ</a><a href="../faq.html">よくある質問</a><a href="../about.html">運営者情報</a><a href="../contact.html">お問い合わせ</a><a href="../tokushoho.html">特定商取引法に基づく表記</a><a href="../terms.html">利用規約</a><a href="../privacy.html">プライバシーポリシー</a>
+    </nav>
+  </div>
+</footer>
+<script src="../assets/site.js?v=20261226a"></script>
+</body>
+</html>
