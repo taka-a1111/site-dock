@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<!-- BUILD_TAG: 20261226a -->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Wixのセキュリティ対策は必要？｜STUDIOも同じ、運営会社が守る部分と自分で守る部分｜スキゼロ</title>
+<meta name="description" content="WixやSTUDIOで作ったホームページにもセキュリティ対策が要るのかを解説します。運営会社が守る部分と自分で守る4つの部分、今日できる設定、外から確かめる方法まで順に紹介します。">
+<link rel="canonical" href="https://sukizero.com/blog/wix-studio-security.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Wixのセキュリティ対策は必要？｜STUDIOも同じ、運営会社が守る部分と自分で守る部分">
+<meta property="og:description" content="WixやSTUDIOで作ったホームページにもセキュリティ対策が要るのかを解説します。運営会社が守る部分と自分で守る4つの部分、今日できる設定、外から確かめる方法まで順に紹介します。">
+<meta property="og:url" content="https://sukizero.com/blog/wix-studio-security.html">
+<meta property="og:image" content="https://sukizero.com/blog/img/eyecatch-079-v3.webp">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:site_name" content="スキゼロ">
+<meta property="og:locale" content="ja_JP">
+<meta property="article:published_time" content="2027-01-09">
+<meta property="article:section" content="攻撃の基礎知識">
+<meta name="robots" content="max-image-preview:large, max-snippet:-1">
+<link rel="alternate" type="application/rss+xml" title="スキゼロ ブログ" href="https://sukizero.com/feed.xml">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/favicon.svg?v=20261102a" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Zen+Kaku+Gothic+New:wght@700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css?v=20261226a">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Wixのセキュリティ対策は必要？｜STUDIOも同じ、運営会社が守る部分と自分で守る部分", "description": "WixやSTUDIOで作ったホームページにもセキュリティ対策が要るのかを解説します。運営会社が守る部分と自分で守る4つの部分、今日できる設定、外から確かめる方法まで順に紹介します。", "image": "https://sukizero.com/blog/img/eyecatch-079-v3.webp", "datePublished": "2027-01-09", "dateModified": "2027-01-09", "author": {"@type": "Organization", "name": "スキゼロ（インフォサクセス）", "url": "https://sukizero.com/about.html"}, "publisher": {"@type": "Organization", "@id": "https://sukizero.com/#org", "name": "スキゼロ", "url": "https://sukizero.com/", "logo": {"@type": "ImageObject", "url": "https://sukizero.com/assets/logo.svg"}}, "mainEntityOfPage": "https://sukizero.com/blog/wix-studio-security.html", "inLanguage": "ja", "articleSection": "攻撃の基礎知識", "isPartOf": {"@id": "https://sukizero.com/#website"}}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "WixやSTUDIOはWordPressより安全ですか？", "acceptedAnswer": {"@type": "Answer", "text": "サーバーや本体の更新を運営会社が受け持つぶん、使う側の作業は少なくて済みます。更新の漏れから入られる心配は、WordPressより小さいでしょう。ただし、ログインやドメイン、メールの設定は、どのサービスでも使う側の仕事です。作業が少ないぶん、残った部分を確実に押さえることが大切になります。どちらが安全かより、自分の守る部分が済んでいるかを確かめてください。"}}, {"@type": "Question", "name": "Wixでもウイルスに感染したり、改ざんされたりしますか？", "acceptedAnswer": {"@type": "Answer", "text": "使う側がサーバーのファイルを直接触る作りではなく、WordPressのような入口は少なめです。一方で、アカウントに入られれば、ページを書き換えられるおそれがあります。いちばん起きやすい被害は、パスワードが漏れたことによるアカウントの乗っ取りでしょう。使い回さないパスワードと2段階認証で、入口を固めてください。"}}, {"@type": "Question", "name": "STUDIOを使い続けても大丈夫ですか？", "acceptedAnswer": {"@type": "Answer", "text": "使い続けるかどうかは、それぞれの会社の判断になります。STUDIOは報告の中で、原因に加え、権限の分け方や見張りの課題も示しました。使い続ける場合は、パスワードを変え、2要素認証を入れておきましょう。同じパスワードをほかで使っていたなら、そちらも変えておくと安心です。運営会社を名乗るメールのリンクからは、ログインしないようにしてください。"}}, {"@type": "Question", "name": "制作会社がWixのアカウントを持っている場合はどうすればいいですか？", "acceptedAnswer": {"@type": "Answer", "text": "サイトの持ち主のアカウントは、会社が持つ形にしておくのが安全です。制作会社には、共同編集者として必要な権限だけを渡してもらいましょう。今すぐ移せない場合も、誰のアカウントに入っているか、ドメインの持ち主が誰かを書面で確かめてください。契約が終わったときに、サイトを引き取れなくなるのを防げます。有料プランの支払いを誰がしているかも、あわせて確かめておきましょう。"}}, {"@type": "Question", "name": "WixやSTUDIOでも、定期的な点検は要りますか？", "acceptedAnswer": {"@type": "Answer", "text": "土台の更新は運営会社が行うので、WordPressほどこまめな点検は要りません。それでも、ドメインの期限やメールの設定、共同編集者の一覧は変わっていきます。半年に1回ほど、今日の3つの設定と外からの点検を見直すと安心です。担当が替わったときや、制作会社との契約を変えたときにも見直してください。見直した日と結果は、短いメモに残しておきましょう。"}}]}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "トップ", "item": "https://sukizero.com/"}, {"@type": "ListItem", "position": 2, "name": "ブログ", "item": "https://sukizero.com/blog/index.html"}, {"@type": "ListItem", "position": 3, "name": "Wixのセキュリティ対策は必要？｜STUDIOも同じ、運営会社が守る部分と自分で守る部分"}]}]</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a href="../" class="logo" aria-label="スキゼロ トップへ"><img class="logo-img" src="../assets/logo.svg?v=20261102a" alt="スキゼロ" width="322" height="100"></a>
+    <nav class="gnav" id="gnav" aria-label="メインメニュー"><a href="../service.html">診断について</a><a href="../price.html">料金</a><a href="../partner.html">制作会社さまへ</a><a href="../blog/index.html" class="current" aria-current="page">ブログ</a><a href="../faq.html">よくある質問</a><a href="../#top" class="btn btn-head">無料で診断する</a></nav>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="gnav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg><span>メニュー</span></button>
+  </div>
+</header>
+<main id="main">
+    <div class="page-hero"><div class="wrap">
+    <nav class="crumbs" aria-label="現在地"><a href="../">トップ</a> / <a href="index.html">ブログ</a> / 攻撃の基礎知識</nav>
+    <h1><span class="h1-main">Wixのセキュリティ対策は必要？</span><span class="h1-sub" data-sep="｜">STUDIOも同じ、運営会社が守る部分と自分で守る部分</span></h1>
+    <p><time datetime="2027-01-09">2027.01.09</time></p>
+    <figure class="eyecatch"><img src="img/eyecatch-079-v3.webp" alt="Wixのセキュリティ対策は必要？　STUDIOも同じ、運営会社が守る部分と自分で守る部分" width="1200" height="630"></figure>
+  </div></div>
+<section class="sub-sec"><div class="wrap article">
+  <div class="prose">
+<p>WixやSTUDIOのホームページなら、セキュリティは運営会社に任せれば大丈夫だと思っていませんか？</p>
+<p>WordPressと違って、サーバーや本体の更新は運営会社が受け持っています。それでも<span class="mark-yellow">ログインやドメインの守りは、使う側の仕事</span>として残るのです。</p>
+<p>この記事では、両社の公式の説明をもとに、運営会社が守る部分と自分で守る部分を分けました。今日できる設定と、外から確かめる方法も紹介します。</p>
+<p>内容は、2027年1月時点の両社の公式の説明に基づくものです。どちらも、いわゆるノーコードでホームページを作れるサービスにあたります。</p>
+
+<h2 id="s1">Wixのセキュリティで運営会社が守っている部分</h2>
+<figure class="fig"><img loading="lazy" decoding="async" src="img/wix-studio-security-fig1.webp" alt="Wixのセキュリティで運営会社が守っている部分として、サーバーと配信の守り、SSLの自動化、決済の守りの3つを並べた図" width="1200" height="800"><figcaption>サーバー・SSL・決済の守りは、運営会社の仕事です</figcaption></figure>
+<p>WixやSTUDIOでは、サーバーを借りて自分で管理する作業がありません。<span class="mark-yellow">土台の守りは、運営会社がまとめて受け持つ</span>作りになっています。</p>
+<p>この点は、サーバーやプラグインの更新を自分で行うWordPressとの大きな違いです。運営会社の守りは、サーバーと配信、SSL、決済の3つに分けると分かりやすいでしょう。</p>
+
+<h3>サーバーと配信の守り</h3>
+<p>Wixは、サービスをAWSとGoogle Cloudのデータセンターで動かしていると説明しています。大量の通信で止めるDDoS攻撃への対策も、運営会社が用意しているのです。</p>
+<p>外から見える部分は、弱点や設定の誤りがないか定期的に自動で調べているとしています。専門の部署が、<span class="mark-yellow">一日中休まずに見張る体制</span>も整えているそうです。</p>
+<p>こうした守りは、使う側が設定しなくても最初から効いています。WordPressのように、自分でサーバーを選んで更新する手間はかかりません。</p>
+
+<h3>SSLの自動化</h3>
+<p>Wixでは、作ったサイトに最初からhttpsが有効になり、証明書も自動で用意されます。独自のドメインをつなぐには有料のプランが要るものの、証明書そのものは無料です。</p>
+<p>STUDIOも、証明書を自動で発行し、期限の前に自動で更新すると説明しています。ただし<span class="mark-red"><strong>ドメインの設定が正しくないと、自動の更新が止まる</strong></span>点は見落とせません。</p>
+<p>STUDIOのヘルプは、更新には独自ドメインのAレコードの設定が正しい必要があると書いています。期限が切れると、サイトが開けなくなるそうです。</p>
+
+<h3>決済の守り</h3>
+<p>ネットショップの機能を使う場合、カード情報の扱いには国際的な基準があります。Wixは、この基準であるPCI DSSのレベル1に対応していると説明しているのです。</p>
+<p>カードの番号を自社のサーバーで預からない作りなので、<span class="mark-yellow">決済の守りも運営会社に任せられる</span>でしょう。自分で決済の仕組みを組むより、負担はずっと小さくなります。</p>
+<p>ただし、注文者の名前や住所などの情報は、店を開く側が扱う情報です。誰が管理画面で見られるかは、使う側が決めなければなりません。</p>
+<ul class="ref">
+<li>参考：<a href="https://support.wix.com/en/article/wix-security-measures-overview" target="_blank" rel="noopener noreferrer nofollow">Wix Security Measures Overview（Wix）</a></li>
+<li>参考：<a href="https://support.wix.com/en/article/about-ssl-and-https" target="_blank" rel="noopener noreferrer nofollow">About HTTPS and SSL（Wix）</a></li>
+<li>参考：<a href="https://help.studio.design/en/articles/4358807-automatic-tls-certificate-renewal" target="_blank" rel="noopener noreferrer nofollow">Automatic TLS Certificate Renewal（STUDIO）</a></li>
+</ul>
+
+<h2 id="s2">Wixのセキュリティで自分が守る4つの部分</h2>
+<figure class="fig"><img loading="lazy" decoding="async" src="img/wix-studio-security-fig2.webp" alt="Wixのセキュリティで自分が守る部分として、アカウントのログイン、共同編集者の権限、ドメインとメールの設定、外部のコードと集める情報の4つを並べた図" width="1200" height="800"><figcaption>運営会社が守らない4つの部分は、使う側の仕事です</figcaption></figure>
+<p>運営会社が土台をしっかり守っていても、使う側にしかできない守りは残ります。<span class="mark-yellow">入口の鍵と、外とつながる設定の4つ</span>は、自分で守るしかありません。</p>
+<p>どれも、乗っ取りやなりすましにつながりやすいところにあたります。サービスを替えても残る仕事なので、自社の今の状態を1つずつ確かめておきましょう。</p>
+<p>4つの部分を、順に見ていきます。</p>
+
+<h3>① アカウントのログイン</h3>
+<p>いちばん大事なのは、管理画面に入るアカウントの守りです。パスワードが漏れれば、<span class="mark-red"><strong>運営会社の守りがあっても、サイトを書き換えられます</strong></span>。</p>
+<p>Wixは、8〜12文字以上で、ほかのサービスと使い回さないパスワードを勧めているのです。あわせて、2段階認証を入れるよう案内しています。</p>
+<p>2段階認証は、どちらのサービスでも自分で入れない限り効きません。入れるかどうかは、使う側の判断に任されています。</p>
+<p>管理画面に入れる人が複数いるなら、全員が入れているかも確かめましょう。</p>
+
+<h3>② 共同編集者の権限</h3>
+<p>制作会社や社員にサイトを触ってもらうとき、パスワードを渡して済ませていませんか？Wixは、パスワードを共有せず、共同編集者として招くよう勧めています。</p>
+<p>共同編集者なら、人ごとにできる作業を絞り、要らなくなれば外すことも可能です。<span class="mark-yellow">退職や契約の終わりに合わせて外す</span>ところまでが、使う側の仕事になります。</p>
+<p>ログインの情報を退職した人しか知らない状態は、小さな会社でよく見られるものです。会社として、持ち主のアカウントを押さえておいてください。</p>
+
+<h3>③ ドメインとメールの設定</h3>
+<p>独自ドメインの更新や、DNSの設定は、ドメインを持つ側が管理する部分です。更新を忘れると、サイトもメールも止まってしまいます。</p>
+<p>会社のドメインを名乗ったなりすましメールを防ぐ設定も、同じく<span class="mark-yellow">ドメインを持つ側が入れる</span>ものです。SPFやDMARCと呼ばれる設定がこれにあたります。</p>
+<p>ホームページをどのサービスで作っていても、この設定は自動では入りません。ドメインを管理している会社の画面で、設定があるかを確かめましょう。</p>
+
+<h3>④ 外部のコードと集める情報</h3>
+<p>アクセス解析や広告のタグ、外部のアプリを入れると、そのぶん外から読み込む部品が増えます。入れた部品を選んだのは使う側なので、<span class="mark-yellow">要らなくなった部品は自分で外す</span>しかありません。</p>
+<p>お問い合わせのフォームで集めた情報も、集めた会社が扱う情報です。誰が受け取り、いつまで残すかを決めておく必要があります。</p>
+<p>使っていないアプリやタグが残っていないかを、年に1回は見直してください。試しに入れたまま忘れている部品が、意外と見つかるものです。</p>
+<ul class="ref">
+<li>参考：<a href="https://support.wix.com/en/article/creating-a-secure-password-and-keeping-your-wix-account-secure" target="_blank" rel="noopener noreferrer nofollow">Creating a Secure Password and Keeping Your Wix Account Secure（Wix）</a></li>
+<li>参考：<a href="https://support.google.com/a/answer/81126?hl=ja" target="_blank" rel="noopener noreferrer nofollow">メール送信者のガイドライン（Google）</a></li>
+</ul>
+
+<h2 id="s3">STUDIOの不正アクセスの報告から見るWixのセキュリティの備え</h2>
+<figure class="fig"><img loading="lazy" decoding="async" src="img/wix-studio-security-fig3.webp" alt="STUDIOの不正アクセスの報告から分かる、Wixにも共通するセキュリティの備えとして、使い回さないパスワード、2段階認証、なりすましの連絡への注意の3つを示した図" width="1200" height="800"><figcaption>運営会社の守りが破られた場面でも、自分の備えが被害を小さくします</figcaption></figure>
+<p>運営会社に任せる部分が大きいサービスでも、運営会社の側で事故が起きることはあります。STUDIOは2026年10月に不正アクセスを公表し、12月に調査の結果を報告しました。</p>
+<p>報告の中身は、Wixなど<span class="mark-yellow">ほかのサービスを使う会社にも当てはまる</span>教訓を含んでいます。何が起き、使う側に何が求められたのかを見ていきましょう。</p>
+
+<h3>報告で明らかになったこと</h3>
+<p>報告によると、2026年9月30日から10月1日に、STUDIOに不正なアクセスがありました。原因は、外部のサービスへの通信を中継する機能の弱点とされています。</p>
+<p>対象は、退会した人を含む947,355件のアカウントの情報です。ユーザー名やメールアドレス、変換した形のパスワードが含まれます。</p>
+<p>実際に取られたかは確かめられず、<span class="mark-yellow">取られたものとみなして対応した</span>と書かれているのです。</p>
+<p>報告の時点で、情報が不正に使われた事実は確認されていないとしています。STUDIOは10月14日に、すべての利用者をログアウトさせる対応もとりました。</p>
+
+<h3>使う側に求められたこと</h3>
+<p>STUDIOは、メールアドレスとパスワードでログインする利用者に、2要素認証を勧めています。2要素認証は、2段階認証とほぼ同じ意味の言葉です。</p>
+<p>あわせて、パスワードや認証情報をメールや電話で聞くことはないと注意を呼びかけています。<span class="mark-yellow">事故のあとは、運営会社を名乗る偽の連絡</span>が増えやすいからです。</p>
+<p>同じパスワードをほかのサービスでも使っていた場合は、そちらも変えておく必要があります。漏れたパスワードは、別のサービスへの入り込みに使われやすいからです。</p>
+
+<h3>Wixを使う会社が学べること</h3>
+<p>どの運営会社でも、守りが完全とは言い切れません。運営会社の守りが破られたときに被害を小さくするのは、使う側の備えです。</p>
+<p>使い回さないパスワードと2段階認証があれば、パスワードが漏れても入られにくくなります。<span class="mark-yellow">運営会社からの大事なお知らせが届く</span>よう、登録したメールアドレスも今使っているものにしておきましょう。</p>
+<p>外部のサービスとつなぐ鍵を設定に入れているなら、どこで使っているかを控えておいてください。事故のお知らせが出たときに、すぐ作り直せます。</p>
+<ul class="ref">
+<li>参考：<a href="https://studio.design/ja/whats-new/unauthorized-access-2026-10-report" target="_blank" rel="noopener noreferrer nofollow">不正アクセスによる情報流出に関する調査結果のご報告（STUDIO）</a></li>
+<li>参考：<a href="https://www.ipa.go.jp/security/anshin/measures/everyday.html" target="_blank" rel="noopener noreferrer nofollow">日常における情報セキュリティ対策（IPA）</a></li>
+</ul>
+
+<h2 id="s4">WixとSTUDIOで今日できるセキュリティの設定</h2>
+<figure class="fig"><img loading="lazy" decoding="async" src="img/wix-studio-security-fig4.webp" alt="WixとSTUDIOで今日できるセキュリティの設定として、2段階認証を入れる、共同編集者を見直す、ドメインの期限と設定を確かめるの3つを順番に示した図" width="1200" height="800"><figcaption>2段階認証・共同編集者・ドメインの3つは、今日のうちに見直せます</figcaption></figure>
+<p>WixやSTUDIOのセキュリティの設定は、どれも管理画面から数分ほどで確かめられます。<span class="mark-yellow">2段階認証、共同編集者、ドメインの3つ</span>を、今日のうちに見直しておきましょう。</p>
+<p>どの設定も、一度入れておけば毎日の手間はほとんど増えません。制作会社に管理を任せている場合は、この3つが済んでいるかを聞いてみてください。</p>
+
+<h3>2段階認証を入れる</h3>
+<p>Wixでは、アカウント設定の画面にある2段階認証の欄から、使う方法を選んで有効にします。Wixのアプリ、SMS、認証アプリ、メールから選べ、複数を入れておくことも可能です。</p>
+<p>STUDIOでは、右上のアカウントの設定からアカウントのタブを開き、2要素認証を有効にします。<span class="mark-yellow">確認のコードはメールで届く</span>方式です。</p>
+<p>STUDIOの2要素認証は、パスワードでログインするアカウントにだけ設定できます。Googleなどのアカウントでログインしているなら、Google側の守りを固めてください。</p>
+
+<h3>共同編集者を見直す</h3>
+<p>共同編集者の一覧を開き、今も作業を頼んでいる人だけが残っているかを確かめます。辞めた社員や、契約が終わった制作会社が残っていれば外してください。</p>
+<p>残す人も、頼んでいる作業に合わせて権限を絞ります。<span class="mark-yellow">持ち主のアカウントは会社が持つ</span>形にしておくと、担当が替わっても困りません。</p>
+<p>ログインの情報が分からない場合の対処は、<a href="website-password-unknown.html">ホームページのパスワードがわからない</a>で順番に説明しています。持ち主を確かめる手がかりも、あわせて載せました。</p>
+
+<h3>ドメインの期限と設定を確かめる</h3>
+<p>独自ドメインを使っているなら、更新の期限と、自動更新が有効かを確かめます。期限のお知らせが届くメールアドレスが、今も読めるものかも見ておきましょう。</p>
+<p>STUDIOのように、ドメインの設定が証明書の更新に関わるサービスもあります。<span class="mark-yellow">設定を変えたら、サイトがhttpsで開けるか</span>を必ず確かめてください。</p>
+<p>更新を忘れたときに起きることは、<a href="domain-expired.html">ドメインの更新忘れで起きること</a>で詳しく扱っています。期限の確かめ方も、同じ記事で紹介中です。</p>
+<ul class="ref">
+<li>参考：<a href="https://help.studio.design/en/articles/17750605-setting-up-two-factor-authentication" target="_blank" rel="noopener noreferrer nofollow">Setting up two-factor authentication（STUDIO）</a></li>
+<li>参考：<a href="https://support.wix.com/en/article/using-2-step-verification-for-your-wix-account" target="_blank" rel="noopener noreferrer nofollow">Using 2-Step Verification for Your Wix Account（Wix）</a></li>
+</ul>
+
+<h2 id="s5">Wixのサイトのセキュリティを外から確かめる方法</h2>
+<figure class="fig"><img loading="lazy" decoding="async" src="img/wix-studio-security-fig5.webp" alt="Wixのサイトのセキュリティを外から確かめる方法として、httpsで開けるか、守りの設定、なりすましメールの設定の3つを虫めがねで確かめる図" width="1200" height="800"><figcaption>仕組みが違っても、外から見える守りは確かめられます</figcaption></figure>
+<p>WixやSTUDIOのサイトでも、外から見える守りは確かめられます。<span class="mark-yellow">httpsと守りの設定、なりすましメールの設定</span>は、どのサービスで作っていても見られる項目です。</p>
+<p>WordPress向けの項目は当てはまらないので、見る場所を絞れるでしょう。外から見る3つの項目と、運営者の自社サイトでの例を紹介します。</p>
+
+<h3>外から見られる3つの項目</h3>
+<p>1つ目は、サイトがhttpsで開き、ブラウザーに警告が出ないかです。2つ目は、ページの応答に守りの設定が入っているかを見ます。</p>
+<p>3つ目は、会社のドメインにSPFやDMARCの設定があるかです。<span class="mark-yellow">メールの設定は、ホームページの仕組みと関係なく</span>自分で入れる必要があります。</p>
+<p>守りの設定の中身は、<a href="security-headers.html">セキュリティヘッダーとは？ホームページに入れたい6つの設定</a>で紹介しています。WixやSTUDIOでは、自分で変えられない設定もあるでしょう。</p>
+
+<h3>運営者の自社サイトでの例</h3>
+<p>スキゼロの無料診断でWordPress以外を調べると、WordPressの項目は「対象外」と出ます。判定されるのは、守りの設定となりすましメールの項目などです。</p>
+<p>運営者の自社サイトも、SPFとDMARCを、ドメインの管理画面で自分で設定しました。<span class="mark-yellow">作る仕組みに関係なく、ドメインの設定は自社で入れる</span>ものだと分かります。</p>
+<p>サービスに任せられる部分と自分で入れる部分を分けて、外からの点検を続けましょう。</p>
+
+<div class="art-cta"><strong>WixやSTUDIOのサイトも、外から無料で確かめられます</strong><p>URLを入れるだけで、8項目をA〜Eで無料判定します。WordPress以外のサイトでは、守りの設定やなりすましメールの設定などを判定します。結果票（A4・全8ページ）もメールで受け取れます。</p><a class="btn btn-cta" href="../#top">無料で診断する</a></div>
+
+<h2 id="s6">Wixのセキュリティに関するよくある質問</h2>
+
+<h3>WixやSTUDIOはWordPressより安全ですか？</h3>
+<p>サーバーや本体の更新を運営会社が受け持つぶん、使う側の作業は少なくて済みます。更新の漏れから入られる心配は、WordPressより小さいでしょう。</p>
+<p>ただし、ログインやドメイン、メールの設定は、どのサービスでも使う側の仕事です。作業が少ないぶん、残った部分を確実に押さえることが大切になります。</p>
+<p>どちらが安全かより、自分の守る部分が済んでいるかを確かめてください。</p>
+
+<h3>Wixでもウイルスに感染したり、改ざんされたりしますか？</h3>
+<p>使う側がサーバーのファイルを直接触る作りではなく、WordPressのような入口は少なめです。一方で、アカウントに入られれば、ページを書き換えられるおそれがあります。</p>
+<p>いちばん起きやすい被害は、パスワードが漏れたことによるアカウントの乗っ取りでしょう。使い回さないパスワードと2段階認証で、入口を固めてください。</p>
+
+<h3>STUDIOを使い続けても大丈夫ですか？</h3>
+<p>使い続けるかどうかは、それぞれの会社の判断になります。STUDIOは報告の中で、原因に加え、権限の分け方や見張りの課題も示しました。</p>
+<p>使い続ける場合は、パスワードを変え、2要素認証を入れておきましょう。同じパスワードをほかで使っていたなら、そちらも変えておくと安心です。</p>
+<p>運営会社を名乗るメールのリンクからは、ログインしないようにしてください。</p>
+
+<h3>制作会社がWixのアカウントを持っている場合はどうすればいいですか？</h3>
+<p>サイトの持ち主のアカウントは、会社が持つ形にしておくのが安全です。制作会社には、共同編集者として必要な権限だけを渡してもらいましょう。</p>
+<p>今すぐ移せない場合も、誰のアカウントに入っているか、ドメインの持ち主が誰かを書面で確かめてください。契約が終わったときに、サイトを引き取れなくなるのを防げます。</p>
+<p>有料プランの支払いを誰がしているかも、あわせて確かめておきましょう。</p>
+
+<h3>WixやSTUDIOでも、定期的な点検は要りますか？</h3>
+<p>土台の更新は運営会社が行うので、WordPressほどこまめな点検は要りません。それでも、ドメインの期限やメールの設定、共同編集者の一覧は変わっていきます。</p>
+<p>半年に1回ほど、今日の3つの設定と外からの点検を見直すと安心です。担当が替わったときや、制作会社との契約を変えたときにも見直してください。</p>
+<p>見直した日と結果は、短いメモに残しておきましょう。</p>
+
+<h2 id="s7">まとめ</h2>
+<p>WixやSTUDIOでは、サーバーやSSL、決済の守りを運営会社が受け持っています。それでも<span class="mark-yellow">ログイン、共同編集者、ドメインとメールの設定</span>は、使う側が守る部分です。</p>
+<p>STUDIOの不正アクセスの報告も、使い回さないパスワードと2段階認証の大切さを示しています。今日のうちに、2段階認証、共同編集者、ドメインの3つを見直しましょう。</p>
+<p>仕組みが違っても、外から見える守りは確かめられます。httpsと守りの設定、なりすましメールの設定を、定期的に確かめてください。</p>
+
+    <div class="author"><div><b>この記事を書いた人</b><br>スキゼロ（運営：インフォサクセス）　WordPress制作12年以上、SEO 15年以上。SEO検定1級。<a href="../about.html">運営者情報</a></div></div>
+  </div>
+  <aside class="toc" aria-label="目次"><strong>目次</strong><ol><li><a href="#s1">運営会社が守っている部分</a></li><li><a href="#s2">自分が守る4つの部分</a></li><li><a href="#s3">STUDIOの不正アクセスから見る備え</a></li><li><a href="#s4">今日できる設定</a></li><li><a href="#s5">外から確かめる方法</a></li><li><a href="#s6">よくある質問</a></li><li><a href="#s7">まとめ</a></li></ol></aside>
+</div></section>
+<section class="cta-band">
+  <div class="wrap">
+    <div><h2>まずは、今の状態を知るところから。</h2><p>URLを入れるだけで、数十秒で判定が出ます。登録はいりません。</p></div>
+    <a href="../#top" class="btn btn-cta">無料で診断する</a>
+  </div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <a href="../" class="logo"><img class="logo-img" src="../assets/logo.svg?v=20261102a" alt="スキゼロ" width="322" height="100"></a>
+    <nav class="foot-links" aria-label="サイト情報">
+      <a href="../service.html">診断について</a><a href="../price.html">料金</a><a href="../php-update.html">PHPの切り替え</a><a href="../recovery.html">改ざんの復旧</a><a href="../partner.html">制作会社さまへ</a><a href="../blog/index.html">ブログ</a><a href="../faq.html">よくある質問</a><a href="../about.html">運営者情報</a><a href="../contact.html">お問い合わせ</a><a href="../tokushoho.html">特定商取引法に基づく表記</a><a href="../terms.html">利用規約</a><a href="../privacy.html">プライバシーポリシー</a>
+    </nav>
+  </div>
+</footer>
+<script src="../assets/site.js?v=20261226a"></script>
+</body>
+</html>
